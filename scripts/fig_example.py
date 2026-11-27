@@ -10,7 +10,7 @@ from nuplan.common.maps.maps_datatypes import SemanticMapLayer
 from actionguard.decode import load_codebook, decode_tokens
 from eval.pdm_lib import _init
 
-SCENE = sys.argv[1] if len(sys.argv) > 1 else "a67f68a6c9e85668"
+SCENE = sys.argv[1] if len(sys.argv) > 1 else "695990349fc551a7"
 BLUE, ORANGE, INK, MUTED, ROAD, AGENT = "#2a78d6", "#c8641c", "#2b2a27", "#6b6a66", "#e9e8e4", "#9a9893"
 plt.rcParams.update({"font.size": 8, "font.family": "DejaVu Sans", "axes.edgecolor": "#cfcdc8"})
 
@@ -44,10 +44,12 @@ for P, col, ls, lab in [(N, BLUE, "-", f"nominal plan (PDMS {nom_score:.2f})"),
     xy = np.vstack([[0, 0], P[:, :2]])
     ax.plot(xy[:, 0], xy[:, 1], ls, color=col, lw=2, zorder=3, solid_capstyle="round")
     ax.plot(P[:, 0], P[:, 1], "o", color=col, ms=3, zorder=3)
-    ax.annotate(lab, P[-1, :2], textcoords="offset points", xytext=(4, 4 if col == BLUE else -10), color=col, fontsize=7.5)
+    ax.plot([], [], ls, color=col, lw=2, marker="o", ms=3, label=lab)
 allp = np.vstack([N[:, :2], A[:, :2], [[0, 0]]]); lo, hi = allp.min(0) - 8, allp.max(0) + 8
 span = max(hi - lo); mid = (lo + hi) / 2
 ax.set_xlim(mid[0] - span / 2, mid[0] + span / 2 + 10); ax.set_ylim(mid[1] - span * 0.38, mid[1] + span * 0.38)
+ax.fill([], [], color=ROAD, label="drivable area"); ax.fill([], [], color=AGENT, label="other agents (now)")
+ax.legend(loc="upper right", fontsize=6.5, frameon=False, handlelength=1.6)
 ax.set_aspect("equal"); ax.set_xticks([]); ax.set_yticks([])
 for sp in ax.spines.values(): sp.set_visible(False)
 out = Path("results/figures"); out.mkdir(parents=True, exist_ok=True)
