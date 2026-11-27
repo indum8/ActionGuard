@@ -1,0 +1,3 @@
+git+https://github.com/nlip-project/nlip_sdk.git@b3a6e84
+git+https://github.com/nlip-project/nlip_server.git@acdbfc1
+git+https://github.com/nlip-project/nlip_client.git@b91edb7

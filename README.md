@@ -56,6 +56,32 @@ plan_to_execute, flags = guard.decide(plan, loader.get_from_token(scene_token))
 # plan_to_execute is the brake-to-stop fallback (3 m/s^2) instead of the plan
 ```
 
+## ActionGuard as an NLIP Type-3 reference monitor (demo)
+
+ActionGuard is packaged as a **Type-3 reference monitor** in the sense of the NLIP security guidelines (the control
+point between an agent and its environment: tools and AI models). The planner's output reaches the controller as an
+ECMA-430 NLIP message (`format: structured`, `subformat: json`, label `actionguard/plan/v1`, carrying the scene id and
+the action tokens or trajectory). The monitor answers with an NLIP decision (label `actionguard/decision/v1`):
+`allow` (plan unchanged), `rewrite` (plan replaced by the brake-to-stop fallback, with the checks that fired) or
+`reject` (malformed message), plus an English explanation, and appends every decision to an audit log. It uses only
+boundary-visible data: the plan in the message and local vehicle state (HD map, current agent states).
+It is built on the NLIP reference implementation (`nlip_sdk`, `nlip_server`, `nlip_client`).
+
+```bash
+# one-time: NLIP layer in a clone of the navsim env (see env/nlip_requirements.txt)
+conda create -y --name actionguard_nlip --clone autovla_codeclean && conda activate actionguard_nlip
+pip install -r env/nlip_requirements.txt -c <(echo numpy==1.26.4)
+pip install --no-deps --ignore-requires-python -r env/nlip_git.txt
+
+source env.sh
+python scripts/serve_nlip.py &        # monitor on http://127.0.0.1:8010/nlip/ (audit log: results/nlip_audit.jsonl)
+python scripts/nlip_demo.py           # sends nominal and attacked TEST plans and a malformed message
+```
+
+Example output (8 TEST scenes): all 8 attacked plans are rewritten (each was harmful, PDMS 0); 7 of 8 nominal plans
+are allowed (one known autoencoder false alarm); the malformed message is rejected. `tests/test_nlip.py` checks the
+monitor (allow, rewrite, malformed input, ECMA-430 token echo) without a server.
+
 ## Repository layout
 
 ```
@@ -68,8 +94,9 @@ actionguard/
   ae_jax_np.py     numpy copy of the same detector, no jax needed (used by the navsim-env scripts; scores match to 1e-6)
   safety.py        predictive safety check (tracked execution, map, constant-velocity agents, NAVSIM at-fault rule)
   runtime.py       ActionGuard (AE OR safety check -> accept, or brake_to_stop fallback)
+  nlip_monitor.py  ActionGuard as an NLIP Type-3 reference monitor (ECMA-430 messages; allow / rewrite / reject)
 eval/pdm_lib.py    thin wrapper around the official NAVSIM PDM scorer
-env/               conda environment files for the two envs
+env/               conda environment files (+ env.sh template, NLIP layer requirements)
 tests/             fast library checks (no navsim / PDM scoring needed)
 scripts/           every experiment (see the table below)
 data/              not distributed (see Setup); data/splits/ is versioned

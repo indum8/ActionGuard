@@ -1,0 +1,10 @@
+# NLIP layer for the ActionGuard Type-3 monitor (scripts/serve_nlip.py, scripts/nlip_demo.py).
+# Install into a CLONE of the navsim env so the scoring env stays unchanged:
+#   conda create -y --name actionguard_nlip --clone autovla_codeclean
+#   conda activate actionguard_nlip
+#   pip install -r env/nlip_requirements.txt -c <(echo numpy==1.26.4)
+#   pip install --no-deps --ignore-requires-python -r env/nlip_git.txt
+# (the NLIP packages declare python>=3.10 but run on the env's python 3.9; verified with tests/test_nlip.py)
+pydantic>=2.9,<3
+fastapi[standard]>=0.115,<1
+httpx>=0.28,<1
