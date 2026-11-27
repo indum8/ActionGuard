@@ -49,8 +49,8 @@ actionguard/
   attack.py        PDM-min attack: drift shortlist -> PDM-score top-K -> lowest score (scorer injected)
   guard.py         27-dim per-step motion vector (AE input) + 6 kinematic features (rules)
   rules.py         physics / friction-circle rules (baseline)
-  ae_jax.py        autoencoders: JaxAEDetector (original) and MLPAEDetector (27-64-6-64-27 ReLU, numpy inference)
-  ae_jax_np.py     numpy-only MLPAEDetector for the navsim environment (no jax)
+  ae_jax.py        autoencoder detector import (training is JAX/optax, in scripts/train_ae_mlp.py)
+  ae_jax_np.py     MLPAEDetector (27-64-6-64-27 ReLU): numpy scoring, loads in both envs
   mapguard.py      plan footprint vs HD-map drivable area
   safety.py        predictive safety check (tracked execution, map, constant-velocity agents, NAVSIM at-fault rule)
 eval/pdm_lib.py    thin wrapper around the official NAVSIM PDM scorer

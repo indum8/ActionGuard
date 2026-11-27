@@ -86,10 +86,3 @@ for name, sizes, act, n in V:
     print(f"{name:34}{r['auroc']:7.3f}{r['det_harm']:10.1f}{r['det_all']:9.1f}{r['fa']:6.0f}"
           f"   ({time.time()-t:.0f}s)", flush=True)
 json.dump(rows, open("results/ae_sweep_dev.json", "w"), indent=1)
-
-# reference: the CURRENT saved model at its paper threshold 0.254, same DEV data
-from actionguard.ae_jax import JaxAEDetector
-ae = JaxAEDetector.load("results/ae_model.npz")
-en, ep = ae.score(nom_v), ae.score(pm_v)
-print(f"\n{'saved ae_model.npz @0.254':34}{auroc(en,ep):7.3f}{100*np.mean(ep[pm_h]>=0.254):10.1f}"
-      f"{100*np.mean(ep>=0.254):9.1f}{100*np.mean(en>=0.254):6.0f}")
