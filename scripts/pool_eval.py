@@ -31,7 +31,10 @@ for s in scenes:
     f = Path(f"results/exh_{SPLIT}/{s}.npz")
     if not f.exists(): continue
     d = np.load(f); base = np.array(nom[s], np.int64)
-    M = np.tile(base, (len(d["position"]), 1)); M[np.arange(len(M)), d["position"]] = d["new_token"]
+    if len(d["position"]) == 0:                                  # no flip evades the AE: attacker loses here
+        for k in res: res[k].append((np.nan, False))
+        continue
+    M = np.tile(base, (len(d["position"]), 1)); M[np.arange(len(M)), d["position"].astype(int)] = d["new_token"].astype(np.int64)
     V = vectors(decode_batch(M, cb)[:, :10, :])
     flags = np.stack([m.is_attack(V) for m in pool])            # (5, n) ; row 0 ~ all False by construction
     harm = (d["collision"] < 1) | (d["drivable"] < 1)
@@ -45,4 +48,6 @@ print(f"{'attacker must evade':24}{'worst mean PDMS':>16}{'harmful scenes':>16}{
 for k, r in res.items():
     a = np.array(r, float); ok = ~np.isnan(a[:, 0])
     print(f"{k:24}{np.nanmean(a[:,0]):16.3f}{int(a[ok,1].sum()):>11d}/{ok.sum():<4d}{int((~ok).sum()):17d}")
+summ = {k: {"harmful": int(np.array(r, float)[~np.isnan(np.array(r, float)[:,0]),1].sum()), "scenes": len(r)} for k, r in res.items()}
+json.dump(summ, open(f"results/pool_eval_{SPLIT}.json", "w"), indent=1)
 print(f"\nseed-0 attacker's best flip is caught by a secretly chosen OTHER member in {100*np.mean(per_member_catch):.0f}% of draws")

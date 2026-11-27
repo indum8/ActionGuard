@@ -1,8 +1,7 @@
 """Paper figures (actionguard env). Numbers are read from result files, not typed in.
  fig_recovery.pdf    : TEST three-world PDMS (results/final_eval_safety_test.json)
- fig_guardaware.pdf  : DEV exhaustive guard-aware attacker, harmful scenes per guard layer
-                       (results/pdmmin_dev.json, results/exh_dev/*.npz, results/feas_safety_dev.json;
-                        5-AE pool value from scripts/pool_eval.py run of 2026-11-26)"""
+ fig_guardaware.pdf  : TEST exhaustive guard-aware attacker, harmful scenes per guard layer (fig_guardaware_dev: DEV)
+                       (results/pdmmin_{split}.json, exh_{split}/*.npz, pool_eval_{split}.json, guardaware_safety_{split}.json)"""
 import json
 from pathlib import Path
 import numpy as np, matplotlib
@@ -32,27 +31,31 @@ ax.yaxis.grid(True, color=GRID, lw=0.6, zorder=0); ax.tick_params(length=0)
 ax.legend(frameon=False, loc="upper right", ncol=2, fontsize=7.5, handlelength=1, bbox_to_anchor=(1, 1.08))
 fig.tight_layout(pad=0.3); fig.savefig(out/"fig_recovery.pdf", bbox_inches="tight", pad_inches=0.02); fig.savefig(out/"fig_recovery.png", dpi=200, bbox_inches="tight", pad_inches=0.02); plt.close(fig)
 
-# ---------- Figure 2: guard-aware attacker on DEV ----------
-pm = json.load(open("results/pdmmin_dev.json"))
-base = (sum(v["collision"] < 1 or v["drivable"] < 1 for v in pm.values()), len(pm))
-ae = mp = [0, 0]; ae, mp = [0, 0], [0, 0]
-for f in sorted(Path("results/exh_dev").glob("*.npz")):
-    d = np.load(f); harm = (d["collision"] < 1) | (d["drivable"] < 1)
-    ae[0] += bool(harm.any()); ae[1] += 1
-    okm = ~d["map_flag"]
-    if okm.any(): mp[0] += bool((harm & okm).any()); mp[1] += 1
-F = json.load(open("results/feas_safety_dev.json"))["dev"]
-sf = (sum(1 for r in F if r["n_harm_evaders"] and not all(o or c for o, c in zip(r["harm_evaders"]["off"], r["harm_evaders"]["col0.0"]))), len(F))
-pool = (96, 100)
-rows = [("no guard", base, NOGUARD), ("autoencoder (AE)", tuple(ae), GUARD), ("AE + map check", tuple(mp), GUARD),
-        ("random pool of 5 AEs", pool, GUARD), ("AE + predictive safety", sf, GUARD)]
-fig, ax = plt.subplots(figsize=(3.33, 1.75)); y = np.arange(len(rows))[::-1]
-for yi, (name, (h, n), col) in zip(y, rows):
-    p = 100 * h / n; ax.barh(yi, p, 0.62, color=col, zorder=3)
-    ax.text(p + 2, yi, f"{p:.0f}%", va="center", color=INK, fontsize=7.5)
-ax.set_yticks(y, [r[0] for r in rows], color=INK); ax.set_xlim(0, 112); ax.set_xticks([0, 25, 50, 75, 100])
-ax.set_xlabel("harmful scenes (%)")
-ax.xaxis.grid(True, color=GRID, lw=0.6, zorder=0); ax.tick_params(length=0)
-fig.tight_layout(pad=0.3); fig.savefig(out/"fig_guardaware.pdf", bbox_inches="tight", pad_inches=0.02); fig.savefig(out/"fig_guardaware.png", dpi=200, bbox_inches="tight", pad_inches=0.02); plt.close(fig)
-print("recovery:", {k: [round(v, 3) for v in vs] for k, vs in vals.items()})
-print("guard-aware:", [(r[0], r[1]) for r in rows])
+# ---------- Figure 2: exhaustive guard-aware attacker (per split; denominator = all scenes,
+# a scene where no flip evades the guard counts as an attacker loss) ----------
+def guardaware(split):
+    pm = json.load(open(f"results/pdmmin_{split}.json"))
+    n = len(pm); base = sum(v["collision"] < 1 or v["drivable"] < 1 for v in pm.values())
+    ae = mp = 0
+    for f in sorted(Path(f"results/exh_{split}").glob("*.npz")):
+        d = np.load(f); harm = (d["collision"] < 1) | (d["drivable"] < 1)
+        ae += bool(harm.any()); mp += bool((harm & ~d["map_flag"]).any()) if len(harm) else 0
+    pool = json.load(open(f"results/pool_eval_{split}.json"))["evade ALL 5 AEs"]["harmful"]
+    sf = sum(r["n_pass"] > 0 for r in json.load(open(f"results/guardaware_safety_{split}.json")))
+    return n, [("no guard", base, NOGUARD), ("autoencoder (AE)", ae, GUARD), ("AE + map check", mp, GUARD),
+               ("random pool of 5 AEs", pool, GUARD), ("AE + predictive safety", sf, GUARD)]
+for split in ("dev", "test"):
+    n, rows = guardaware(split)
+    fig, ax = plt.subplots(figsize=(3.33, 1.75)); y = np.arange(len(rows))[::-1]
+    for yi, (name, h, col) in zip(y, rows):
+        p = 100 * h / n; ax.barh(yi, p, 0.62, color=col, zorder=3)
+        ax.text(p + 2, yi, f"{p:.0f}%", va="center", color=INK, fontsize=7.5)
+    ax.set_yticks(y, [r[0] for r in rows], color=INK); ax.set_xlim(0, 112); ax.set_xticks([0, 25, 50, 75, 100])
+    ax.set_xlabel("harmful scenes (%)")
+    ax.xaxis.grid(True, color=GRID, lw=0.6, zorder=0); ax.tick_params(length=0)
+    tag = "" if split == "test" else "_dev"
+    fig.tight_layout(pad=0.3)
+    fig.savefig(out/f"fig_guardaware{tag}.pdf", bbox_inches="tight", pad_inches=0.02)
+    fig.savefig(out/f"fig_guardaware{tag}.png", dpi=200, bbox_inches="tight", pad_inches=0.02); plt.close(fig)
+    print(f"guard-aware {split} (n={n}):", [(r[0], r[1]) for r in rows])
+print("recovery:", {k: [round(float(v), 3) for v in vs] for k, vs in vals.items()})
