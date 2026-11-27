@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from actionguard.decode import load_codebook, decode_tokens
-from actionguard.attack import strongest_one_token_attack
+from actionguard.attack_uada import strongest_one_token_attack
 from actionguard.guard import traj_to_vector
 from actionguard.ae_jax import JaxAEDetector
 from actionguard.rules import PhysicsRule

@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from actionguard.decode import load_codebook, decode_tokens
-from actionguard.attack import fast_uada_attack
+from actionguard.attack_uada import fast_uada_attack
 from actionguard.guard import traj_to_vector
 from actionguard.ae_jax import JaxAEDetector
 N=int(os.environ.get("N","1000")); SEED=int(os.environ.get("SEED","20261124")); THR=float(os.environ.get("THR","0.254"))
