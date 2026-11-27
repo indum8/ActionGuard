@@ -24,3 +24,24 @@ def decode_tokens(token_ids, codebook, action_start_id=ACTION_START_ID):
         head = np.arctan2(d[1], d[0])                # next heading
         out.append((pos[0], pos[1], head))
     return np.asarray(out)                           # (T, 3): x, y, heading
+
+
+def decode_batch(token_matrix, codebook, action_start_id=ACTION_START_ID):
+    """Vectorized decode of B token sequences at once: (B, L) ints -> (B, L, 3).
+    Identical to decode_tokens per row, batched over B for speed."""
+    idx = np.asarray(token_matrix, dtype=np.int64) - action_start_id
+    B, L = idx.shape
+    segs = codebook[idx]
+    pos = np.zeros((B, 2)); head = np.zeros(B); out = np.empty((B, L, 3))
+    for k in range(L):
+        c = np.cos(head); s = np.sin(head)
+        R = np.empty((B, 2, 2))
+        R[:, 0, 0] = c; R[:, 0, 1] = s; R[:, 1, 0] = -s; R[:, 1, 1] = c
+        seg = segs[:, k].reshape(B, 24, 2)
+        glob = (seg @ R + pos[:, None, :]).reshape(B, 6, 4, 2)
+        last = glob[:, -1]
+        pos = last.mean(axis=1)
+        d = last[:, 0] - last[:, 3]
+        head = np.arctan2(d[:, 1], d[:, 0])
+        out[:, k, 0] = pos[:, 0]; out[:, k, 1] = pos[:, 1]; out[:, k, 2] = head
+    return out
