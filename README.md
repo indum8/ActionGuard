@@ -48,7 +48,7 @@ actionguard/
   decode.py        standalone numpy decoder (+ batched decode_batch), validated identical to AutoVLA
   attack.py        PDM-min attack (drift shortlist -> PDM-score top-K -> lowest score) and the exhaustive
                    guard-aware attack (evading_flips, guard_aware_attack); scorer/detector/check injected
-  guard.py         27-dim per-step motion vector (AE input; batched traj_to_vectors) + kinematic features
+  guard.py         27-dim per-step motion vector (AE input; batched traj_to_vectors) + kinematics for rules.py
   rules.py         physics / friction-circle rules (baseline)
   ae_jax.py        MLPAEDetector (27-64-6-64-27 ReLU), trained with JAX/optax and scored with a jitted JAX pass
   ae_jax_np.py     numpy copy of the same detector for the navsim env (jax cannot load there; scores match to 1e-6)

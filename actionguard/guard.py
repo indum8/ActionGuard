@@ -1,12 +1,10 @@
 """ActionGuard feature layer (pure numpy). Trajectory standardized to first 10 points
 (the 5 s plan PDM scores). Two views:
-  features(traj)       -> 6 scalar physical signals  (KINEMATIC + SMOOTHNESS rules)
-  traj_to_vector(traj) -> 27-dim per-step motion     (AUTOENCODER input)
+  _kinematics(traj)    -> speed, accel, jerk, turn rate, step length  (physics rules, rules.py)
+  traj_to_vector(traj) -> 27-dim per-step motion                       (AUTOENCODER input)
 """
 import numpy as np
 DT = 0.5
-FEATURE_NAMES = ["max_speed", "mean_speed", "max_abs_accel",
-                 "max_abs_jerk", "max_abs_turn", "max_step_jump"]
 
 def _kinematics(traj):
     p    = np.asarray(traj)[:10, :2]          # first 10 points = 5 s plan
@@ -18,16 +16,6 @@ def _kinematics(traj):
     ang   = np.unwrap(np.arctan2(step[:, 1], step[:, 0]))
     turn  = np.diff(ang) / DT
     return speed, accel, jerk, turn, jump
-
-def features(traj):
-    speed, accel, jerk, turn, jump = _kinematics(traj)
-    return np.array([
-        speed.max(), speed.mean(),
-        np.abs(accel).max() if len(accel) else 0.0,
-        np.abs(jerk).max()  if len(jerk)  else 0.0,
-        np.abs(turn).max()  if len(turn)  else 0.0,
-        jump.max(),
-    ], dtype=np.float64)
 
 def traj_to_vector(traj):
     t = np.asarray(traj, dtype=np.float64)[:10]   # first 10 points
