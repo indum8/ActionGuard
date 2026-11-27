@@ -132,8 +132,9 @@ Script defaults are the evaluated settings.
 | safety-check feasibility (DEV) | `[nv] python scripts/cal_full_score.py && python scripts/feas_safety.py` | FA 2.7%, attacker 38/100 |
 | **final TEST evaluation** | `[nv] python scripts/final_eval_safety.py test` | detection, false alarms, three-world PDMS |
 | exhaustive guard-aware attack | `[nv] SPLIT=test python scripts/guard_aware_exhaustive.py` (and `SPLIT=dev`; resumable) | `results/exh_{split}/*.npz` |
-| guard-aware summary | `[ag] python scripts/exh_summary.py test` | AE 175 harmful scenes |
+| guard-aware summary | `[ag] python scripts/exh_summary.py test` | AE 175 harmful scenes; top-K search 49% (K=50) ... 90% (K=1000) vs 94% exhaustive |
 | vs predictive safety | `[nv] python scripts/guardaware_safety.py test` | attacker wins 65/187 (all collisions) |
+| per-plan latency | `[nv] OMP_NUM_THREADS=1 python scripts/latency.py` | 11.1 ms median (AE 0.06 ms, safety 11.0 ms), one core |
 | figures | `[ag] python scripts/make_figures.py` | `results/figures/*.pdf` (TEST; `_dev` variants) |
 
 Scoring is parallel (`WORKERS`, default 24 to 44). The exhaustive attack takes about 1 to 3 hours per split on a 48-core machine.

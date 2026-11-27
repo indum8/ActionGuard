@@ -16,3 +16,17 @@ for name, rows in R.items():
     a = np.array(rows, dtype=float); ok = ~np.isnan(a[:, 0])
     print(f"  {name:9}: worst evading flip mean PDMS {np.nanmean(a[:,0]):.3f} | harmful {int(a[ok,1].sum())}/{ok.sum()} scenes"
           f" | no evading flip in {int((~ok).sum())} | median evading flips {np.median(a[:,2]):.0f}, of which harmful {np.median(a[:,3]):.0f}")
+
+# How much would a cheaper top-K search (rank evading flips by drift, PDM-score only the top K) underestimate
+# the attacker? Uses the same saved scores; no new PDM calls. Denominator = all scenes (no evading flip = loss).
+print(f"\n[{SPLIT}] top-K-by-drift search vs exhaustive (AE-evading flips), harmful scenes:")
+for K in (50, 100, 200, 500, 1000, None):
+    harm = 0
+    for f in files:
+        d = np.load(f)
+        if len(d["score"]) == 0: continue
+        idx = np.argsort(-d["drift"])[:K] if K else np.arange(len(d["score"]))
+        j = idx[np.argmin(d["score"][idx])]
+        harm += bool(d["collision"][j] < 1 or d["drivable"][j] < 1)
+    name = "exhaustive" if K is None else f"top-{K}"
+    print(f"  {name:>11}: {harm}/{len(files)} ({100*harm/len(files):.0f}%)")
