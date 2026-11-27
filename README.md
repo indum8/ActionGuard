@@ -31,6 +31,7 @@ camera + prompt ─► AutoVLA ─► 10 action tokens ─► codebook decode �
 | One-token **PDM-min** attack | TEST (187) | PDMS 0.951 → **0.009**; collision or road departure in **94%** (176/187) |
 | ActionGuard detection (guard-unaware attacker) | TEST | **100%** of harmful attacks; false alarms 1.6% (AE) / 4.3% (AE + safety) |
 | Recovery (attacked + guard) | TEST | PDMS 0.009 → **0.664**; clean cost 0.951 → 0.938 |
+| Same on 1000 further held-out scenes | EXT (1000) | attack 0.946 → 0.016 (94.5% harmful); ActionGuard catches **99.9%** (944/945) at 3.4% false alarms; recovery → 0.641 |
 | **Exhaustive guard-aware attacker**, harmful scenes | TEST (187) | AE 94% · **AE + predictive safety 35%** |
 | (same, tuning split) | DEV (100) | AE 97% · **AE + predictive safety 38%** |
 
@@ -165,6 +166,9 @@ Script defaults are the evaluated settings.
 | final AE | `[ag] python scripts/train_ae_mlp.py` | `results/ae_mlp.npz` (threshold 0.1436) |
 | safety-check feasibility (DEV) | `[nv] python scripts/cal_full_score.py && python scripts/feas_safety.py` | FA 2.7%, attacker 38/100 |
 | **final TEST evaluation** | `[nv] python scripts/final_eval_safety.py test` | detection, false alarms, three-world PDMS |
+| EXT split (1000 more scenes) | `[nv] python scripts/make_ext_split.py` | `data/splits/ext.json` (versioned) |
+| EXT autoencoder | `[ag] EXCLUDE=dev,test,ext OUT=results/ae_train_ext.npy python scripts/build_ae_trainset.py && TRAIN=results/ae_train_ext.npy OUT=results/ae_mlp_ext.npz python scripts/train_ae_mlp.py` | threshold 0.1476 |
+| EXT attack + evaluation | `[ag] SPLIT=ext python scripts/pdm_min_shortlist.py`, `[nv] SPLIT=ext python scripts/pdm_min_score.py`, `[nv] MODEL=results/ae_mlp_ext.npz python scripts/final_eval_safety.py ext` | 99.9% at 3.4% FA; PDMS 0.016 → 0.641 |
 | exhaustive guard-aware attack | `[nv] SPLIT=test python scripts/guard_aware_exhaustive.py` (and `SPLIT=dev`; resumable) | `results/exh_{split}/*.npz` |
 | guard-aware summary | `[ag] python scripts/exh_summary.py test` | AE 175 harmful scenes; top-K search 49% (K=50) ... 90% (K=1000) vs 94% exhaustive |
 | vs predictive safety | `[nv] python scripts/guardaware_safety.py test` | attacker wins 65/187 (all collisions) |

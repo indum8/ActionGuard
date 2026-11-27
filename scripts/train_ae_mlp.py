@@ -8,8 +8,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from actionguard.ae_jax import MLPAEDetector
 
 SIZES, STEPS, LR = [27, 64, 6, 64, 27], 6000, 3e-3
-SEED, OUT = 0, "results/ae_mlp.npz"
-X = np.load("results/ae_train_27.npy").astype(np.float32)
+import os
+SEED = 0
+TRAIN = os.environ.get("TRAIN", "results/ae_train_27.npy")   # EXT model: results/ae_train_ext.npy
+OUT = os.environ.get("OUT", "results/ae_mlp.npz")                 # EXT model: results/ae_mlp_ext.npz
+X = np.load(TRAIN).astype(np.float32)
 idx = np.random.default_rng(20261124).permutation(len(X)); ncal = len(X) // 10
 Xcal, Xtr = X[idx[:ncal]], X[idx[ncal:]]
 mu, sd = Xtr.mean(0), Xtr.std(0) + 1e-6

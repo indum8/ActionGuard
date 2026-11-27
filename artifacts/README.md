@@ -12,6 +12,7 @@ keeps scene ids, swapped positions, replacement token ids and all scores.
 
 | file | contents | paper |
 |---|---|---|
+| `model/ae_mlp_ext.npz` | the same recipe retrained without the 1000 EXT scenes (threshold 0.1476), used only on EXT | §5 |
 | `model/ae_mlp.npz` | trained motion autoencoder (27-64-6-64-27 ReLU, weights, normalization, threshold 0.1436); load with `actionguard.ae_jax.MLPAEDetector.load` | §4 |
 | `results/ae_sweep_dev.json` | DEV comparison of 10 autoencoder variants | §4 |
 | `results/pdmmin_{dev,test}.json` | PDM-min attack per scene: chosen position and token, PDM score and sub-scores | Table 1 |
@@ -19,6 +20,7 @@ keeps scene ids, swapped positions, replacement token ids and all scores.
 | `results/nominal_scores_300.jsonl` | PDM scores of AutoVLA's nominal plans for the 300-scene pool (source of the DEV/TEST splits) | §2 |
 | `results/cal1000_pdm.npy` | PDM scores of 1000 calibration plans (scorer-safe vs unsafe) | Table 2 |
 | `results/feas_safety_dev.json` | safety-check flags (buffers 0 / 0.5 / 1 m) on calibration plans, DEV nominal and attacked plans, and the harmful guard-evading swaps | Table 2 |
+| `results/final_eval_safety_ext.json`, `results/pdmmin_ext.json`, `results/pdmmin_allscores_ext.json`, `results/nominal_ext.jsonl` | the same evaluation on the EXT split (1000 further held-out scenes, `data/splits/ext.json`) | §5, Table 3 |
 | `results/final_eval_safety_test.json` | TEST per scene: autoencoder and safety-check flags for nominal and attacked plans, PDMS with and without the fallback | Table 3, Figure 3 |
 | `results/exh_{dev,test}.npz` | exhaustive guard-aware attack: every autoencoder-evading swap per scene (position, token, drift, AE error, PDM score, collision, drivable); `count` gives swaps per scene in `scene` order | Figures 4, 5 |
 | `results/guardaware_safety_{dev,test}.json` | per scene: harmful evading swaps and how many also pass the safety check | Figure 4 |

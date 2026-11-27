@@ -12,14 +12,16 @@ for sub in ("model", "results", "figures"):
     (A / sub).mkdir(parents=True, exist_ok=True)
 
 shutil.copy(R / "ae_mlp.npz", A / "model/ae_mlp.npz")
+shutil.copy(R / "ae_mlp_ext.npz", A / "model/ae_mlp_ext.npz")
 for f in ("ae_sweep_dev.json", "cal1000_pdm.npy", "feas_safety_dev.json", "final_eval_safety_test.json",
+          "final_eval_safety_ext.json", "nominal_ext.jsonl",
           "guardaware_safety_dev.json", "guardaware_safety_test.json"):
     shutil.copy(R / f, A / "results" / f)
 
 def strip(d):                                     # drop token sequences, keep everything else
     return {k: v for k, v in d.items() if k not in ("perturbed_tokens", "tokens")}
 
-for split in ("dev", "test"):
+for split in ("dev", "test", "ext"):
     pm = json.load(open(R / f"pdmmin_{split}.json"))
     out = {}
     for s, v in pm.items():

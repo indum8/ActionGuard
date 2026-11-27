@@ -46,6 +46,21 @@ check("pdms", "PDMS nominal + guard", np.where(gN, fbN, g("nom")).mean(), "0.938
 check("pdms", "PDMS attacked", g("att").mean(), "0.009")
 check("pdms", "PDMS attacked + guard", np.where(gA, fbA, g("att")).mean(), "0.664")
 
+print("EXT: 1000 further held-out scenes (Section 5, Table 3)")
+pe = load("pdmmin_ext.json"); ce = np.array([v["collision"] for v in pe.values()]); de = np.array([v["drivable"] for v in pe.values()])
+check("ext", "EXT attacked mean PDMS", np.mean([v["score"] for v in pe.values()]), "0.016")
+check("ext", "EXT harmful scenes", f"{harmful(ce, de).sum()}/{len(pe)}", "945/1000")
+E = load("final_eval_safety_ext.json"); ge = lambda k: np.array([r[k] for r in E])
+hE, aN, aA, sN, sA = ge("harm"), ge("aeN"), ge("aeA"), ge("sfN"), ge("sfA")
+for name, fN, fA, fa_p, dh_p in (("autoencoder", aN, aA, "1.8%", "98.3%"), ("safety check", sN, sA, "1.7%", "98.4%"),
+                                 ("ActionGuard (either)", aN | sN, aA | sA, "3.4%", "99.9%")):
+    check("ext", f"EXT {name}: false alarms", 100 * fN.mean(), fa_p, pct)
+    check("ext", f"EXT {name}: detection of harmful", 100 * fA[hE].mean(), dh_p, pct)
+check("ext", "EXT harmful attacks caught by ActionGuard", f"{(aA | sA)[hE].sum()}/{hE.sum()}", "944/945")
+fN_ = np.array([np.nan if r["fbN"] is None else r["fbN"] for r in E]); fA_ = np.array([np.nan if r["fbA"] is None else r["fbA"] for r in E])
+check("ext", "EXT PDMS nominal", ge("nom").mean(), "0.946")
+check("ext", "EXT PDMS nominal + guard", np.where(aN | sN, fN_, ge("nom")).mean(), "0.937")
+check("ext", "EXT PDMS attacked + guard", np.where(aA | sA, fA_, ge("att")).mean(), "0.641")
 print("Autoencoder (Section 4)")
 m = np.load(A / "model/ae_mlp.npz")
 check("ae", "threshold tau", float(m["threshold"]), "0.1436", "{:.4f}")
