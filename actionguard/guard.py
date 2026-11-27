@@ -34,3 +34,10 @@ def traj_to_vector(traj):
     d_pos  = np.diff(t[:, :2], axis=0)            # (9,2)
     d_head = np.diff(np.unwrap(t[:, 2]))          # (9,)
     return np.concatenate([d_pos.ravel(), d_head])   # (27,)
+
+def traj_to_vectors(trajs):
+    """Batched traj_to_vector: (B, >=10, 3) -> (B, 27). Same values and order as traj_to_vector per row."""
+    t = np.asarray(trajs, dtype=np.float64)[:, :10]
+    d_pos  = np.diff(t[:, :, :2], axis=1).reshape(len(t), 18)
+    d_head = np.diff(np.unwrap(t[:, :, 2], axis=1), axis=1)
+    return np.concatenate([d_pos, d_head], axis=1)

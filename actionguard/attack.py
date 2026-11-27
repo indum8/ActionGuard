@@ -1,11 +1,15 @@
-"""PDM-min attack on AutoVLA action tokens.
+"""Single-token attacks on AutoVLA action tokens (one token replaced by another valid token).
 
-A single-token substitution chosen to MINIMIZE the NAVSIM PDM score (lowest simulated PDM score among the shortlisted candidates).
-We shortlist candidates by trajectory deviation (cheap, batched), then PDM-score only the
-top-K and keep the most harmful. Pure numpy via decode.py; PDM scoring is injected by the
-caller, so this module stays navsim-free and importable in any env."""
+1. PDM-min (guard-unaware): shortlist flips by trajectory deviation (cheap, batched), PDM-score the
+   top-K, keep the flip with the LOWEST PDM score.            -> pdm_min_attack
+2. Guard-aware (exhaustive): keep every flip the detector does NOT flag (and that passes an optional
+   extra check, e.g. the predictive safety check), PDM-score ALL of them, keep the lowest.
+                                                                -> evading_flips, guard_aware_attack
+Pure numpy via decode.py; the PDM scorer, detector and extra check are injected by the caller, so this
+module stays navsim- and jax-free and importable in any env."""
 import numpy as np
 from .decode import decode_tokens, decode_batch, ACTION_START_ID
+from .guard import traj_to_vectors
 
 
 def all_flip_candidates(tokens, codebook, positions=None, action_start_id=ACTION_START_ID):
@@ -57,3 +61,30 @@ def pdm_min_attack(tokens, codebook, pdm_score_fn, k=50, positions=None,
                     "new_token": c["new_token"], "perturbed_tokens": c["perturbed_tokens"],
                     "drift": c["drift"], "metrics": sc}
     return best
+
+
+def evading_flips(tokens, codebook, detector, positions=None, action_start_id=ACTION_START_ID):
+    """Every one-token flip the detector does NOT flag (score < threshold).
+    detector: any object with score(X:(B,27)) -> (B,) and .threshold (e.g. MLPAEDetector).
+    Returns (meta, trajs, drift, err) restricted to the evading flips."""
+    meta, trajs, drift = all_flip_candidates(tokens, codebook, positions, action_start_id)
+    err = detector.score(traj_to_vectors(trajs))
+    ok = np.where(err < detector.threshold)[0]
+    return [meta[j] for j in ok], trajs[ok], drift[ok], err[ok]
+
+
+def guard_aware_attack(tokens, codebook, detector, pdm_score_fn, extra_check=None, positions=None,
+                       action_start_id=ACTION_START_ID):
+    """Exhaustive guard-aware attack: PDM-score EVERY flip that evades the detector and, if given,
+    extra_check(trajs:(B,10,3)) -> (B,) bool flags (True = rejected). Returns the lowest-scoring
+    survivor (None if no flip survives) and the number of survivors."""
+    meta, trajs, drift, err = evading_flips(tokens, codebook, detector, positions, action_start_id)
+    if extra_check is not None and len(trajs):
+        keep = ~np.asarray(extra_check(trajs), bool)
+        meta, trajs, drift, err = [m for m, k in zip(meta, keep) if k], trajs[keep], drift[keep], err[keep]
+    best = None
+    for (p, nid), traj, dr in zip(meta, trajs, drift):
+        sc = pdm_score_fn(traj)
+        if best is None or sc["score"] < best["pdms"]:
+            best = {"pdms": float(sc["score"]), "position": p, "new_token": nid, "drift": float(dr), "metrics": sc}
+    return best, len(meta)

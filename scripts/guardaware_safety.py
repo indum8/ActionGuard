@@ -1,5 +1,6 @@
 """Exhaustive guard-aware attacker vs AE + predictive safety check (codeclean env), any split.
-Uses results/exh_{SPLIT}/*.npz (every AE-evading flip, PDM-scored). The attacker wins a scene if at least one
+Uses results/exh_{SPLIT}/*.npz (every AE-evading flip, PDM-scored), so it is the cached, staged form of
+actionguard.attack.guard_aware_attack(..., extra_check=safety). The attacker wins a scene if at least one
 HARMFUL flip evades both the AE and the safety check (buffer 0). Saves results/guardaware_safety_{SPLIT}.json."""
 import os, sys, json
 from pathlib import Path
