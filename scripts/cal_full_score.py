@@ -1,3 +1,6 @@
+"""PDM-score the 1000 calibration nominal plans (scenes outside DEV/TEST; same selection as feas_safety.py).
+Saves results/cal1000_pdm.npy: [score, no_at_fault_collisions, drivable_area_compliance, ttc]. Run BEFORE
+feas_safety.py, which uses it to measure false alarms only on plans the scorer itself rates safe."""
 import sys, json, random
 from pathlib import Path
 from multiprocessing import Pool
@@ -17,9 +20,6 @@ if __name__ == "__main__":
     random.Random(7).shuffle(cal); cal = cal[:1000]
     with Pool(10) as p: S = np.array(p.map(work, cal))
     np.save("results/cal1000_pdm.npy", S)
-    F = json.load(open("results/feas_safety_dev.json"))["cal"]
     safe = (S[:, 1] == 1) & (S[:, 2] == 1)
     print(f"calibration nominal: {len(S)} | scorer-safe (no collision, on-road): {safe.sum()} | scorer-unsafe: {(~safe).sum()}")
-    for b in ("0.0", "0.5", "1.0"):
-        f = np.array([c["off"][0] or c["col" + b][0] for c in F])
-        print(f"  buffer {b}: FA on scorer-SAFE plans {100*f[safe].mean():.1f}% | catches scorer-UNSAFE nominal {100*f[~safe].mean():.1f}%")
+    print("saved results/cal1000_pdm.npy")

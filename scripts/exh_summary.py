@@ -4,10 +4,10 @@ from pathlib import Path
 import numpy as np
 SPLIT = sys.argv[1] if len(sys.argv) > 1 else "dev"
 files = sorted(Path(f"results/exh_{SPLIT}").glob("*.npz"))
-R = {"AE only": [], "AE + map": []}
+R = {"AE only": []}
 for f in files:
     d = np.load(f); harm = (d["collision"] < 1) | (d["drivable"] < 1)
-    for name, mask in [("AE only", np.ones(len(d["score"]), bool)), ("AE + map", ~d["map_flag"])]:
+    for name, mask in [("AE only", np.ones(len(d["score"]), bool))]:
         if mask.sum() == 0: R[name].append((np.nan, False, 0, 0)); continue
         j = np.argmin(np.where(mask, d["score"], np.inf))
         R[name].append((d["score"][j], harm[j], mask.sum(), (harm & mask).sum()))

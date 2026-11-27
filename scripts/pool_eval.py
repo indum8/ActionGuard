@@ -24,8 +24,7 @@ nv = np.stack([traj_to_vector(decode_tokens(nom[s], cb)[:10]) for s in scenes])
 fa = [100 * np.mean(m.is_attack(nv)) for m in pool]
 print(f"[{SPLIT}] per-member FA on nominal: {np.round(fa,1).tolist()}  -> random-member FA ~{np.mean(fa):.1f}%"
       f" | union-of-all FA {100*np.mean(np.any([m.is_attack(nv) for m in pool],0)):.1f}%")
-cfg = {f"AE seed0 only": (1, False), "AE seed0 + map": (1, True),
-       "evade ALL 5 AEs": (5, False), "evade ALL 5 AEs + map": (5, True)}
+cfg = {"AE seed0 only": 1, "evade ALL 5 AEs": 5}
 res = {k: [] for k in cfg}; per_member_catch = []
 for s in scenes:
     f = Path(f"results/exh_{SPLIT}/{s}.npz")
@@ -39,9 +38,8 @@ for s in scenes:
     flags = np.stack([m.is_attack(V) for m in pool])            # (5, n) ; row 0 ~ all False by construction
     harm = (d["collision"] < 1) | (d["drivable"] < 1)
     j0 = np.argmin(d["score"]); per_member_catch.append(flags[1:, j0].mean())   # does a secret other member catch seed-0's worst?
-    for k, (n_ae, use_map) in cfg.items():
+    for k, n_ae in cfg.items():
         ok = ~flags[:n_ae].any(0)
-        if use_map: ok &= ~d["map_flag"]
         res[k].append((d["score"][ok].min(), harm[ok][np.argmin(d["score"][ok])]) if ok.any() else (np.nan, False))
 print(f"scenes with exhaustive data: {len(res[next(iter(res))])}")
 print(f"{'attacker must evade':24}{'worst mean PDMS':>16}{'harmful scenes':>16}{'no evading flip':>17}")

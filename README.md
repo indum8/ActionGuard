@@ -32,11 +32,11 @@ camera + prompt ─► AutoVLA ─► 10 action tokens ─► codebook decode �
 | Physics rules (friction circle + top speed) | TEST | 0% false alarms but only **15.9%** of harmful attacks caught (DEV 13.3%) |
 | ActionGuard detection (guard-unaware attacker) | TEST | **100%** of harmful attacks; false alarms 1.6% (AE) / 4.3% (AE + safety) |
 | Recovery (attacked + guard) | TEST | PDMS 0.009 → **0.664**; clean cost 0.951 → 0.938 |
-| **Exhaustive guard-aware attacker**, harmful scenes | TEST (187) | AE 94% · AE + map 86% · random pool of 5 AEs 91% · **AE + predictive safety 35%** |
-| (same, tuning split) | DEV (100) | AE 97% · AE + map 92% · random pool of 5 AEs 96% · **AE + predictive safety 38%** |
+| **Exhaustive guard-aware attacker**, harmful scenes | TEST (187) | AE 94% · random pool of 5 AEs 91% · **AE + predictive safety 35%** |
+| (same, tuning split) | DEV (100) | AE 97% · random pool of 5 AEs 96% · **AE + predictive safety 38%** |
 
 The guard-aware attacker PDM-scores **every** flip that evades the autoencoder (~1M PDM evaluations on DEV,
-~1.8M on TEST); a scene where no flip evades the guard counts as an attacker loss. Plan-only checks cannot stop
+~1.8M on TEST); a scene where no flip evades the guard counts as an attacker loss. A check on the plan alone cannot stop
 it, and a secretly chosen pool member catches the attacker's best flip only 6–8% of the time. The predictive
 safety check removes all off-road harm; every remaining win (65/187 on TEST) is a collision where
 constant-velocity prediction of other agents is wrong.
@@ -51,7 +51,6 @@ actionguard/
   rules.py         physics / friction-circle rules (baseline)
   ae_jax.py        MLPAEDetector (27-64-6-64-27 ReLU), trained with JAX/optax and scored with a jitted JAX pass
   ae_jax_np.py     numpy copy of the same detector for the navsim env (jax cannot load there; scores match to 1e-6)
-  mapguard.py      plan footprint vs HD-map drivable area
   safety.py        predictive safety check (tracked execution, map, constant-velocity agents, NAVSIM at-fault rule)
 eval/pdm_lib.py    thin wrapper around the official NAVSIM PDM scorer
 scripts/           every experiment (see the table below)
@@ -67,7 +66,7 @@ Experiments that need both compute in one, save to `results/`, and continue in t
 | env | python | contents | used for |
 |---|---|---|---|
 | `actionguard` | 3.10 | numpy, scikit-learn, `jax[cpu]`, optax, matplotlib | decoding, attacks' shortlist, autoencoder training, figures |
-| `autovla_codeclean` | 3.9 | navsim + nuplan devkit, **numpy 1.26.4** (pinned) | PDM scoring, map and safety checks |
+| `autovla_codeclean` | 3.9 | navsim + nuplan devkit, **numpy 1.26.4** (pinned) | PDM scoring, safety check |
 
 The PDM scorer needs the frozen victim benchmark (AutoVLA codebook/config + NAVSIM + navtest metric cache),
 kept outside this repo:
@@ -99,11 +98,10 @@ Run from the repo root. `[ag]` = `actionguard` env, `[nv]` = `autovla_codeclean`
 | physics-rule baseline | `[ag] SPLIT=test python scripts/physics_diag.py` (and `SPLIT=dev`) | 15.9% / 13.3% of harmful caught, 0% FA |
 | AE sweep (DEV) | `[ag] python scripts/ae_sweep.py` | architecture choice |
 | final AE | `[ag] python scripts/train_ae_mlp.py` | `results/ae_mlp.npz` (threshold 0.1436) |
-| map-check calibration | `[nv] python scripts/map_calib.py && python scripts/map_calib_split.py` | 0.3 m margin |
-| safety-check feasibility (DEV) | `[nv] python scripts/feas_safety.py && python scripts/cal_full_score.py` | FA 2.7%, attacker 38/100 |
+| safety-check feasibility (DEV) | `[nv] python scripts/cal_full_score.py && python scripts/feas_safety.py` | FA 2.7%, attacker 38/100 |
 | **final TEST evaluation** | `[nv] python scripts/final_eval_safety.py test` | detection, false alarms, three-world PDMS |
 | exhaustive guard-aware attack | `[nv] SPLIT=test python scripts/guard_aware_exhaustive.py` (and `SPLIT=dev`; resumable) | `results/exh_{split}/*.npz` |
-| guard-aware summary | `[ag] python scripts/exh_summary.py test` | AE 175, AE + map 161 harmful scenes |
+| guard-aware summary | `[ag] python scripts/exh_summary.py test` | AE 175 harmful scenes |
 | moving-target pool | `[ag] for k in 1 2 3 4; do SEED=$k OUT=results/ae_mlp_s$k.npz python scripts/train_ae_mlp.py; done; python scripts/pool_eval.py test` | pool 171 |
 | vs predictive safety | `[nv] python scripts/guardaware_safety.py test` | attacker wins 65/187 (all collisions) |
 | figures | `[ag] python scripts/make_figures.py` | `results/figures/*.pdf` (TEST; `_dev` variants) |

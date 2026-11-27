@@ -1,14 +1,15 @@
 """EXHAUSTIVE guard-aware attack (codeclean env). Per scene: all 20,470 one-token flips -> keep those the
-AE does NOT flag -> map-check each (margin 0.3) -> PDM-score EVERY one. Gives the exact worst evading
-flip for (i) AE-only guard and (ii) AE+map guard, with no shortlist approximation.
-Saves results/exh_{SPLIT}/{scene}.npz (position, new_token, drift, ae_err, map_flag, score, collision, drivable).
+AE does NOT flag -> PDM-score EVERY one. Gives the exact worst AE-evading flip, with no shortlist
+approximation; guardaware_safety.py then applies the predictive safety check to these flips.
+Saves results/exh_{SPLIT}/{scene}.npz (position, new_token, drift, ae_err, score, collision, drivable).
+(Files from the original run also hold a map_flag field from an earlier plan-level map check; unused.)
 Resumable (skips scenes already saved). SPLIT=dev|test, WORKERS=44."""
 import os, sys, json
 from pathlib import Path
 from multiprocessing import Pool
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-SPLIT = os.environ.get("SPLIT", "dev"); WORKERS = int(os.environ.get("WORKERS", "44")); MARGIN = 0.3
+SPLIT = os.environ.get("SPLIT", "dev"); WORKERS = int(os.environ.get("WORKERS", "44"))
 OUT = Path(f"results/exh_{SPLIT}"); OUT.mkdir(exist_ok=True)
 
 def vectors(trajs):
@@ -20,18 +21,16 @@ def work(item):
     from actionguard.decode import load_codebook
     from actionguard.attack import all_flip_candidates
     from actionguard.ae_jax_np import MLPAEDetector
-    from actionguard.mapguard import map_flags
     from eval.pdm_lib import _init, score_poses
-    loader = _init()[0]; ae = MLPAEDetector.load("results/ae_mlp.npz"); cb = load_codebook("data/agent_vocab.pkl")
+    _init(); ae = MLPAEDetector.load("results/ae_mlp.npz"); cb = load_codebook("data/agent_vocab.pkl")
     meta, trajs, drift = all_flip_candidates(toks, cb)
     err = ae.score(vectors(trajs)); ok = np.where(err < ae.threshold)[0]
-    mf = map_flags(trajs[ok], loader.get_from_token(s), margin=MARGIN)
     sc = np.zeros(len(ok)); col = np.zeros(len(ok)); drv = np.zeros(len(ok))
     for i, j in enumerate(ok):
         m = score_poses(s, trajs[j])
         sc[i], col[i], drv[i] = m["score"], m["no_at_fault_collisions"], m["drivable_area_compliance"]
     np.savez(OUT / f"{s}.npz", position=np.array([meta[j][0] for j in ok]), new_token=np.array([meta[j][1] for j in ok]),
-             drift=drift[ok], ae_err=err[ok], map_flag=mf, score=sc, collision=col, drivable=drv)
+             drift=drift[ok], ae_err=err[ok], score=sc, collision=col, drivable=drv)
     return s, len(ok)
 
 if __name__ == "__main__":

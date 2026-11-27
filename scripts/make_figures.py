@@ -36,13 +36,13 @@ fig.tight_layout(pad=0.3); fig.savefig(out/"fig_recovery.pdf", bbox_inches="tigh
 def guardaware(split):
     pm = json.load(open(f"results/pdmmin_{split}.json"))
     n = len(pm); base = sum(v["collision"] < 1 or v["drivable"] < 1 for v in pm.values())
-    ae = mp = 0
+    ae = 0
     for f in sorted(Path(f"results/exh_{split}").glob("*.npz")):
         d = np.load(f); harm = (d["collision"] < 1) | (d["drivable"] < 1)
-        ae += bool(harm.any()); mp += bool((harm & ~d["map_flag"]).any()) if len(harm) else 0
+        ae += bool(harm.any())
     pool = json.load(open(f"results/pool_eval_{split}.json"))["evade ALL 5 AEs"]["harmful"]
     sf = sum(r["n_pass"] > 0 for r in json.load(open(f"results/guardaware_safety_{split}.json")))
-    return n, [("no guard", base, NOGUARD), ("autoencoder (AE)", ae, GUARD), ("AE + map check", mp, GUARD),
+    return n, [("no guard", base, NOGUARD), ("autoencoder (AE)", ae, GUARD),
                ("random pool of 5 AEs", pool, GUARD), ("AE + predictive safety", sf, GUARD)]
 for split in ("dev", "test"):
     n, rows = guardaware(split)
