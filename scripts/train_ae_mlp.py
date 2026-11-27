@@ -1,5 +1,4 @@
-"""SEED/OUT env vars select the init seed and output file (pool members for the moving-target test).
-Train the chosen deeper AE (27-64-6-64-27 ReLU) on nominal plans only; save results/ae_mlp.npz.
+"""Train the chosen deeper AE (27-64-6-64-27 ReLU) on nominal plans only; save results/ae_mlp.npz.
 Same protocol as scripts/ae_sweep.py: 90% train / 10% calibration (seed 20261124);
 threshold = 98th pct of calibration-nominal error (2% false-alarm target)."""
 import sys
@@ -8,9 +7,8 @@ import numpy as np, jax, jax.numpy as jnp, optax
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from actionguard.ae_jax import MLPAEDetector
 
-import os
 SIZES, STEPS, LR = [27, 64, 6, 64, 27], 6000, 3e-3
-SEED = int(os.environ.get("SEED", "0")); OUT = os.environ.get("OUT", "results/ae_mlp.npz")
+SEED, OUT = 0, "results/ae_mlp.npz"
 X = np.load("results/ae_train_27.npy").astype(np.float32)
 idx = np.random.default_rng(20261124).permutation(len(X)); ncal = len(X) // 10
 Xcal, Xtr = X[idx[:ncal]], X[idx[ncal:]]

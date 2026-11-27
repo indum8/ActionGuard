@@ -32,12 +32,12 @@ camera + prompt ─► AutoVLA ─► 10 action tokens ─► codebook decode �
 | Physics rules (friction circle + top speed) | TEST | 0% false alarms but only **15.9%** of harmful attacks caught (DEV 13.3%) |
 | ActionGuard detection (guard-unaware attacker) | TEST | **100%** of harmful attacks; false alarms 1.6% (AE) / 4.3% (AE + safety) |
 | Recovery (attacked + guard) | TEST | PDMS 0.009 → **0.664**; clean cost 0.951 → 0.938 |
-| **Exhaustive guard-aware attacker**, harmful scenes | TEST (187) | AE 94% · random pool of 5 AEs 91% · **AE + predictive safety 35%** |
-| (same, tuning split) | DEV (100) | AE 97% · random pool of 5 AEs 96% · **AE + predictive safety 38%** |
+| **Exhaustive guard-aware attacker**, harmful scenes | TEST (187) | AE 94% · **AE + predictive safety 35%** |
+| (same, tuning split) | DEV (100) | AE 97% · **AE + predictive safety 38%** |
 
 The guard-aware attacker PDM-scores **every** flip that evades the autoencoder (~1M PDM evaluations on DEV,
 ~1.8M on TEST); a scene where no flip evades the guard counts as an attacker loss. A check on the plan alone cannot stop
-it, and a secretly chosen pool member catches the attacker's best flip only 6–8% of the time. The predictive
+it. The predictive
 safety check removes all off-road harm; every remaining win (65/187 on TEST) is a collision where
 constant-velocity prediction of other agents is wrong.
 
@@ -102,7 +102,6 @@ Run from the repo root. `[ag]` = `actionguard` env, `[nv]` = `autovla_codeclean`
 | **final TEST evaluation** | `[nv] python scripts/final_eval_safety.py test` | detection, false alarms, three-world PDMS |
 | exhaustive guard-aware attack | `[nv] SPLIT=test python scripts/guard_aware_exhaustive.py` (and `SPLIT=dev`; resumable) | `results/exh_{split}/*.npz` |
 | guard-aware summary | `[ag] python scripts/exh_summary.py test` | AE 175 harmful scenes |
-| moving-target pool | `[ag] for k in 1 2 3 4; do SEED=$k OUT=results/ae_mlp_s$k.npz python scripts/train_ae_mlp.py; done; python scripts/pool_eval.py test` | pool 171 |
 | vs predictive safety | `[nv] python scripts/guardaware_safety.py test` | attacker wins 65/187 (all collisions) |
 | figures | `[ag] python scripts/make_figures.py` | `results/figures/*.pdf` (TEST; `_dev` variants) |
 

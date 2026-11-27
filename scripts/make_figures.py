@@ -1,7 +1,7 @@
 """Paper figures (actionguard env). Numbers are read from result files, not typed in.
  fig_recovery.pdf    : TEST three-world PDMS (results/final_eval_safety_test.json)
  fig_guardaware.pdf  : TEST exhaustive guard-aware attacker, harmful scenes per guard layer (fig_guardaware_dev: DEV)
-                       (results/pdmmin_{split}.json, exh_{split}/*.npz, pool_eval_{split}.json, guardaware_safety_{split}.json)"""
+                       (results/pdmmin_{split}.json, exh_{split}/*.npz, guardaware_safety_{split}.json)"""
 import json
 from pathlib import Path
 import numpy as np, matplotlib
@@ -40,10 +40,9 @@ def guardaware(split):
     for f in sorted(Path(f"results/exh_{split}").glob("*.npz")):
         d = np.load(f); harm = (d["collision"] < 1) | (d["drivable"] < 1)
         ae += bool(harm.any())
-    pool = json.load(open(f"results/pool_eval_{split}.json"))["evade ALL 5 AEs"]["harmful"]
     sf = sum(r["n_pass"] > 0 for r in json.load(open(f"results/guardaware_safety_{split}.json")))
     return n, [("no guard", base, NOGUARD), ("autoencoder (AE)", ae, GUARD),
-               ("random pool of 5 AEs", pool, GUARD), ("AE + predictive safety", sf, GUARD)]
+               ("AE + predictive safety", sf, GUARD)]
 for split in ("dev", "test"):
     n, rows = guardaware(split)
     fig, ax = plt.subplots(figsize=(3.33, 1.75)); y = np.arange(len(rows))[::-1]
