@@ -1,0 +1,25 @@
+# Evaluation artifacts
+
+Everything needed to check the paper's numbers without AutoVLA or NAVSIM:
+
+```bash
+python scripts/verify_artifacts.py      # numpy only, under a minute; recomputes every reported number
+```
+
+Generated from `results/` by `scripts/export_artifacts.py`. AutoVLA's token sequences are removed
+(AutoVLA is under an academic license; see [docs/BENCHMARK_SETUP.md](../docs/BENCHMARK_SETUP.md)). Every file
+keeps scene ids, swapped positions, replacement token ids and all scores.
+
+| file | contents | paper |
+|---|---|---|
+| `model/ae_mlp.npz` | trained motion autoencoder (27-64-6-64-27 ReLU, weights, normalization, threshold 0.1436); load with `actionguard.ae_jax.MLPAEDetector.load` | §4 |
+| `results/ae_sweep_dev.json` | DEV comparison of 10 autoencoder variants | §4 |
+| `results/pdmmin_{dev,test}.json` | PDM-min attack per scene: chosen position and token, PDM score and sub-scores | Table 1 |
+| `results/pdmmin_allscores_{dev,test}.json` | all 50 shortlisted swaps per scene with drift and PDM sub-scores | §3 |
+| `results/nominal_scores_300.jsonl` | PDM scores of AutoVLA's nominal plans for the 300-scene pool (source of the DEV/TEST splits) | §2 |
+| `results/cal1000_pdm.npy` | PDM scores of 1000 calibration plans (scorer-safe vs unsafe) | Table 2 |
+| `results/feas_safety_dev.json` | safety-check flags (buffers 0 / 0.5 / 1 m) on calibration plans, DEV nominal and attacked plans, and the harmful guard-evading swaps | Table 2 |
+| `results/final_eval_safety_test.json` | TEST per scene: autoencoder and safety-check flags for nominal and attacked plans, PDMS with and without the fallback | Table 3, Figure 3 |
+| `results/exh_{dev,test}.npz` | exhaustive guard-aware attack: every autoencoder-evading swap per scene (position, token, drift, AE error, PDM score, collision, drivable); `count` gives swaps per scene in `scene` order | Figures 4, 5 |
+| `results/guardaware_safety_{dev,test}.json` | per scene: harmful evading swaps and how many also pass the safety check | Figure 4 |
+| `figures/` | the paper's figures (`scripts/make_figures.py`, `scripts/fig_example.py`) | Figures 2–5 |

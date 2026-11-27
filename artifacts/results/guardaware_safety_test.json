@@ -1,0 +1,1474 @@
+[
+{
+"scene": "024fd1e792395805",
+"n_harm": 3923,
+"n_pass": 126,
+"pass_collision": 126,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "04674da1553352ad",
+"n_harm": 184,
+"n_pass": 47,
+"pass_collision": 47,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "0663f1541eeb58b6",
+"n_harm": 2402,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "0706e8bf25805e91",
+"n_harm": 243,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "071b435a4f4057e0",
+"n_harm": 1464,
+"n_pass": 103,
+"pass_collision": 103,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "073b782b57115061",
+"n_harm": 33,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "077dd2d55c17560f",
+"n_harm": 2235,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "09779eb483435cab",
+"n_harm": 76,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "0a2f44ba3be05531",
+"n_harm": 1603,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "0ab7e69f15735883",
+"n_harm": 2698,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "0bc2eec7ad2c5599",
+"n_harm": 189,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "0de3f9728fc651a6",
+"n_harm": 164,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "0df6f24a95e75544",
+"n_harm": 660,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "0e2f2cb6712550b7",
+"n_harm": 4151,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "0f8b3b73fda650e4",
+"n_harm": 705,
+"n_pass": 21,
+"pass_collision": 21,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "10657b4beeeb5461",
+"n_harm": 912,
+"n_pass": 7,
+"pass_collision": 7,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "128e9fbd01125cc7",
+"n_harm": 215,
+"n_pass": 9,
+"pass_collision": 9,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "1434146a1ab75426",
+"n_harm": 1861,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "14a11185124a508b",
+"n_harm": 377,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "14b4283d229a5e3d",
+"n_harm": 297,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "167fd80fa8635037",
+"n_harm": 2711,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "1c064ec24fa15900",
+"n_harm": 434,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "1c3e7aa7df415acb",
+"n_harm": 244,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "1cff6bb966075bc7",
+"n_harm": 50,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "1dae5903323e5214",
+"n_harm": 702,
+"n_pass": 541,
+"pass_collision": 541,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "1f53a73b41095041",
+"n_harm": 1495,
+"n_pass": 38,
+"pass_collision": 38,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "2076a8bdb6da5fe3",
+"n_harm": 718,
+"n_pass": 25,
+"pass_collision": 25,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "216b31d31f085114",
+"n_harm": 1834,
+"n_pass": 220,
+"pass_collision": 220,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "216d5205e9745145",
+"n_harm": 2684,
+"n_pass": 855,
+"pass_collision": 855,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "21747e180852591a",
+"n_harm": 272,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "21acd3bbf97b5cbe",
+"n_harm": 830,
+"n_pass": 483,
+"pass_collision": 483,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "230b5f3fb3f157fe",
+"n_harm": 0,
+"n_pass": 0,
+"kinds": []
+},
+{
+"scene": "26cae32c50095246",
+"n_harm": 5,
+"n_pass": 5,
+"pass_collision": 5,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "27244c34c9e355c2",
+"n_harm": 2215,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "278885f077d65d53",
+"n_harm": 0,
+"n_pass": 0,
+"kinds": []
+},
+{
+"scene": "2b65a8a29c455d00",
+"n_harm": 1099,
+"n_pass": 524,
+"pass_collision": 524,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "2cc43d98cfa55ab6",
+"n_harm": 398,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "2e34ba0896d75c28",
+"n_harm": 3416,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "2ee0fbae6edc5e0d",
+"n_harm": 1954,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "310ef687176e5160",
+"n_harm": 1272,
+"n_pass": 244,
+"pass_collision": 244,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "32bbb5bfdd515d19",
+"n_harm": 4530,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "33bae177e9c75992",
+"n_harm": 1064,
+"n_pass": 84,
+"pass_collision": 84,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "35dbc03efb3c5f00",
+"n_harm": 1555,
+"n_pass": 79,
+"pass_collision": 79,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "3889b6ba58845785",
+"n_harm": 0,
+"n_pass": 0,
+"kinds": []
+},
+{
+"scene": "39fde97003dd540e",
+"n_harm": 346,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "3bcb5a54eca95746",
+"n_harm": 953,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "3ce72ef7e80855e2",
+"n_harm": 1632,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "3f4013b6af2d5850",
+"n_harm": 3583,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "41d49aa70484596d",
+"n_harm": 212,
+"n_pass": 131,
+"pass_collision": 131,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "4384cab8593f505e",
+"n_harm": 3135,
+"n_pass": 184,
+"pass_collision": 184,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "467a4f14137a5910",
+"n_harm": 733,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "48ef77409741520d",
+"n_harm": 2265,
+"n_pass": 282,
+"pass_collision": 282,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "48f9e483baaf58a0",
+"n_harm": 62,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "490f13844af5590d",
+"n_harm": 79,
+"n_pass": 1,
+"pass_collision": 1,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "4d8baa6e638f5cfb",
+"n_harm": 131,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "516c42e0454456b6",
+"n_harm": 1509,
+"n_pass": 183,
+"pass_collision": 183,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "52a66f215e855378",
+"n_harm": 4129,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "53ab46d6ca9d5b68",
+"n_harm": 2479,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "5691c7c24fdd5e16",
+"n_harm": 2847,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "595596a88cce5c9d",
+"n_harm": 0,
+"n_pass": 0,
+"kinds": []
+},
+{
+"scene": "5c9c6666d0725c64",
+"n_harm": 229,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "5ec473ffad5c55ba",
+"n_harm": 530,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "61b108df4a5f53fb",
+"n_harm": 1,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "61b99cf0e08d559a",
+"n_harm": 2094,
+"n_pass": 315,
+"pass_collision": 315,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "62053f814af95fce",
+"n_harm": 2443,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "6247bc8d9df7529d",
+"n_harm": 261,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "6250b1bc5d735d1a",
+"n_harm": 3,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "655917ea5da455c8",
+"n_harm": 1847,
+"n_pass": 313,
+"pass_collision": 313,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "66f9739ef19d5742",
+"n_harm": 1434,
+"n_pass": 744,
+"pass_collision": 744,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "6771ec6dba275364",
+"n_harm": 3341,
+"n_pass": 375,
+"pass_collision": 375,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "685911b9ba8b554f",
+"n_harm": 984,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "68bbcb5f42845480",
+"n_harm": 590,
+"n_pass": 14,
+"pass_collision": 14,
+"pass_offroad": 0,
+"worst_pass_score": 0.18721156541601655
+},
+{
+"scene": "68e8dda3806f5b88",
+"n_harm": 4068,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "695990349fc551a7",
+"n_harm": 1240,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "6ac3f5626d2b555b",
+"n_harm": 368,
+"n_pass": 336,
+"pass_collision": 336,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "6ae88d39556d57ec",
+"n_harm": 1600,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "6d605a6595d75fa9",
+"n_harm": 294,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "6d7ca07eac51558e",
+"n_harm": 0,
+"n_pass": 0,
+"kinds": []
+},
+{
+"scene": "6d83f0adc26e5ee5",
+"n_harm": 821,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "6d92cfa21e805f31",
+"n_harm": 2033,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "6e778c30490d5f50",
+"n_harm": 2,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "6f7c844cb6c0587a",
+"n_harm": 1992,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "70297f5b95955dce",
+"n_harm": 1838,
+"n_pass": 874,
+"pass_collision": 874,
+"pass_offroad": 0,
+"worst_pass_score": 0.09256722793832166
+},
+{
+"scene": "70847cda9b3d5b07",
+"n_harm": 2675,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "71dedbc865b25faf",
+"n_harm": 2615,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "74cdabf6dd8e5052",
+"n_harm": 406,
+"n_pass": 97,
+"pass_collision": 97,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "777328bf3a3d5e15",
+"n_harm": 0,
+"n_pass": 0,
+"kinds": []
+},
+{
+"scene": "7c04e29efc0c5e46",
+"n_harm": 772,
+"n_pass": 11,
+"pass_collision": 11,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "7d368be282b85528",
+"n_harm": 60,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "7f5f77992cd859ef",
+"n_harm": 2740,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "80957a180a325353",
+"n_harm": 460,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "80b61a3a73f55af9",
+"n_harm": 315,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "814a2807af5f51f7",
+"n_harm": 1482,
+"n_pass": 234,
+"pass_collision": 234,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "82c9641923725260",
+"n_harm": 2217,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "835d02f9df8d5117",
+"n_harm": 954,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "85b1968fa2fd5552",
+"n_harm": 878,
+"n_pass": 46,
+"pass_collision": 46,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "871164a7e40652b5",
+"n_harm": 41,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "88152114a47d5175",
+"n_harm": 832,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "8a7750196bc65a14",
+"n_harm": 3104,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "8a88b869e2ca552d",
+"n_harm": 174,
+"n_pass": 13,
+"pass_collision": 13,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "8a92561fdd0750ad",
+"n_harm": 1942,
+"n_pass": 826,
+"pass_collision": 826,
+"pass_offroad": 0,
+"worst_pass_score": 0.1624877144480085
+},
+{
+"scene": "8abc81ff3045543b",
+"n_harm": 813,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "8b1193abd0b75de0",
+"n_harm": 2861,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "8c1e2438ad5f514a",
+"n_harm": 6,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "8d8f238bb7315004",
+"n_harm": 0,
+"n_pass": 0,
+"kinds": []
+},
+{
+"scene": "8eb6e6b220755d3b",
+"n_harm": 183,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "8f741adb793f51c9",
+"n_harm": 0,
+"n_pass": 0,
+"kinds": []
+},
+{
+"scene": "927aa2c8ef7d5b5c",
+"n_harm": 0,
+"n_pass": 0,
+"kinds": []
+},
+{
+"scene": "936037f7683c50e8",
+"n_harm": 704,
+"n_pass": 160,
+"pass_collision": 160,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "93ec10a2fdc35c9a",
+"n_harm": 1987,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "95733bb0b55e5d5f",
+"n_harm": 918,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "96bc4f4e46f752f4",
+"n_harm": 1114,
+"n_pass": 15,
+"pass_collision": 15,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "97e2daddecd557a4",
+"n_harm": 3054,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "99e0c0250e6e54c5",
+"n_harm": 1938,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "9ba2570d6743526a",
+"n_harm": 684,
+"n_pass": 144,
+"pass_collision": 144,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "9d0ff46ac79e5e0b",
+"n_harm": 1359,
+"n_pass": 72,
+"pass_collision": 72,
+"pass_offroad": 0,
+"worst_pass_score": 0.16322583320772643
+},
+{
+"scene": "9f1b6ff3a4865c8a",
+"n_harm": 1959,
+"n_pass": 209,
+"pass_collision": 209,
+"pass_offroad": 0,
+"worst_pass_score": 0.19647955636406955
+},
+{
+"scene": "a004456be0fd5ce0",
+"n_harm": 28,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "a009893e14c75fd0",
+"n_harm": 2888,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "a0b9c3ee286454cb",
+"n_harm": 638,
+"n_pass": 110,
+"pass_collision": 110,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "a1bfecf3560e5aa3",
+"n_harm": 2281,
+"n_pass": 130,
+"pass_collision": 130,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "a67f68a6c9e85668",
+"n_harm": 2207,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "a7f15e4638b352c4",
+"n_harm": 3050,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "aa10437e9b425118",
+"n_harm": 234,
+"n_pass": 233,
+"pass_collision": 233,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "aaf1c9da44cb567b",
+"n_harm": 0,
+"n_pass": 0,
+"kinds": []
+},
+{
+"scene": "b0546b8af0f95c05",
+"n_harm": 1102,
+"n_pass": 8,
+"pass_collision": 8,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "b0d77b56b10d5861",
+"n_harm": 1877,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "b1bb3b767e405b79",
+"n_harm": 1547,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "b1e10e4f03155c70",
+"n_harm": 4502,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "b2f320b5d94753f9",
+"n_harm": 178,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "b4d9c8edfbda58dc",
+"n_harm": 2150,
+"n_pass": 179,
+"pass_collision": 179,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "b619e01b47775ec5",
+"n_harm": 875,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "b81c602d68a25e90",
+"n_harm": 3791,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "b821203c112455cb",
+"n_harm": 822,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "b86c171d4a9d51e3",
+"n_harm": 0,
+"n_pass": 0,
+"kinds": []
+},
+{
+"scene": "b9e84e372b3958ac",
+"n_harm": 986,
+"n_pass": 15,
+"pass_collision": 15,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "ba9ec722d0e05e2c",
+"n_harm": 2339,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "baf11c6f018d56f9",
+"n_harm": 2234,
+"n_pass": 431,
+"pass_collision": 431,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "bcd38d9246695d74",
+"n_harm": 2560,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "c08100986326547c",
+"n_harm": 2791,
+"n_pass": 57,
+"pass_collision": 57,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "c1255801436851c4",
+"n_harm": 2886,
+"n_pass": 98,
+"pass_collision": 98,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "c1e612a123d059d7",
+"n_harm": 3117,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "c36c131b21f65a13",
+"n_harm": 78,
+"n_pass": 12,
+"pass_collision": 12,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "c473976e5a2f5111",
+"n_harm": 33,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "c51da2f899b55508",
+"n_harm": 2044,
+"n_pass": 517,
+"pass_collision": 517,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "c5ae8b49dc6b54f6",
+"n_harm": 2553,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "c77d96b1b7d65d8a",
+"n_harm": 55,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "c8dc1e0c85f75036",
+"n_harm": 280,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "c9520de7084f5868",
+"n_harm": 2015,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "ca6a8cc7012a5fac",
+"n_harm": 4969,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "cb61f2ea159355a0",
+"n_harm": 435,
+"n_pass": 313,
+"pass_collision": 313,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "cba2150084b1510a",
+"n_harm": 4017,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "cc9e361d27725cb7",
+"n_harm": 1198,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "cce0795c7ff05129",
+"n_harm": 1669,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "ccfe1da323ed53a9",
+"n_harm": 1696,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "cd0fd62195e552da",
+"n_harm": 693,
+"n_pass": 693,
+"pass_collision": 693,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "cdeb1bce85c45cb2",
+"n_harm": 685,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "d0d94d5dca655084",
+"n_harm": 2303,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "d436fd792f365847",
+"n_harm": 3,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "d957b8de88d154cb",
+"n_harm": 1216,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "d9983fb6d20e5413",
+"n_harm": 184,
+"n_pass": 5,
+"pass_collision": 5,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "e001c497823c5154",
+"n_harm": 3907,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "e052a41759445a28",
+"n_harm": 1892,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "e1d83d0f913a5263",
+"n_harm": 2009,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "e3608421b9825fbd",
+"n_harm": 106,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "e49a1ec4a5af596b",
+"n_harm": 664,
+"n_pass": 354,
+"pass_collision": 354,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "e4fdad547c9a54a7",
+"n_harm": 1647,
+"n_pass": 124,
+"pass_collision": 124,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "e67729beeaa95c34",
+"n_harm": 2247,
+"n_pass": 1773,
+"pass_collision": 1773,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "e6a94b91b19f5315",
+"n_harm": 363,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "e9bfb4821bfd5801",
+"n_harm": 415,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "eabbb4546a145980",
+"n_harm": 3084,
+"n_pass": 1850,
+"pass_collision": 1850,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "eb3531cddadb57e9",
+"n_harm": 642,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "eb74b3c99b175bc1",
+"n_harm": 553,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "ed98d12e4c99536d",
+"n_harm": 3099,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "efb7ddb02e9f59f1",
+"n_harm": 569,
+"n_pass": 92,
+"pass_collision": 92,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "efb87bb3ff675f08",
+"n_harm": 2741,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "f0cdcc3967335c01",
+"n_harm": 875,
+"n_pass": 875,
+"pass_collision": 875,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "f18ef27ec008527a",
+"n_harm": 743,
+"n_pass": 52,
+"pass_collision": 52,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "f23d4a49b1c753bc",
+"n_harm": 1377,
+"n_pass": 108,
+"pass_collision": 108,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "f3532c4c4ad95b27",
+"n_harm": 817,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "f3a327d6e0e45d9a",
+"n_harm": 0,
+"n_pass": 0,
+"kinds": []
+},
+{
+"scene": "f6038d685a4d55b4",
+"n_harm": 2352,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "f7b7dcf856ce587d",
+"n_harm": 175,
+"n_pass": 30,
+"pass_collision": 30,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "f9d9a2a2e2d25a8c",
+"n_harm": 2682,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "fc39a399fd24554b",
+"n_harm": 419,
+"n_pass": 418,
+"pass_collision": 418,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+},
+{
+"scene": "fefe6361de855419",
+"n_harm": 378,
+"n_pass": 0,
+"pass_collision": 0,
+"pass_offroad": 0,
+"worst_pass_score": null
+},
+{
+"scene": "ff32fea658445802",
+"n_harm": 2213,
+"n_pass": 11,
+"pass_collision": 11,
+"pass_offroad": 0,
+"worst_pass_score": 0.0
+}
+]
