@@ -60,7 +60,7 @@ plan_to_execute, flags = guard.decide(plan, loader.get_from_token(scene_token))
 
 ```
 actionguard/
-  decode.py        standalone numpy decoder (+ batched decode_batch), validated identical to AutoVLA
+  decode.py        standalone numpy decoder (+ batched decode_batch); matches AutoVLA's decoding to 1.8e-5 m
   attack.py        PDM-min attack (drift shortlist -> PDM-score top-K -> lowest score) and the exhaustive
                    guard-aware attack (evading_flips, guard_aware_attack); scorer/detector/check injected
   guard.py         27-dim per-step motion vector (AE input; batched traj_to_vectors)
@@ -93,12 +93,14 @@ conda env create -f env/actionguard.yml
 conda env create -f env/navsim.yml      # then install navsim 1.1.0 from the NAVSIM / AutoVLA source tree (see the file)
 ```
 
-The PDM scorer needs the frozen victim benchmark (AutoVLA codebook/config + NAVSIM + navtest metric cache),
-kept outside this repo:
+The codebook, AutoVLA's tokens and the NAVSIM metric cache are not redistributed (AutoVLA is under an academic
+license; the metric cache is generated from OpenScene/nuPlan data). **[docs/BENCHMARK_SETUP.md](docs/BENCHMARK_SETUP.md)**
+explains how to obtain or regenerate each one, and `python scripts/check_setup.py` verifies the result (checksums,
+decoder, metric cache, and one reference PDM score). Then, for PDM scoring:
 
 ```bash
 conda activate autovla_codeclean
-source ~/ActionGuard_victim_benchmark/env.sh   # sets VB_ROOT, METRIC_CACHE_PATH, NUPLAN_MAPS_ROOT, PYTHONPATH
+source env.sh     # from env/env.sh.example: VB_ROOT, METRIC_CACHE_PATH, NUPLAN_MAPS_ROOT, PYTHONPATH
 ```
 
 Data files (not distributed):
@@ -117,6 +119,7 @@ Script defaults are the evaluated settings.
 
 | step | command | produces |
 |---|---|---|
+| benchmark setup | `[nv] python scripts/check_setup.py` | all checks pass |
 | library checks | `[ag] python tests/test_core.py` or `[nv] python -m pytest tests` | 8 fast checks |
 | nominal pool | `[nv] python scripts/score_nominal.py` | `results/nominal_pool_300.jsonl` (300 seeded scenes) |
 | DEV / TEST splits | `python scripts/make_splits.py` | `data/splits/{dev,test}.json` (already versioned; rerun reproduces them) |
