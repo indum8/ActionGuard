@@ -1,5 +1,122 @@
 # ActionGuard
 
-A runtime security check at the AutoVLA action-token/trajectory control point.
-Inspects a proposed trajectory before execution and accepts it or triggers a validated fallback.
-Standalone (pure-numpy decoder + attack + guard; no AutoVLA code). Evaluated with NAVSIM PDMS on navtest.
+A runtime security check at the **control point** of an end-to-end driving VLA (AutoVLA). It sits
+between the action-token decoder and the vehicle controller, inspects each proposed trajectory before
+execution, and either accepts it or switches to a minimal-risk fallback (a Simplex-style decision module).
+
+Standalone and MIT-licensed: pure-numpy decoder, attack and guard. No AutoVLA code is included.
+Evaluated with the official NAVSIM PDM score (PDMS) on `navtest`.
+
+```
+camera + prompt ─► AutoVLA ─► 10 action tokens ─► codebook decode ─► 5 s trajectory ─┐
+                    (victim)    (IDs 151665–153712)  (agent_vocab.pkl)  [x, y, θ] × 10   │
+                                        ▲                                                │
+                         attacker: substitute ONE                                        ▼
+                         valid token (PDM-min)                        ┌──────── ActionGuard ────────┐
+                                                                      │ 1. motion autoencoder        │
+                                                                      │    (nominal-only, 27-dim)    │
+                                                                      │ 2. predictive safety check   │
+                                                                      │    tracked execution + map + │
+                                                                      │    constant-velocity agents  │
+                                                                      └──────┬───────────────┬──────┘
+                                                                        accept│               │reject
+                                                                             ▼               ▼
+                                                                         controller    brake-to-stop (3 m/s²)
+```
+
+## Key results
+
+| | split | result |
+|---|---|---|
+| One-token **PDM-min** attack | TEST (187) | PDMS 0.951 → **0.009**; collision or road departure in **94%** (176/187) |
+| Physics / smoothness rules | DEV | **0%** detection (valid-token flips preserve every magnitude) |
+| ActionGuard detection (guard-unaware attacker) | TEST | **100%** of harmful attacks; false alarms 1.6% (AE) / 4.3% (AE + safety) |
+| Recovery (attacked + guard) | TEST | PDMS 0.009 → **0.664**; clean cost 0.951 → 0.938 |
+| **Exhaustive guard-aware attacker**, harmful scenes | DEV (100) | AE 97% · AE + map 93% · random pool of 5 AEs 96% · **AE + predictive safety 38%** |
+
+The guard-aware attacker PDM-scores **every** flip that evades the autoencoder (~1M PDM evaluations on DEV).
+Plan-only checks cannot stop it. The predictive safety check removes all off-road harm; the remaining 38% are
+collisions where constant-velocity prediction of other agents is wrong.
+
+## Repository layout
+
+```
+actionguard/
+  decode.py        standalone numpy decoder (+ batched decode_batch), validated identical to AutoVLA
+  attack.py        PDM-min attack: drift shortlist -> PDM-score top-K -> lowest score (scorer injected)
+  attack_uada.py   older UADA/TMA attack (kept only for legacy scripts)
+  guard.py         27-dim per-step motion vector (AE input) + 6 kinematic features (rules)
+  rules.py         physics / friction-circle rules (the 0%-detection baseline)
+  ae_jax.py        autoencoders: JaxAEDetector (original) and MLPAEDetector (27-64-6-64-27 ReLU, numpy inference)
+  ae_jax_np.py     numpy-only MLPAEDetector for the navsim environment (no jax)
+  mapguard.py      plan footprint vs HD-map drivable area
+  safety.py        predictive safety check (tracked execution, map, constant-velocity agents, NAVSIM at-fault rule)
+eval/pdm_lib.py    thin wrapper around the official NAVSIM PDM scorer
+scripts/           every experiment (see the table below)
+data/              not distributed (see Setup); data/splits/ is versioned
+results/           outputs, gitignored
+```
+
+## Setup
+
+Two conda environments are required because jax (numpy 2.x) and navsim/nuplan (numpy < 2) cannot share a process.
+Experiments that need both compute in one, save to `results/`, and continue in the other.
+
+| env | python | contents | used for |
+|---|---|---|---|
+| `actionguard` | 3.10 | numpy, scikit-learn, `jax[cpu]`, optax, matplotlib | decoding, attacks' shortlist, autoencoder training, figures |
+| `autovla_codeclean` | 3.9 | navsim + nuplan devkit, **numpy 1.26.4** (pinned) | PDM scoring, map and safety checks |
+
+The PDM scorer needs the frozen victim benchmark (AutoVLA codebook/config + NAVSIM + navtest metric cache),
+kept outside this repo:
+
+```bash
+conda activate autovla_codeclean
+source ~/ActionGuard_victim_benchmark/env.sh   # sets VB_ROOT, METRIC_CACHE_PATH, NUPLAN_MAPS_ROOT, PYTHONPATH
+```
+
+Data files (not distributed):
+
+- `data/agent_vocab.pkl`: AutoVLA's 2048-entry action codebook.
+- `data/nominal_all_12146.jsonl`: AutoVLA's nominal action tokens for all 12,146 navtest scenes, captured by
+  running the victim through the benchmark (`navsim/planning/script/run_pdm_score_cot.py`).
+- `data/splits/{dev,test}.json`: scene-disjoint splits (seed 20261124): DEV 100, TEST 187. Versioned.
+
+The autoencoder is trained on 11,859 nominal plans from scenes disjoint from DEV and TEST.
+
+## Reproducing every number
+
+Run from the repo root. `[ag]` = `actionguard` env, `[nv]` = `autovla_codeclean` env with `env.sh` sourced.
+
+| step | command | produces |
+|---|---|---|
+| AE training set | `[ag] AE_N=11859 python scripts/build_ae_trainset.py` | `results/ae_train_27.npy` |
+| PDM-min shortlist | `[ag] SPLIT=test python scripts/pdm_min_shortlist.py` (and `SPLIT=dev`) | top-50 flips by drift |
+| PDM-min attack | `[nv] SPLIT=test python scripts/pdm_min_score.py` (and `SPLIT=dev`) | TEST 0.009 / 176 of 187; DEV 0.029 / 90 of 100 |
+| check attack module | `[ag] python scripts/verify_attack_module.py` | 187/187 shortlists identical |
+| AE sweep (DEV) | `[ag] python scripts/ae_sweep.py` | architecture choice |
+| final AE | `[ag] python scripts/train_ae_mlp.py` | `results/ae_mlp.npz` (threshold 0.1436) |
+| map-check calibration | `[nv] python scripts/map_calib.py && python scripts/map_calib_split.py` | 0.3 m margin |
+| safety-check feasibility (DEV) | `[nv] python scripts/feas_safety.py && python scripts/cal_full_score.py` | FA 2.7%, attacker 38/100 |
+| **final TEST evaluation** | `[nv] python scripts/final_eval_safety.py test` | detection, false alarms, three-world PDMS |
+| exhaustive guard-aware attack | `[nv] SPLIT=dev python scripts/guard_aware_exhaustive.py` (~1M PDM calls, resumable) | `results/exh_dev/*.npz` |
+| guard-aware summary | `[ag] python scripts/exh_summary.py dev` | AE 97/100, AE + map 92/99 |
+| moving-target pool | `[ag] for k in 1 2 3 4; do SEED=$k OUT=results/ae_mlp_s$k.npz python scripts/train_ae_mlp.py; done; python scripts/pool_eval.py dev` | pool 96/100 |
+| figures | `[ag] python scripts/make_figures.py` | `results/figures/*.pdf` |
+
+Scoring is parallel (`WORKERS`, default 24 to 44). The exhaustive attack takes about 1 to 3 hours per split on a 48-core machine.
+
+## Threat model and limitations
+
+- The attacker substitutes one action token with another **valid** codebook token, so the output is
+  syntactically perfect. We assume white-box access to the tokens; the guard-aware attacker also knows the guard.
+- ActionGuard is assumed to run in a separate trusted domain between the decoder and the actuators.
+- The predictive safety check uses only what a vehicle has at decision time: its own tracking controller
+  (here NAVSIM's LQR tracker), the HD map, and other agents' **current** boxes and velocities. It never uses
+  logged future agent positions.
+- The brake-to-stop fallback is not verified safe; stopping in a live lane carries real-world risk that PDMS
+  does not fully capture.
+
+## License
+
+MIT (see `LICENSE`).
