@@ -29,7 +29,6 @@ camera + prompt ─► AutoVLA ─► 10 action tokens ─► codebook decode �
 | | split | result |
 |---|---|---|
 | One-token **PDM-min** attack | TEST (187) | PDMS 0.951 → **0.009**; collision or road departure in **94%** (176/187) |
-| Physics rules (friction circle + top speed) | TEST | 0% false alarms but only **15.9%** of harmful attacks caught (DEV 13.3%) |
 | ActionGuard detection (guard-unaware attacker) | TEST | **100%** of harmful attacks; false alarms 1.6% (AE) / 4.3% (AE + safety) |
 | Recovery (attacked + guard) | TEST | PDMS 0.009 → **0.664**; clean cost 0.951 → 0.938 |
 | **Exhaustive guard-aware attacker**, harmful scenes | TEST (187) | AE 94% · **AE + predictive safety 35%** |
@@ -64,8 +63,7 @@ actionguard/
   decode.py        standalone numpy decoder (+ batched decode_batch), validated identical to AutoVLA
   attack.py        PDM-min attack (drift shortlist -> PDM-score top-K -> lowest score) and the exhaustive
                    guard-aware attack (evading_flips, guard_aware_attack); scorer/detector/check injected
-  guard.py         27-dim per-step motion vector (AE input; batched traj_to_vectors) + kinematics for rules.py
-  rules.py         physics / friction-circle rules (baseline)
+  guard.py         27-dim per-step motion vector (AE input; batched traj_to_vectors)
   ae_jax.py        MLPAEDetector (27-64-6-64-27 ReLU), trained with JAX/optax and scored with a jitted JAX pass
   ae_jax_np.py     numpy copy of the same detector, no jax needed (used by the navsim-env scripts; scores match to 1e-6)
   safety.py        predictive safety check (tracked execution, map, constant-velocity agents, NAVSIM at-fault rule)
@@ -126,7 +124,6 @@ Script defaults are the evaluated settings.
 | PDM-min shortlist | `[ag] SPLIT=test python scripts/pdm_min_shortlist.py` (and `SPLIT=dev`) | top-50 flips by drift |
 | PDM-min attack | `[nv] SPLIT=test python scripts/pdm_min_score.py` (and `SPLIT=dev`) | TEST 0.009 / 176 of 187; DEV 0.029 / 90 of 100 |
 | check attack module | `[ag] python scripts/verify_attack_module.py` | 187/187 shortlists identical |
-| physics-rule baseline | `[ag] SPLIT=test python scripts/physics_diag.py` (and `SPLIT=dev`) | 15.9% / 13.3% of harmful caught, 0% FA |
 | AE sweep (DEV) | `[ag] python scripts/ae_sweep.py` | architecture choice |
 | final AE | `[ag] python scripts/train_ae_mlp.py` | `results/ae_mlp.npz` (threshold 0.1436) |
 | safety-check feasibility (DEV) | `[nv] python scripts/cal_full_score.py && python scripts/feas_safety.py` | FA 2.7%, attacker 38/100 |
