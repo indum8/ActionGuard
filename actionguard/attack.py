@@ -19,11 +19,13 @@ def all_flip_candidates(tokens, codebook, positions=None, action_start_id=ACTION
     allids = action_start_id + np.arange(codebook.shape[0])
     blocks, meta = [], []
     for p in positions:
-        if p >= len(tokens):
-            continue
+        if not 0 <= p < len(tokens):
+            raise ValueError(f"position {p} out of range 0..{len(tokens) - 1}")
         ids = allids[allids != base[p]]
         M = np.tile(base, (len(ids), 1)); M[:, p] = ids
         blocks.append(M); meta += [(p, int(t)) for t in ids]
+    if not blocks:
+        raise ValueError("no positions to attack")
     trajs = decode_batch(np.concatenate(blocks, 0), codebook)[:, :10, :]
     drift = np.mean(np.linalg.norm(trajs[:, :, :2] - N[None, :, :2], axis=2), axis=1)
     return meta, trajs, drift
