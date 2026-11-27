@@ -1,6 +1,6 @@
 """PDM-min attack on AutoVLA action tokens.
 
-A single-token substitution chosen to MINIMIZE the NAVSIM PDM score (maximum real harm).
+A single-token substitution chosen to MINIMIZE the NAVSIM PDM score (lowest simulated PDM score among the shortlisted candidates).
 We shortlist candidates by trajectory deviation (cheap, batched), then PDM-score only the
 top-K and keep the most harmful. Pure numpy via decode.py; PDM scoring is injected by the
 caller, so this module stays navsim-free and importable in any env."""
