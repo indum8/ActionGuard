@@ -1,5 +1,5 @@
 """AE training matrix: traj_to_vector over clean nominal plans, scenes DISJOINT
-from DEV/TEST. Standardized to 10-point plans; skips any shorter record."""
+from DEV/TEST. Standardized to 10-point plans; skips any shorter record. AE_N=11859 is the evaluated setting."""
 import os, sys, json, random
 from pathlib import Path
 import numpy as np
@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from actionguard.decode import load_codebook, decode_tokens
 from actionguard.guard import traj_to_vector
 
-N, SEED = int(os.environ.get("AE_N", "3000")), 20261124
+N, SEED = int(os.environ.get("AE_N", "11859")), 20261124
 cb = load_codebook("data/agent_vocab.pkl")
 held = set(json.load(open("data/splits/dev.json"))["scene_tokens"]) | \
        set(json.load(open("data/splits/test.json"))["scene_tokens"])

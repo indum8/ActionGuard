@@ -1,4 +1,5 @@
-"""Numpy-only MLPAEDetector (importable in the codeclean env, where jax is unavailable)."""
+"""Numpy-only MLPAEDetector: the same detector with no jax dependency (used by the navsim-env scripts;
+decisions identical to ae_jax.py)."""
 import numpy as np
 
 

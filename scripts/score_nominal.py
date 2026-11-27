@@ -1,13 +1,13 @@
 """Score nominal (un-attacked) trajectories for a seeded pool of scenes.
 Reports mean PDMS + how many scenes have a clean/successful nominal plan,
-and writes per-scene results (used next to build DEV/TEST splits)."""
+and writes per-scene results (used next to build DEV/TEST splits). POOL_N=300 is the pool the splits come from."""
 import os, sys, json, random
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from actionguard.decode import load_codebook, decode_tokens
 from eval.pdm_lib import score_poses
 
-N    = int(os.environ.get("POOL_N", "60"))
+N    = int(os.environ.get("POOL_N", "300"))
 SEED = int(os.environ.get("POOL_SEED", "20261124"))
 cb   = load_codebook("data/agent_vocab.pkl")
 recs = [json.loads(l) for l in open("data/nominal_all_12146.jsonl")]

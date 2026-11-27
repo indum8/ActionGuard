@@ -1,6 +1,6 @@
 """Autoencoder detector, JAX version (actionguard env). Trained with JAX/optax (scripts/train_ae_mlp.py,
 scripts/ae_sweep.py) and scored with a jitted JAX forward pass. Same weights, file format and API as the
-numpy copy in ae_jax_np.py, which the navsim (codeclean) env uses because jax cannot be imported there."""
+numpy copy in ae_jax_np.py. Works with jax 0.6.2 (actionguard env) and jax 0.4.30 (navsim env)."""
 import numpy as np
 import jax, jax.numpy as jnp
 from .ae_jax_np import MLPAEDetector as _NumpyMLPAEDetector

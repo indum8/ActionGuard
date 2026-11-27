@@ -36,10 +36,26 @@ camera + prompt ─► AutoVLA ─► 10 action tokens ─► codebook decode �
 | (same, tuning split) | DEV (100) | AE 97% · **AE + predictive safety 38%** |
 
 The guard-aware attacker PDM-scores **every** flip that evades the autoencoder (~1M PDM evaluations on DEV,
-~1.8M on TEST); a scene where no flip evades the guard counts as an attacker loss. A check on the plan alone cannot stop
-it. The predictive
-safety check removes all off-road harm; every remaining win (65/187 on TEST) is a collision where
-constant-velocity prediction of other agents is wrong.
+~1.8M on TEST); a scene where no flip evades the guard counts as an attacker loss. A check on the plan alone
+cannot stop it. The predictive safety check removes all off-road harm; every remaining win (65/187 on TEST) is a
+collision where constant-velocity prediction of other agents is wrong.
+
+## Using ActionGuard
+
+```python
+# navsim env (autovla_codeclean) with env.sh sourced
+from actionguard.ae_jax_np import MLPAEDetector
+from actionguard.runtime import ActionGuard
+from eval.pdm_lib import _init
+
+loader, simulator, _ = _init()
+guard = ActionGuard(MLPAEDetector.load("results/ae_mlp.npz"), simulator)
+
+# plan: (10, 3) ego-frame [x, y, heading] decoded from AutoVLA's tokens (actionguard.decode)
+plan_to_execute, flags = guard.decide(plan, loader.get_from_token(scene_token))
+# flags = {"ae": ..., "offroad": ..., "collide": ..., "reject": ...}; if rejected,
+# plan_to_execute is the brake-to-stop fallback (3 m/s^2) instead of the plan
+```
 
 ## Repository layout
 
@@ -51,9 +67,12 @@ actionguard/
   guard.py         27-dim per-step motion vector (AE input; batched traj_to_vectors) + kinematics for rules.py
   rules.py         physics / friction-circle rules (baseline)
   ae_jax.py        MLPAEDetector (27-64-6-64-27 ReLU), trained with JAX/optax and scored with a jitted JAX pass
-  ae_jax_np.py     numpy copy of the same detector for the navsim env (jax cannot load there; scores match to 1e-6)
+  ae_jax_np.py     numpy copy of the same detector, no jax needed (used by the navsim-env scripts; scores match to 1e-6)
   safety.py        predictive safety check (tracked execution, map, constant-velocity agents, NAVSIM at-fault rule)
+  runtime.py       ActionGuard (AE OR safety check -> accept, or brake_to_stop fallback)
 eval/pdm_lib.py    thin wrapper around the official NAVSIM PDM scorer
+env/               conda environment files for the two envs
+tests/             fast library checks (no navsim / PDM scoring needed)
 scripts/           every experiment (see the table below)
 data/              not distributed (see Setup); data/splits/ is versioned
 results/           outputs, gitignored
@@ -61,13 +80,20 @@ results/           outputs, gitignored
 
 ## Setup
 
-Two conda environments are required because jax (numpy 2.x) and navsim/nuplan (numpy < 2) cannot share a process.
-Experiments that need both compute in one, save to `results/`, and continue in the other.
+Two conda environments are used: `actionguard` (jax 0.6.2, which needs numpy 2.x) for training and shortlists, and
+the navsim env (navsim/nuplan, which need numpy 1.26.4) for PDM scoring and the safety check. The navsim env also
+runs jax 0.4.30, so `ae_jax.py` works in both; the evaluation scripts use the dependency-free numpy copy `ae_jax_np.py`
+(identical decisions). Experiments save to `results/` and continue in the other env where needed.
 
 | env | python | contents | used for |
 |---|---|---|---|
 | `actionguard` | 3.10 | numpy, scikit-learn, `jax[cpu]`, optax, matplotlib | decoding, attacks' shortlist, autoencoder training, figures |
 | `autovla_codeclean` | 3.9 | navsim + nuplan devkit, **numpy 1.26.4** (pinned) | PDM scoring, safety check |
+
+```bash
+conda env create -f env/actionguard.yml
+conda env create -f env/navsim.yml      # then install navsim 1.1.0 from the NAVSIM / AutoVLA source tree (see the file)
+```
 
 The PDM scorer needs the frozen victim benchmark (AutoVLA codebook/config + NAVSIM + navtest metric cache),
 kept outside this repo:
@@ -89,10 +115,14 @@ The autoencoder is trained on 11,859 nominal plans from scenes disjoint from DEV
 ## Reproducing every number
 
 Run from the repo root. `[ag]` = `actionguard` env, `[nv]` = `autovla_codeclean` env with `env.sh` sourced.
+Script defaults are the evaluated settings.
 
 | step | command | produces |
 |---|---|---|
-| AE training set | `[ag] AE_N=11859 python scripts/build_ae_trainset.py` | `results/ae_train_27.npy` |
+| library checks | `[ag] python tests/test_core.py` or `[nv] python -m pytest tests` | 8 fast checks |
+| nominal pool | `[nv] python scripts/score_nominal.py` | `results/nominal_pool_300.jsonl` (300 seeded scenes) |
+| DEV / TEST splits | `python scripts/make_splits.py` | `data/splits/{dev,test}.json` (already versioned; rerun reproduces them) |
+| AE training set | `[ag] python scripts/build_ae_trainset.py` | `results/ae_train_27.npy` (11,859 plans) |
 | PDM-min shortlist | `[ag] SPLIT=test python scripts/pdm_min_shortlist.py` (and `SPLIT=dev`) | top-50 flips by drift |
 | PDM-min attack | `[nv] SPLIT=test python scripts/pdm_min_score.py` (and `SPLIT=dev`) | TEST 0.009 / 176 of 187; DEV 0.029 / 90 of 100 |
 | check attack module | `[ag] python scripts/verify_attack_module.py` | 187/187 shortlists identical |

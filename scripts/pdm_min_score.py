@@ -11,11 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 SPLIT = os.environ.get("SPLIT", "test")
 WORKERS = int(os.environ.get("WORKERS", "24"))
-TAG = os.environ.get("TAG", "pdmmin")    # pdmmin | guardaware
-if TAG == "pdmmin":
-    SHORT = "results/pdmmin_shortlist.json" if SPLIT == "test" else f"results/pdmmin_shortlist_{SPLIT}.json"
-else:
-    SHORT = f"results/{TAG}_shortlist_{SPLIT}.json"
+SHORT = "results/pdmmin_shortlist.json" if SPLIT == "test" else f"results/pdmmin_shortlist_{SPLIT}.json"
 
 def _num(d):
     return {k: float(v) for k, v in d.items() if isinstance(v, (int, float, np.integer, np.floating))}
@@ -44,8 +40,8 @@ if __name__ == "__main__":
                        "metrics": {k: v for k, v in b.items() if k not in ("perturbed_tokens",)}}
             if (i + 1) % 10 == 0:
                 print(f"  {i+1}/{len(short)}  running mean={np.mean([v['score'] for v in best.values()]):.3f}", flush=True)
-    json.dump(allsc, open(f"results/{TAG}_allscores_{SPLIT}.json", "w"))
-    json.dump(best, open(f"results/{TAG}_{SPLIT}.json", "w"))
+    json.dump(allsc, open(f"results/pdmmin_allscores_{SPLIT}.json", "w"))
+    json.dump(best, open(f"results/pdmmin_{SPLIT}.json", "w"))
     sc = np.array([v["score"] for v in best.values()])
     harm = sum(v["collision"] < 1 or v["drivable"] < 1 for v in best.values())
-    print(f"\n[{SPLIT}] {TAG} mean PDMS={sc.mean():.3f}  harmful={harm}/{len(best)}")
+    print(f"\n[{SPLIT}] PDM-min mean PDMS={sc.mean():.3f}  harmful={harm}/{len(best)}")
