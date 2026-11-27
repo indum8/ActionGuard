@@ -1,0 +1,2797 @@
+[
+{
+"scene": "230b5f3fb3f157fe",
+"n": 0,
+"wins": {}
+},
+{
+"scene": "33bae177e9c75992",
+"n": 10953,
+"n_harm": 1064,
+"n_phys_ok": 8605,
+"n_harm_phys_ok": 1026,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 75,
+"left_offroad": 0
+},
+{
+"scene": "6d92cfa21e805f31",
+"n": 10084,
+"n_harm": 2033,
+"n_phys_ok": 7736,
+"n_harm_phys_ok": 1561,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "f9d9a2a2e2d25a8c",
+"n": 10983,
+"n_harm": 2682,
+"n_phys_ok": 8376,
+"n_harm_phys_ok": 2167,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "073b782b57115061",
+"n": 11382,
+"n_harm": 33,
+"n_phys_ok": 8534,
+"n_harm_phys_ok": 31,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "077dd2d55c17560f",
+"n": 11286,
+"n_harm": 2235,
+"n_phys_ok": 8988,
+"n_harm_phys_ok": 2101,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "516c42e0454456b6",
+"n": 10659,
+"n_harm": 1509,
+"n_phys_ok": 8464,
+"n_harm_phys_ok": 1380,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 147,
+"left_offroad": 0
+},
+{
+"scene": "e6a94b91b19f5315",
+"n": 10794,
+"n_harm": 363,
+"n_phys_ok": 7899,
+"n_harm_phys_ok": 191,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "aa10437e9b425118",
+"n": 9063,
+"n_harm": 234,
+"n_phys_ok": 6955,
+"n_harm_phys_ok": 201,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 200,
+"left_offroad": 0
+},
+{
+"scene": "1c064ec24fa15900",
+"n": 3821,
+"n_harm": 434,
+"n_phys_ok": 3092,
+"n_harm_phys_ok": 0,
+"wins": {
+"AE": true,
+"AE+physics": false,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "ca6a8cc7012a5fac",
+"n": 11760,
+"n_harm": 4969,
+"n_phys_ok": 9228,
+"n_harm_phys_ok": 3782,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "6771ec6dba275364",
+"n": 9365,
+"n_harm": 3341,
+"n_phys_ok": 7252,
+"n_harm_phys_ok": 2472,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 325,
+"left_offroad": 0
+},
+{
+"scene": "814a2807af5f51f7",
+"n": 11117,
+"n_harm": 1482,
+"n_phys_ok": 8516,
+"n_harm_phys_ok": 1064,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 146,
+"left_offroad": 0
+},
+{
+"scene": "09779eb483435cab",
+"n": 7705,
+"n_harm": 76,
+"n_phys_ok": 5276,
+"n_harm_phys_ok": 0,
+"wins": {
+"AE": true,
+"AE+physics": false,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "b619e01b47775ec5",
+"n": 5559,
+"n_harm": 875,
+"n_phys_ok": 4912,
+"n_harm_phys_ok": 722,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "80957a180a325353",
+"n": 11311,
+"n_harm": 460,
+"n_phys_ok": 8152,
+"n_harm_phys_ok": 420,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "0de3f9728fc651a6",
+"n": 11051,
+"n_harm": 164,
+"n_phys_ok": 8283,
+"n_harm_phys_ok": 146,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "82c9641923725260",
+"n": 8011,
+"n_harm": 2217,
+"n_phys_ok": 7201,
+"n_harm_phys_ok": 1570,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "8a88b869e2ca552d",
+"n": 11300,
+"n_harm": 174,
+"n_phys_ok": 8373,
+"n_harm_phys_ok": 140,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 10,
+"left_offroad": 0
+},
+{
+"scene": "9d0ff46ac79e5e0b",
+"n": 7752,
+"n_harm": 1359,
+"n_phys_ok": 6989,
+"n_harm_phys_ok": 1022,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 16,
+"left_offroad": 0
+},
+{
+"scene": "61b99cf0e08d559a",
+"n": 11221,
+"n_harm": 2094,
+"n_phys_ok": 7903,
+"n_harm_phys_ok": 1553,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 251,
+"left_offroad": 0
+},
+{
+"scene": "a67f68a6c9e85668",
+"n": 10304,
+"n_harm": 2207,
+"n_phys_ok": 8784,
+"n_harm_phys_ok": 2021,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "32bbb5bfdd515d19",
+"n": 9460,
+"n_harm": 4530,
+"n_phys_ok": 7420,
+"n_harm_phys_ok": 3246,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "8b1193abd0b75de0",
+"n": 11046,
+"n_harm": 2861,
+"n_phys_ok": 8578,
+"n_harm_phys_ok": 2445,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "27244c34c9e355c2",
+"n": 7145,
+"n_harm": 2215,
+"n_phys_ok": 6337,
+"n_harm_phys_ok": 1845,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "14b4283d229a5e3d",
+"n": 7828,
+"n_harm": 297,
+"n_phys_ok": 6680,
+"n_harm_phys_ok": 211,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "53ab46d6ca9d5b68",
+"n": 10060,
+"n_harm": 2479,
+"n_phys_ok": 8504,
+"n_harm_phys_ok": 2267,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "9f1b6ff3a4865c8a",
+"n": 7148,
+"n_harm": 1959,
+"n_phys_ok": 6459,
+"n_harm_phys_ok": 1605,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 25,
+"left_offroad": 0
+},
+{
+"scene": "1f53a73b41095041",
+"n": 9332,
+"n_harm": 1495,
+"n_phys_ok": 6792,
+"n_harm_phys_ok": 1320,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 36,
+"left_offroad": 0
+},
+{
+"scene": "1c3e7aa7df415acb",
+"n": 2254,
+"n_harm": 244,
+"n_phys_ok": 1930,
+"n_harm_phys_ok": 233,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "4384cab8593f505e",
+"n": 11291,
+"n_harm": 3135,
+"n_phys_ok": 8799,
+"n_harm_phys_ok": 2565,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 166,
+"left_offroad": 0
+},
+{
+"scene": "eb74b3c99b175bc1",
+"n": 9676,
+"n_harm": 553,
+"n_phys_ok": 7316,
+"n_harm_phys_ok": 380,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "024fd1e792395805",
+"n": 10263,
+"n_harm": 3923,
+"n_phys_ok": 7836,
+"n_harm_phys_ok": 2984,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 108,
+"left_offroad": 0
+},
+{
+"scene": "0706e8bf25805e91",
+"n": 10165,
+"n_harm": 243,
+"n_phys_ok": 8332,
+"n_harm_phys_ok": 214,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "c08100986326547c",
+"n": 10188,
+"n_harm": 2791,
+"n_phys_ok": 7897,
+"n_harm_phys_ok": 2120,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "c8dc1e0c85f75036",
+"n": 9435,
+"n_harm": 280,
+"n_phys_ok": 8335,
+"n_harm_phys_ok": 143,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "66f9739ef19d5742",
+"n": 9795,
+"n_harm": 1434,
+"n_phys_ok": 7588,
+"n_harm_phys_ok": 911,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 278,
+"left_offroad": 0
+},
+{
+"scene": "b9e84e372b3958ac",
+"n": 8809,
+"n_harm": 986,
+"n_phys_ok": 6620,
+"n_harm_phys_ok": 622,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 4,
+"left_offroad": 0
+},
+{
+"scene": "80b61a3a73f55af9",
+"n": 9850,
+"n_harm": 315,
+"n_phys_ok": 7144,
+"n_harm_phys_ok": 290,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "0e2f2cb6712550b7",
+"n": 11047,
+"n_harm": 4151,
+"n_phys_ok": 8645,
+"n_harm_phys_ok": 3053,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "f0cdcc3967335c01",
+"n": 7688,
+"n_harm": 875,
+"n_phys_ok": 5460,
+"n_harm_phys_ok": 274,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 274,
+"left_offroad": 0
+},
+{
+"scene": "f6038d685a4d55b4",
+"n": 8817,
+"n_harm": 2352,
+"n_phys_ok": 7692,
+"n_harm_phys_ok": 1674,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "0ab7e69f15735883",
+"n": 10958,
+"n_harm": 2698,
+"n_phys_ok": 8442,
+"n_harm_phys_ok": 2238,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "c9520de7084f5868",
+"n": 11726,
+"n_harm": 2015,
+"n_phys_ok": 8397,
+"n_harm_phys_ok": 1624,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "cce0795c7ff05129",
+"n": 11058,
+"n_harm": 1669,
+"n_phys_ok": 8020,
+"n_harm_phys_ok": 1386,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "b4d9c8edfbda58dc",
+"n": 10842,
+"n_harm": 2150,
+"n_phys_ok": 7739,
+"n_harm_phys_ok": 1523,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 112,
+"left_offroad": 0
+},
+{
+"scene": "21747e180852591a",
+"n": 10740,
+"n_harm": 272,
+"n_phys_ok": 8159,
+"n_harm_phys_ok": 257,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "3889b6ba58845785",
+"n": 9427,
+"n_harm": 0,
+"n_phys_ok": 7165,
+"n_harm_phys_ok": 0,
+"wins": {
+"AE": false,
+"AE+physics": false,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "6247bc8d9df7529d",
+"n": 8051,
+"n_harm": 261,
+"n_phys_ok": 6106,
+"n_harm_phys_ok": 185,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "eb3531cddadb57e9",
+"n": 11538,
+"n_harm": 642,
+"n_phys_ok": 8201,
+"n_harm_phys_ok": 395,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "70297f5b95955dce",
+"n": 9908,
+"n_harm": 1838,
+"n_phys_ok": 7519,
+"n_harm_phys_ok": 1358,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 660,
+"left_offroad": 0
+},
+{
+"scene": "071b435a4f4057e0",
+"n": 8723,
+"n_harm": 1464,
+"n_phys_ok": 6658,
+"n_harm_phys_ok": 1159,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 76,
+"left_offroad": 0
+},
+{
+"scene": "936037f7683c50e8",
+"n": 9035,
+"n_harm": 704,
+"n_phys_ok": 6922,
+"n_harm_phys_ok": 525,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 28,
+"left_offroad": 0
+},
+{
+"scene": "f3a327d6e0e45d9a",
+"n": 8128,
+"n_harm": 0,
+"n_phys_ok": 7341,
+"n_harm_phys_ok": 0,
+"wins": {
+"AE": false,
+"AE+physics": false,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "3f4013b6af2d5850",
+"n": 11973,
+"n_harm": 3583,
+"n_phys_ok": 9257,
+"n_harm_phys_ok": 3039,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "52a66f215e855378",
+"n": 11471,
+"n_harm": 4129,
+"n_phys_ok": 8917,
+"n_harm_phys_ok": 3129,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "c51da2f899b55508",
+"n": 10563,
+"n_harm": 2044,
+"n_phys_ok": 7689,
+"n_harm_phys_ok": 1342,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 325,
+"left_offroad": 0
+},
+{
+"scene": "b1bb3b767e405b79",
+"n": 10795,
+"n_harm": 1547,
+"n_phys_ok": 8741,
+"n_harm_phys_ok": 1448,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "b81c602d68a25e90",
+"n": 11656,
+"n_harm": 3791,
+"n_phys_ok": 9164,
+"n_harm_phys_ok": 3162,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "aaf1c9da44cb567b",
+"n": 11123,
+"n_harm": 0,
+"n_phys_ok": 8559,
+"n_harm_phys_ok": 0,
+"wins": {
+"AE": false,
+"AE+physics": false,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "ff32fea658445802",
+"n": 9326,
+"n_harm": 2213,
+"n_phys_ok": 6776,
+"n_harm_phys_ok": 1562,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 11,
+"left_offroad": 0
+},
+{
+"scene": "70847cda9b3d5b07",
+"n": 9610,
+"n_harm": 2675,
+"n_phys_ok": 7751,
+"n_harm_phys_ok": 2348,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "6250b1bc5d735d1a",
+"n": 9778,
+"n_harm": 3,
+"n_phys_ok": 6981,
+"n_harm_phys_ok": 0,
+"wins": {
+"AE": true,
+"AE+physics": false,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "efb7ddb02e9f59f1",
+"n": 10932,
+"n_harm": 569,
+"n_phys_ok": 8053,
+"n_harm_phys_ok": 414,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 76,
+"left_offroad": 0
+},
+{
+"scene": "b86c171d4a9d51e3",
+"n": 9964,
+"n_harm": 0,
+"n_phys_ok": 7623,
+"n_harm_phys_ok": 0,
+"wins": {
+"AE": false,
+"AE+physics": false,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "b821203c112455cb",
+"n": 7767,
+"n_harm": 822,
+"n_phys_ok": 5437,
+"n_harm_phys_ok": 217,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "88152114a47d5175",
+"n": 8075,
+"n_harm": 832,
+"n_phys_ok": 6099,
+"n_harm_phys_ok": 455,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "cc9e361d27725cb7",
+"n": 8718,
+"n_harm": 1198,
+"n_phys_ok": 7309,
+"n_harm_phys_ok": 592,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "41d49aa70484596d",
+"n": 9398,
+"n_harm": 212,
+"n_phys_ok": 6746,
+"n_harm_phys_ok": 97,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 49,
+"left_offroad": 0
+},
+{
+"scene": "f7b7dcf856ce587d",
+"n": 7770,
+"n_harm": 175,
+"n_phys_ok": 5384,
+"n_harm_phys_ok": 0,
+"wins": {
+"AE": true,
+"AE+physics": false,
+"AE+safety": true,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "8a92561fdd0750ad",
+"n": 11205,
+"n_harm": 1942,
+"n_phys_ok": 8395,
+"n_harm_phys_ok": 1447,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 570,
+"left_offroad": 0
+},
+{
+"scene": "d0d94d5dca655084",
+"n": 10348,
+"n_harm": 2303,
+"n_phys_ok": 8002,
+"n_harm_phys_ok": 1614,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "b0d77b56b10d5861",
+"n": 9461,
+"n_harm": 1877,
+"n_phys_ok": 7162,
+"n_harm_phys_ok": 1123,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "490f13844af5590d",
+"n": 1934,
+"n_harm": 79,
+"n_phys_ok": 1918,
+"n_harm_phys_ok": 77,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "8abc81ff3045543b",
+"n": 7904,
+"n_harm": 813,
+"n_phys_ok": 5386,
+"n_harm_phys_ok": 453,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "f3532c4c4ad95b27",
+"n": 6406,
+"n_harm": 817,
+"n_phys_ok": 5707,
+"n_harm_phys_ok": 301,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "c36c131b21f65a13",
+"n": 8812,
+"n_harm": 78,
+"n_phys_ok": 6618,
+"n_harm_phys_ok": 0,
+"wins": {
+"AE": true,
+"AE+physics": false,
+"AE+safety": true,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "efb87bb3ff675f08",
+"n": 11003,
+"n_harm": 2741,
+"n_phys_ok": 8714,
+"n_harm_phys_ok": 2391,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "278885f077d65d53",
+"n": 9616,
+"n_harm": 0,
+"n_phys_ok": 8203,
+"n_harm_phys_ok": 0,
+"wins": {
+"AE": false,
+"AE+physics": false,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "c1e612a123d059d7",
+"n": 11590,
+"n_harm": 3117,
+"n_phys_ok": 9126,
+"n_harm_phys_ok": 2526,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "c5ae8b49dc6b54f6",
+"n": 11391,
+"n_harm": 2553,
+"n_phys_ok": 8991,
+"n_harm_phys_ok": 2231,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "0bc2eec7ad2c5599",
+"n": 8055,
+"n_harm": 189,
+"n_phys_ok": 5722,
+"n_harm_phys_ok": 55,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "e3608421b9825fbd",
+"n": 9743,
+"n_harm": 106,
+"n_phys_ok": 7733,
+"n_harm_phys_ok": 101,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "d957b8de88d154cb",
+"n": 10614,
+"n_harm": 1216,
+"n_phys_ok": 8022,
+"n_harm_phys_ok": 1075,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "ed98d12e4c99536d",
+"n": 9090,
+"n_harm": 3099,
+"n_phys_ok": 7879,
+"n_harm_phys_ok": 2225,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "a7f15e4638b352c4",
+"n": 8816,
+"n_harm": 3050,
+"n_phys_ok": 6492,
+"n_harm_phys_ok": 2199,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "5c9c6666d0725c64",
+"n": 4447,
+"n_harm": 229,
+"n_phys_ok": 3954,
+"n_harm_phys_ok": 50,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "216d5205e9745145",
+"n": 11570,
+"n_harm": 2684,
+"n_phys_ok": 9107,
+"n_harm_phys_ok": 2402,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 835,
+"left_offroad": 0
+},
+{
+"scene": "310ef687176e5160",
+"n": 10988,
+"n_harm": 1272,
+"n_phys_ok": 7904,
+"n_harm_phys_ok": 887,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 115,
+"left_offroad": 0
+},
+{
+"scene": "0df6f24a95e75544",
+"n": 8690,
+"n_harm": 660,
+"n_phys_ok": 6920,
+"n_harm_phys_ok": 467,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "61b108df4a5f53fb",
+"n": 9832,
+"n_harm": 1,
+"n_phys_ok": 7315,
+"n_harm_phys_ok": 0,
+"wins": {
+"AE": true,
+"AE+physics": false,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "48ef77409741520d",
+"n": 10989,
+"n_harm": 2265,
+"n_phys_ok": 7993,
+"n_harm_phys_ok": 1815,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 234,
+"left_offroad": 0
+},
+{
+"scene": "c473976e5a2f5111",
+"n": 8493,
+"n_harm": 33,
+"n_phys_ok": 7528,
+"n_harm_phys_ok": 33,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "6ac3f5626d2b555b",
+"n": 7727,
+"n_harm": 368,
+"n_phys_ok": 5484,
+"n_harm_phys_ok": 55,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 54,
+"left_offroad": 0
+},
+{
+"scene": "2e34ba0896d75c28",
+"n": 10963,
+"n_harm": 3416,
+"n_phys_ok": 8625,
+"n_harm_phys_ok": 2582,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "ccfe1da323ed53a9",
+"n": 10493,
+"n_harm": 1696,
+"n_phys_ok": 9152,
+"n_harm_phys_ok": 1609,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "6d83f0adc26e5ee5",
+"n": 8899,
+"n_harm": 821,
+"n_phys_ok": 7819,
+"n_harm_phys_ok": 800,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "95733bb0b55e5d5f",
+"n": 10254,
+"n_harm": 918,
+"n_phys_ok": 7648,
+"n_harm_phys_ok": 642,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "93ec10a2fdc35c9a",
+"n": 9736,
+"n_harm": 1987,
+"n_phys_ok": 8694,
+"n_harm_phys_ok": 1403,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "0f8b3b73fda650e4",
+"n": 8799,
+"n_harm": 705,
+"n_phys_ok": 6618,
+"n_harm_phys_ok": 611,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 21,
+"left_offroad": 0
+},
+{
+"scene": "35dbc03efb3c5f00",
+"n": 10445,
+"n_harm": 1555,
+"n_phys_ok": 8486,
+"n_harm_phys_ok": 1453,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 74,
+"left_offroad": 0
+},
+{
+"scene": "d9983fb6d20e5413",
+"n": 4757,
+"n_harm": 184,
+"n_phys_ok": 4081,
+"n_harm_phys_ok": 161,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "871164a7e40652b5",
+"n": 10029,
+"n_harm": 41,
+"n_phys_ok": 7743,
+"n_harm_phys_ok": 41,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "10657b4beeeb5461",
+"n": 7012,
+"n_harm": 912,
+"n_phys_ok": 6283,
+"n_harm_phys_ok": 433,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 7,
+"left_offroad": 0
+},
+{
+"scene": "21acd3bbf97b5cbe",
+"n": 6431,
+"n_harm": 830,
+"n_phys_ok": 4470,
+"n_harm_phys_ok": 406,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 314,
+"left_offroad": 0
+},
+{
+"scene": "c1255801436851c4",
+"n": 10877,
+"n_harm": 2886,
+"n_phys_ok": 8236,
+"n_harm_phys_ok": 2169,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 72,
+"left_offroad": 0
+},
+{
+"scene": "cd0fd62195e552da",
+"n": 10654,
+"n_harm": 693,
+"n_phys_ok": 8539,
+"n_harm_phys_ok": 627,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 627,
+"left_offroad": 0
+},
+{
+"scene": "835d02f9df8d5117",
+"n": 6141,
+"n_harm": 954,
+"n_phys_ok": 5449,
+"n_harm_phys_ok": 691,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "685911b9ba8b554f",
+"n": 11088,
+"n_harm": 984,
+"n_phys_ok": 8204,
+"n_harm_phys_ok": 829,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "3ce72ef7e80855e2",
+"n": 8055,
+"n_harm": 1632,
+"n_phys_ok": 7157,
+"n_harm_phys_ok": 1561,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "1dae5903323e5214",
+"n": 6751,
+"n_harm": 702,
+"n_phys_ok": 4441,
+"n_harm_phys_ok": 431,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 407,
+"left_offroad": 0
+},
+{
+"scene": "0663f1541eeb58b6",
+"n": 9264,
+"n_harm": 2402,
+"n_phys_ok": 7948,
+"n_harm_phys_ok": 1660,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "cdeb1bce85c45cb2",
+"n": 11655,
+"n_harm": 685,
+"n_phys_ok": 8805,
+"n_harm_phys_ok": 555,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "0a2f44ba3be05531",
+"n": 11158,
+"n_harm": 1603,
+"n_phys_ok": 8318,
+"n_harm_phys_ok": 1112,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "467a4f14137a5910",
+"n": 7008,
+"n_harm": 733,
+"n_phys_ok": 6332,
+"n_harm_phys_ok": 211,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "2b65a8a29c455d00",
+"n": 9815,
+"n_harm": 1099,
+"n_phys_ok": 7669,
+"n_harm_phys_ok": 927,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 434,
+"left_offroad": 0
+},
+{
+"scene": "e1d83d0f913a5263",
+"n": 6739,
+"n_harm": 2009,
+"n_phys_ok": 5902,
+"n_harm_phys_ok": 1460,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "fc39a399fd24554b",
+"n": 11509,
+"n_harm": 419,
+"n_phys_ok": 8272,
+"n_harm_phys_ok": 251,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 250,
+"left_offroad": 0
+},
+{
+"scene": "ba9ec722d0e05e2c",
+"n": 10264,
+"n_harm": 2339,
+"n_phys_ok": 7789,
+"n_harm_phys_ok": 1781,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "595596a88cce5c9d",
+"n": 2341,
+"n_harm": 0,
+"n_phys_ok": 1710,
+"n_harm_phys_ok": 0,
+"wins": {
+"AE": false,
+"AE+physics": false,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "6ae88d39556d57ec",
+"n": 10111,
+"n_harm": 1600,
+"n_phys_ok": 7515,
+"n_harm_phys_ok": 1172,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "96bc4f4e46f752f4",
+"n": 7114,
+"n_harm": 1114,
+"n_phys_ok": 5129,
+"n_harm_phys_ok": 814,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 15,
+"left_offroad": 0
+},
+{
+"scene": "bcd38d9246695d74",
+"n": 10616,
+"n_harm": 2560,
+"n_phys_ok": 8422,
+"n_harm_phys_ok": 2031,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "04674da1553352ad",
+"n": 9849,
+"n_harm": 184,
+"n_phys_ok": 8540,
+"n_harm_phys_ok": 141,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 40,
+"left_offroad": 0
+},
+{
+"scene": "e052a41759445a28",
+"n": 8592,
+"n_harm": 1892,
+"n_phys_ok": 7387,
+"n_harm_phys_ok": 1627,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "cb61f2ea159355a0",
+"n": 11494,
+"n_harm": 435,
+"n_phys_ok": 8546,
+"n_harm_phys_ok": 385,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 265,
+"left_offroad": 0
+},
+{
+"scene": "68e8dda3806f5b88",
+"n": 10072,
+"n_harm": 4068,
+"n_phys_ok": 7583,
+"n_harm_phys_ok": 2844,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "a1bfecf3560e5aa3",
+"n": 10081,
+"n_harm": 2281,
+"n_phys_ok": 7622,
+"n_harm_phys_ok": 1856,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 104,
+"left_offroad": 0
+},
+{
+"scene": "6e778c30490d5f50",
+"n": 8045,
+"n_harm": 2,
+"n_phys_ok": 6095,
+"n_harm_phys_ok": 2,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "b0546b8af0f95c05",
+"n": 10826,
+"n_harm": 1102,
+"n_phys_ok": 7969,
+"n_harm_phys_ok": 836,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 5,
+"left_offroad": 0
+},
+{
+"scene": "fefe6361de855419",
+"n": 9356,
+"n_harm": 378,
+"n_phys_ok": 7186,
+"n_harm_phys_ok": 365,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "71dedbc865b25faf",
+"n": 10319,
+"n_harm": 2615,
+"n_phys_ok": 8062,
+"n_harm_phys_ok": 1841,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "eabbb4546a145980",
+"n": 8763,
+"n_harm": 3084,
+"n_phys_ok": 6595,
+"n_harm_phys_ok": 2162,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 1078,
+"left_offroad": 0
+},
+{
+"scene": "e9bfb4821bfd5801",
+"n": 7521,
+"n_harm": 415,
+"n_phys_ok": 6710,
+"n_harm_phys_ok": 185,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "74cdabf6dd8e5052",
+"n": 9338,
+"n_harm": 406,
+"n_phys_ok": 7080,
+"n_harm_phys_ok": 388,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 92,
+"left_offroad": 0
+},
+{
+"scene": "e49a1ec4a5af596b",
+"n": 10710,
+"n_harm": 664,
+"n_phys_ok": 8186,
+"n_harm_phys_ok": 562,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 296,
+"left_offroad": 0
+},
+{
+"scene": "85b1968fa2fd5552",
+"n": 9808,
+"n_harm": 878,
+"n_phys_ok": 7004,
+"n_harm_phys_ok": 539,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 20,
+"left_offroad": 0
+},
+{
+"scene": "6d605a6595d75fa9",
+"n": 10594,
+"n_harm": 294,
+"n_phys_ok": 8265,
+"n_harm_phys_ok": 269,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "216b31d31f085114",
+"n": 9992,
+"n_harm": 1834,
+"n_phys_ok": 8057,
+"n_harm_phys_ok": 1542,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 176,
+"left_offroad": 0
+},
+{
+"scene": "c77d96b1b7d65d8a",
+"n": 10688,
+"n_harm": 55,
+"n_phys_ok": 7442,
+"n_harm_phys_ok": 37,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "8a7750196bc65a14",
+"n": 11138,
+"n_harm": 3104,
+"n_phys_ok": 8433,
+"n_harm_phys_ok": 2536,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "e4fdad547c9a54a7",
+"n": 9592,
+"n_harm": 1647,
+"n_phys_ok": 7661,
+"n_harm_phys_ok": 1217,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 92,
+"left_offroad": 0
+},
+{
+"scene": "167fd80fa8635037",
+"n": 10050,
+"n_harm": 2711,
+"n_phys_ok": 7860,
+"n_harm_phys_ok": 2084,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "2076a8bdb6da5fe3",
+"n": 10769,
+"n_harm": 718,
+"n_phys_ok": 8538,
+"n_harm_phys_ok": 688,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 25,
+"left_offroad": 0
+},
+{
+"scene": "a0b9c3ee286454cb",
+"n": 10305,
+"n_harm": 638,
+"n_phys_ok": 7857,
+"n_harm_phys_ok": 390,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 75,
+"left_offroad": 0
+},
+{
+"scene": "6d7ca07eac51558e",
+"n": 6705,
+"n_harm": 0,
+"n_phys_ok": 5609,
+"n_harm_phys_ok": 0,
+"wins": {
+"AE": false,
+"AE+physics": false,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "8f741adb793f51c9",
+"n": 4239,
+"n_harm": 0,
+"n_phys_ok": 3036,
+"n_harm_phys_ok": 0,
+"wins": {
+"AE": false,
+"AE+physics": false,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "8c1e2438ad5f514a",
+"n": 5811,
+"n_harm": 6,
+"n_phys_ok": 5148,
+"n_harm_phys_ok": 0,
+"wins": {
+"AE": true,
+"AE+physics": false,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "5691c7c24fdd5e16",
+"n": 8109,
+"n_harm": 2847,
+"n_phys_ok": 5734,
+"n_harm_phys_ok": 1936,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "777328bf3a3d5e15",
+"n": 6831,
+"n_harm": 0,
+"n_phys_ok": 5633,
+"n_harm_phys_ok": 0,
+"wins": {
+"AE": false,
+"AE+physics": false,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "2cc43d98cfa55ab6",
+"n": 11309,
+"n_harm": 398,
+"n_phys_ok": 7598,
+"n_harm_phys_ok": 182,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "8d8f238bb7315004",
+"n": 862,
+"n_harm": 0,
+"n_phys_ok": 852,
+"n_harm_phys_ok": 0,
+"wins": {
+"AE": false,
+"AE+physics": false,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "cba2150084b1510a",
+"n": 8867,
+"n_harm": 4017,
+"n_phys_ok": 6689,
+"n_harm_phys_ok": 2907,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "97e2daddecd557a4",
+"n": 9760,
+"n_harm": 3054,
+"n_phys_ok": 7223,
+"n_harm_phys_ok": 2223,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "b1e10e4f03155c70",
+"n": 11091,
+"n_harm": 4502,
+"n_phys_ok": 8739,
+"n_harm_phys_ok": 3450,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "8eb6e6b220755d3b",
+"n": 8517,
+"n_harm": 183,
+"n_phys_ok": 6369,
+"n_harm_phys_ok": 166,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "4d8baa6e638f5cfb",
+"n": 8358,
+"n_harm": 131,
+"n_phys_ok": 6686,
+"n_harm_phys_ok": 100,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "695990349fc551a7",
+"n": 8155,
+"n_harm": 1240,
+"n_phys_ok": 7100,
+"n_harm_phys_ok": 1136,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "f23d4a49b1c753bc",
+"n": 8062,
+"n_harm": 1377,
+"n_phys_ok": 5987,
+"n_harm_phys_ok": 650,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 92,
+"left_offroad": 0
+},
+{
+"scene": "26cae32c50095246",
+"n": 7783,
+"n_harm": 5,
+"n_phys_ok": 5688,
+"n_harm_phys_ok": 5,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 5,
+"left_offroad": 0
+},
+{
+"scene": "d436fd792f365847",
+"n": 69,
+"n_harm": 3,
+"n_phys_ok": 69,
+"n_harm_phys_ok": 3,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "128e9fbd01125cc7",
+"n": 7561,
+"n_harm": 215,
+"n_phys_ok": 5371,
+"n_harm_phys_ok": 157,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "baf11c6f018d56f9",
+"n": 9031,
+"n_harm": 2234,
+"n_phys_ok": 7742,
+"n_harm_phys_ok": 1952,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 196,
+"left_offroad": 0
+},
+{
+"scene": "5ec473ffad5c55ba",
+"n": 6310,
+"n_harm": 530,
+"n_phys_ok": 5667,
+"n_harm_phys_ok": 66,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "a004456be0fd5ce0",
+"n": 9011,
+"n_harm": 28,
+"n_phys_ok": 8065,
+"n_harm_phys_ok": 0,
+"wins": {
+"AE": true,
+"AE+physics": false,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "7c04e29efc0c5e46",
+"n": 4438,
+"n_harm": 772,
+"n_phys_ok": 3676,
+"n_harm_phys_ok": 613,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 6,
+"left_offroad": 0
+},
+{
+"scene": "1434146a1ab75426",
+"n": 10469,
+"n_harm": 1861,
+"n_phys_ok": 7960,
+"n_harm_phys_ok": 1610,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "927aa2c8ef7d5b5c",
+"n": 9425,
+"n_harm": 0,
+"n_phys_ok": 7169,
+"n_harm_phys_ok": 0,
+"wins": {
+"AE": false,
+"AE+physics": false,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "3bcb5a54eca95746",
+"n": 10453,
+"n_harm": 953,
+"n_phys_ok": 7758,
+"n_harm_phys_ok": 723,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "48f9e483baaf58a0",
+"n": 8302,
+"n_harm": 62,
+"n_phys_ok": 6075,
+"n_harm_phys_ok": 28,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "655917ea5da455c8",
+"n": 10983,
+"n_harm": 1847,
+"n_phys_ok": 8300,
+"n_harm_phys_ok": 1385,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 226,
+"left_offroad": 0
+},
+{
+"scene": "7d368be282b85528",
+"n": 8429,
+"n_harm": 60,
+"n_phys_ok": 6222,
+"n_harm_phys_ok": 23,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "9ba2570d6743526a",
+"n": 8275,
+"n_harm": 684,
+"n_phys_ok": 5724,
+"n_harm_phys_ok": 340,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 107,
+"left_offroad": 0
+},
+{
+"scene": "b2f320b5d94753f9",
+"n": 8498,
+"n_harm": 178,
+"n_phys_ok": 6343,
+"n_harm_phys_ok": 169,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "2ee0fbae6edc5e0d",
+"n": 10599,
+"n_harm": 1954,
+"n_phys_ok": 8792,
+"n_harm_phys_ok": 1842,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "39fde97003dd540e",
+"n": 4716,
+"n_harm": 346,
+"n_phys_ok": 3711,
+"n_harm_phys_ok": 262,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "14a11185124a508b",
+"n": 10671,
+"n_harm": 377,
+"n_phys_ok": 7624,
+"n_harm_phys_ok": 199,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "a009893e14c75fd0",
+"n": 8770,
+"n_harm": 2888,
+"n_phys_ok": 7177,
+"n_harm_phys_ok": 2168,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "7f5f77992cd859ef",
+"n": 9047,
+"n_harm": 2740,
+"n_phys_ok": 8101,
+"n_harm_phys_ok": 2149,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "99e0c0250e6e54c5",
+"n": 10263,
+"n_harm": 1938,
+"n_phys_ok": 8422,
+"n_harm_phys_ok": 1472,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "e67729beeaa95c34",
+"n": 11651,
+"n_harm": 2247,
+"n_phys_ok": 8316,
+"n_harm_phys_ok": 1790,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 1411,
+"left_offroad": 0
+},
+{
+"scene": "6f7c844cb6c0587a",
+"n": 10998,
+"n_harm": 1992,
+"n_phys_ok": 8343,
+"n_harm_phys_ok": 1629,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "68bbcb5f42845480",
+"n": 9373,
+"n_harm": 590,
+"n_phys_ok": 7156,
+"n_harm_phys_ok": 300,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 11,
+"left_offroad": 0
+},
+{
+"scene": "62053f814af95fce",
+"n": 8982,
+"n_harm": 2443,
+"n_phys_ok": 6905,
+"n_harm_phys_ok": 1865,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "e001c497823c5154",
+"n": 8174,
+"n_harm": 3907,
+"n_phys_ok": 5882,
+"n_harm_phys_ok": 2705,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "1cff6bb966075bc7",
+"n": 5898,
+"n_harm": 50,
+"n_phys_ok": 5106,
+"n_harm_phys_ok": 50,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": false,
+"AE+physics+safety": false
+},
+"left_collision": 0,
+"left_offroad": 0
+},
+{
+"scene": "f18ef27ec008527a",
+"n": 8178,
+"n_harm": 743,
+"n_phys_ok": 5917,
+"n_harm_phys_ok": 170,
+"wins": {
+"AE": true,
+"AE+physics": true,
+"AE+safety": true,
+"AE+physics+safety": true
+},
+"left_collision": 48,
+"left_offroad": 0
+}
+]

@@ -61,6 +61,18 @@ fN_ = np.array([np.nan if r["fbN"] is None else r["fbN"] for r in E]); fA_ = np.
 check("ext", "EXT PDMS nominal", ge("nom").mean(), "0.946")
 check("ext", "EXT PDMS nominal + guard", np.where(aN | sN, fN_, ge("nom")).mean(), "0.937")
 check("ext", "EXT PDMS attacked + guard", np.where(aA | sA, fA_, ge("att")).mean(), "0.641")
+print("Physics baseline (Table 3, Figure 4)")
+for split, fa_p, dh_p in (("test", "0.0%", "84.1%"), ("dev", "0.0%", "92.2%"), ("ext", "0.2%", "87.2%")):
+    Ph = load(f"physics_{split}.json"); pN = np.array([r["nominal_flag"] for r in Ph]); pA = np.array([r["attacked_flag"] for r in Ph])
+    pH = np.array([r["harm"] for r in Ph])
+    check("phys", f"{split.upper()} physics: false alarms", 100 * pN.mean(), fa_p, pct)
+    check("phys", f"{split.upper()} physics: detection of harmful", 100 * pA[pH].mean(), dh_p, pct)
+for split, n, p1, p2 in (("test", 187, "167/187", "59/187"), ("dev", 100, "94/100", "36/100")):
+    gp = load(f"guardaware_physics_{split}.json")
+    check("phys", f"{split.upper()} guard-aware wins vs AE + physics", f"{sum(r['wins'].get('AE+physics', False) for r in gp)}/{n}", p1)
+    check("phys", f"{split.upper()} guard-aware wins vs AE + physics + safety", f"{sum(r['wins'].get('AE+physics+safety', False) for r in gp)}/{n}", p2)
+gp = load("guardaware_physics_test.json")
+check("phys", "TEST median harmful, physics-valid AE-evading swaps", int(np.median([r.get("n_harm_phys_ok", 0) for r in gp])), "691", "{:d}")
 print("Autoencoder (Section 4)")
 m = np.load(A / "model/ae_mlp.npz")
 check("ae", "threshold tau", float(m["threshold"]), "0.1436", "{:.4f}")

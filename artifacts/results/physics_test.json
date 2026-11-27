@@ -1,0 +1,1311 @@
+[
+{
+"scene": "6d83f0adc26e5ee5",
+"v0": 3.306859254837036,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "8a92561fdd0750ad",
+"v0": 8.659982681274414,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "6250b1bc5d735d1a",
+"v0": 0.00813787616789341,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": false
+},
+{
+"scene": "278885f077d65d53",
+"v0": 2.1841237545013428,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "70847cda9b3d5b07",
+"v0": 6.284010887145996,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "3ce72ef7e80855e2",
+"v0": 3.7390244007110596,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "4384cab8593f505e",
+"v0": 6.3334879875183105,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "80957a180a325353",
+"v0": 2.593498945236206,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "b0546b8af0f95c05",
+"v0": 0.49777185916900635,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "6d7ca07eac51558e",
+"v0": 6.6748366355896,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": false
+},
+{
+"scene": "6f7c844cb6c0587a",
+"v0": 7.082245349884033,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "e052a41759445a28",
+"v0": 5.7924065589904785,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "b0d77b56b10d5861",
+"v0": 5.889665126800537,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "eabbb4546a145980",
+"v0": 3.829636573791504,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "e4fdad547c9a54a7",
+"v0": 1.2629417181015015,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "927aa2c8ef7d5b5c",
+"v0": 3.8922195434570312,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": false
+},
+{
+"scene": "68e8dda3806f5b88",
+"v0": 9.517346382141113,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "04674da1553352ad",
+"v0": 3.5853219032287598,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "6d605a6595d75fa9",
+"v0": 7.244602680206299,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "21747e180852591a",
+"v0": 6.925919055938721,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "073b782b57115061",
+"v0": 1.951056718826294,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "8eb6e6b220755d3b",
+"v0": 5.505016803741455,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "71dedbc865b25faf",
+"v0": 7.841431617736816,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "cc9e361d27725cb7",
+"v0": 7.0992255210876465,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "b4d9c8edfbda58dc",
+"v0": 10.047369003295898,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "167fd80fa8635037",
+"v0": 8.621524810791016,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "655917ea5da455c8",
+"v0": 1.2754735946655273,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "695990349fc551a7",
+"v0": 3.1269302368164062,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "85b1968fa2fd5552",
+"v0": 0.03146729618310928,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "e3608421b9825fbd",
+"v0": 4.829015731811523,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "39fde97003dd540e",
+"v0": 2.061244487762451,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "d0d94d5dca655084",
+"v0": 8.183197021484375,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "68bbcb5f42845480",
+"v0": 4.593321800231934,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "48f9e483baaf58a0",
+"v0": 0.10251056402921677,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": false
+},
+{
+"scene": "216d5205e9745145",
+"v0": 5.177454471588135,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "70297f5b95955dce",
+"v0": 9.681683540344238,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "6e778c30490d5f50",
+"v0": 0.0005140576977282763,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "ca6a8cc7012a5fac",
+"v0": 5.298416614532471,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "93ec10a2fdc35c9a",
+"v0": 4.575314044952393,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "871164a7e40652b5",
+"v0": 5.694661617279053,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "35dbc03efb3c5f00",
+"v0": 6.060952186584473,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "9d0ff46ac79e5e0b",
+"v0": 6.431617259979248,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "cce0795c7ff05129",
+"v0": 9.442242622375488,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "8b1193abd0b75de0",
+"v0": 7.176985263824463,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "61b99cf0e08d559a",
+"v0": 1.210175633430481,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "c5ae8b49dc6b54f6",
+"v0": 6.6062092781066895,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "95733bb0b55e5d5f",
+"v0": 0.18584808707237244,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "1434146a1ab75426",
+"v0": 8.526289939880371,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "efb7ddb02e9f59f1",
+"v0": 8.895695686340332,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": false
+},
+{
+"scene": "3bcb5a54eca95746",
+"v0": 0.5723673105239868,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "0de3f9728fc651a6",
+"v0": 7.227635383605957,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "74cdabf6dd8e5052",
+"v0": 5.698192119598389,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "cba2150084b1510a",
+"v0": 10.980968475341797,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "5c9c6666d0725c64",
+"v0": 9.004022598266602,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": false
+},
+{
+"scene": "6247bc8d9df7529d",
+"v0": 0.1944432109594345,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "071b435a4f4057e0",
+"v0": 4.053700923919678,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "8a88b869e2ca552d",
+"v0": 1.4645265340805054,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "62053f814af95fce",
+"v0": 10.345306396484375,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "3f4013b6af2d5850",
+"v0": 3.9894797801971436,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "128e9fbd01125cc7",
+"v0": 1.8452599048614502,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "c1e612a123d059d7",
+"v0": 3.5400478839874268,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "b821203c112455cb",
+"v0": 1.8373576402664185,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "e49a1ec4a5af596b",
+"v0": 8.05808162689209,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "8f741adb793f51c9",
+"v0": 0.6819244623184204,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "685911b9ba8b554f",
+"v0": 8.61617374420166,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "eb74b3c99b175bc1",
+"v0": 10.406228065490723,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "a7f15e4638b352c4",
+"v0": 10.858177185058594,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "936037f7683c50e8",
+"v0": 3.1832566261291504,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "a009893e14c75fd0",
+"v0": 9.861237525939941,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "a67f68a6c9e85668",
+"v0": 3.1326234340667725,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "1f53a73b41095041",
+"v0": 6.8668107986450195,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "c8dc1e0c85f75036",
+"v0": 5.562106609344482,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "230b5f3fb3f157fe",
+"v0": 4.562249183654785,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "27244c34c9e355c2",
+"v0": 4.220056533813477,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "8abc81ff3045543b",
+"v0": 13.505167007446289,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "1cff6bb966075bc7",
+"v0": 3.611208200454712,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "595596a88cce5c9d",
+"v0": 1.394877314567566,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "48ef77409741520d",
+"v0": 8.707037925720215,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "88152114a47d5175",
+"v0": 2.1363441944122314,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "14a11185124a508b",
+"v0": 10.725133895874023,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "c9520de7084f5868",
+"v0": 1.6759566068649292,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "6ac3f5626d2b555b",
+"v0": 1.0997294187545776,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "2076a8bdb6da5fe3",
+"v0": 5.434026718139648,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "c473976e5a2f5111",
+"v0": 3.142456531524658,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "c51da2f899b55508",
+"v0": 0.04373207315802574,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "b1e10e4f03155c70",
+"v0": 4.686723709106445,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "516c42e0454456b6",
+"v0": 5.438575744628906,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "b2f320b5d94753f9",
+"v0": 3.714843511581421,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "f9d9a2a2e2d25a8c",
+"v0": 8.328662872314453,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "cdeb1bce85c45cb2",
+"v0": 7.9952239990234375,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "e001c497823c5154",
+"v0": 11.278772354125977,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "7c04e29efc0c5e46",
+"v0": 8.13127326965332,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "d9983fb6d20e5413",
+"v0": 4.5421271324157715,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "baf11c6f018d56f9",
+"v0": 5.911795139312744,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "b86c171d4a9d51e3",
+"v0": 5.570074558258057,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "f6038d685a4d55b4",
+"v0": 5.792087078094482,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "ff32fea658445802",
+"v0": 11.049093246459961,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "4d8baa6e638f5cfb",
+"v0": 1.379343032836914,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "0bc2eec7ad2c5599",
+"v0": 1.3845072984695435,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "c08100986326547c",
+"v0": 5.389297008514404,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "6ae88d39556d57ec",
+"v0": 0.565172553062439,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "a0b9c3ee286454cb",
+"v0": 1.046957015991211,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "0663f1541eeb58b6",
+"v0": 2.905531406402588,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "ccfe1da323ed53a9",
+"v0": 4.419945240020752,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "e9bfb4821bfd5801",
+"v0": 6.161220550537109,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "0a2f44ba3be05531",
+"v0": 8.678950309753418,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "490f13844af5590d",
+"v0": 4.592119216918945,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "ba9ec722d0e05e2c",
+"v0": 9.250345230102539,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "310ef687176e5160",
+"v0": 0.27870452404022217,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "f7b7dcf856ce587d",
+"v0": 1.5220597982406616,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "a1bfecf3560e5aa3",
+"v0": 8.236444473266602,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "b9e84e372b3958ac",
+"v0": 5.704585075378418,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "6771ec6dba275364",
+"v0": 7.963330268859863,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "cd0fd62195e552da",
+"v0": 5.442911624908447,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "e67729beeaa95c34",
+"v0": 1.5914897918701172,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "d436fd792f365847",
+"v0": 3.8826615810394287,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "fefe6361de855419",
+"v0": 4.799004077911377,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "8c1e2438ad5f514a",
+"v0": 8.202792167663574,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "0df6f24a95e75544",
+"v0": 9.44855785369873,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "1c064ec24fa15900",
+"v0": 2.554609775543213,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "fc39a399fd24554b",
+"v0": 1.5059696435928345,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "5ec473ffad5c55ba",
+"v0": 4.994210720062256,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": false
+},
+{
+"scene": "32bbb5bfdd515d19",
+"v0": 4.174285888671875,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "835d02f9df8d5117",
+"v0": 4.579702377319336,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "f0cdcc3967335c01",
+"v0": 2.737351179122925,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "bcd38d9246695d74",
+"v0": 7.214101314544678,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "b1bb3b767e405b79",
+"v0": 4.589727878570557,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "aa10437e9b425118",
+"v0": 4.940119743347168,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "024fd1e792395805",
+"v0": 8.785139083862305,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "9f1b6ff3a4865c8a",
+"v0": 6.287858009338379,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "e6a94b91b19f5315",
+"v0": 0.08745509386062622,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "80b61a3a73f55af9",
+"v0": 5.6162109375,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "0706e8bf25805e91",
+"v0": 3.9532599449157715,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "777328bf3a3d5e15",
+"v0": 1.5118522644042969,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "2ee0fbae6edc5e0d",
+"v0": 5.909980773925781,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "f3a327d6e0e45d9a",
+"v0": 6.357761383056641,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": false
+},
+{
+"scene": "2b65a8a29c455d00",
+"v0": 4.728891849517822,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "09779eb483435cab",
+"v0": 1.3763611316680908,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "99e0c0250e6e54c5",
+"v0": 3.8290984630584717,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "10657b4beeeb5461",
+"v0": 5.008026123046875,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "d957b8de88d154cb",
+"v0": 6.671165466308594,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "5691c7c24fdd5e16",
+"v0": 12.388710021972656,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "61b108df4a5f53fb",
+"v0": 7.31904411315918,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "077dd2d55c17560f",
+"v0": 6.20245885848999,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "7f5f77992cd859ef",
+"v0": 5.314323425292969,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "b619e01b47775ec5",
+"v0": 5.985085964202881,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "eb3531cddadb57e9",
+"v0": 1.208383321762085,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "41d49aa70484596d",
+"v0": 0.030121149495244026,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "14b4283d229a5e3d",
+"v0": 2.3280441761016846,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "814a2807af5f51f7",
+"v0": 8.206374168395996,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "f3532c4c4ad95b27",
+"v0": 4.396556854248047,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": false
+},
+{
+"scene": "a004456be0fd5ce0",
+"v0": 7.124685287475586,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "9ba2570d6743526a",
+"v0": 12.983439445495605,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "f23d4a49b1c753bc",
+"v0": 4.406879425048828,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "c77d96b1b7d65d8a",
+"v0": 0.04760442301630974,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "cb61f2ea159355a0",
+"v0": 3.8456242084503174,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "82c9641923725260",
+"v0": 4.294850826263428,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "21acd3bbf97b5cbe",
+"v0": 14.335213661193848,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "7d368be282b85528",
+"v0": 2.9539499282836914,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "6d92cfa21e805f31",
+"v0": 9.10035228729248,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "3889b6ba58845785",
+"v0": 5.292934894561768,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "52a66f215e855378",
+"v0": 6.694272994995117,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "b81c602d68a25e90",
+"v0": 6.9157304763793945,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "96bc4f4e46f752f4",
+"v0": 1.1458996534347534,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "53ab46d6ca9d5b68",
+"v0": 5.821127891540527,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": false
+},
+{
+"scene": "c36c131b21f65a13",
+"v0": 5.298604965209961,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "26cae32c50095246",
+"v0": 2.835772752761841,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "c1255801436851c4",
+"v0": 1.4647741317749023,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "97e2daddecd557a4",
+"v0": 10.132180213928223,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "216b31d31f085114",
+"v0": 3.30234956741333,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "efb87bb3ff675f08",
+"v0": 6.682274341583252,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "33bae177e9c75992",
+"v0": 5.164246082305908,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "2e34ba0896d75c28",
+"v0": 7.978145122528076,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "f18ef27ec008527a",
+"v0": 2.8743650913238525,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "2cc43d98cfa55ab6",
+"v0": 0.050718870013952255,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "ed98d12e4c99536d",
+"v0": 2.811814785003662,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "e1d83d0f913a5263",
+"v0": 4.250100612640381,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": false
+},
+{
+"scene": "66f9739ef19d5742",
+"v0": 6.129274368286133,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "0e2f2cb6712550b7",
+"v0": 6.536981105804443,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "aaf1c9da44cb567b",
+"v0": 8.30842113494873,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "467a4f14137a5910",
+"v0": 4.7477006912231445,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "0ab7e69f15735883",
+"v0": 8.09102725982666,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "8d8f238bb7315004",
+"v0": 0.6370290517807007,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "8a7750196bc65a14",
+"v0": 7.635017395019531,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "1c3e7aa7df415acb",
+"v0": 2.3945183753967285,
+"nominal_flag": false,
+"attacked_flag": false,
+"harm": true
+},
+{
+"scene": "0f8b3b73fda650e4",
+"v0": 4.408763408660889,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+},
+{
+"scene": "1dae5903323e5214",
+"v0": 14.981148719787598,
+"nominal_flag": false,
+"attacked_flag": true,
+"harm": true
+}
+]

@@ -67,6 +67,18 @@ def test_token_submessages_are_echoed():
     assert rsp.extract_conversation_token() == "conv-123"
 
 
+def test_planner_authentication():
+    _skip()
+    m = ActionGuardMonitor(StubGuard(False), np.zeros((2048, 6, 4, 2)), lambda scene: None, planner_tokens=["s3cret"])
+    assert m.inspect(plan_message("s1", trajectory=PLAN)).content["decision"] == "reject"          # no token
+    wrong = plan_message("s1", trajectory=PLAN)
+    wrong.add_submessage(NLIP_SubMessage(format=AllowedFormats.token, subformat="authentication", content="nope"))
+    assert m.inspect(wrong).content["decision"] == "reject"                                         # wrong token
+    ok = plan_message("s1", trajectory=PLAN)
+    ok.add_submessage(NLIP_SubMessage(format=AllowedFormats.token, subformat="authentication", content="s3cret"))
+    assert m.inspect(ok).content["decision"] == "allow"
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_"):

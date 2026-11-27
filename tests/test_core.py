@@ -14,6 +14,7 @@ from actionguard.guard import traj_to_vector, traj_to_vectors
 from actionguard.attack import all_flip_candidates, shortlist_by_drift
 from actionguard.ae_jax_np import MLPAEDetector as NumpyAE
 from actionguard.runtime import brake_to_stop
+from actionguard.physics import physics_flags
 
 try:
     import pytest
@@ -131,6 +132,16 @@ def test_brake_to_stop():
     assert (np.diff(fb[:, 0]) >= -1e-12).all()                      # never moves backwards
     assert np.isclose(fb[-1, 0], v ** 2 / (2 * a))                  # stops after v^2 / 2a
     assert np.isclose(fb[0, 0], v * 0.5 - 0.5 * a * 0.25)           # first step: v t - a t^2 / 2
+
+
+
+def test_physics_baseline():
+    v = 5.0                                                          # driving straight on at the current speed
+    plan = np.stack([v * 0.5 * np.arange(1, 11), np.zeros(10), np.zeros(10)], axis=1)
+    assert not physics_flags(plan, v)
+    reverse = plan.copy(); reverse[:, 0] *= -1                       # same speed, opposite direction at once
+    assert physics_flags(reverse, v)                                 # needs |dv/dt| = 2v / 0.5 s = 20 m/s^2
+    assert list(physics_flags(np.stack([plan, reverse]), v)) == [False, True]
 
 
 if __name__ == "__main__":

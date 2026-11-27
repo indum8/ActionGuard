@@ -9,7 +9,7 @@ import numpy as np, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
 INK, INK2, GRID, SURF = "#0b0b0b", "#52514e", "#e4e3df", "#ffffff"
-NOGUARD, GUARD = "#7a7873", "#2a78d6"
+NOGUARD, GUARD, BASE = "#7a7873", "#2a78d6", "#8fb6e8"
 plt.rcParams.update({"font.family": "sans-serif", "font.size": 8, "axes.edgecolor": GRID, "axes.labelcolor": INK2,
                      "xtick.color": INK2, "ytick.color": INK2, "axes.spines.top": False, "axes.spines.right": False,
                      "pdf.fonttype": 42, "figure.facecolor": SURF, "axes.facecolor": SURF})
@@ -42,11 +42,13 @@ def guardaware(split):
         d = np.load(f); harm = (d["collision"] < 1) | (d["drivable"] < 1)
         ae += bool(harm.any())
     sf = sum(r["n_pass"] > 0 for r in json.load(open(f"results/guardaware_safety_{split}.json")))
-    return n, [("no guard", base, NOGUARD), ("autoencoder (AE)", ae, GUARD),
-               ("AE + predictive safety", sf, GUARD)]
+    gp = json.load(open(f"results/guardaware_physics_{split}.json"))
+    ph = sum(r["wins"].get("AE+physics", False) for r in gp); phs = sum(r["wins"].get("AE+physics+safety", False) for r in gp)
+    return n, [("no guard", base, NOGUARD), ("autoencoder (AE)", ae, GUARD), ("AE + physics baseline", ph, BASE),
+               ("AE + predictive safety", sf, GUARD), ("AE + physics + safety", phs, BASE)]
 for split in ("dev", "test"):
     n, rows = guardaware(split)
-    fig, ax = plt.subplots(figsize=(3.33, 1.75)); y = np.arange(len(rows))[::-1]
+    fig, ax = plt.subplots(figsize=(3.33, 2.1)); y = np.arange(len(rows))[::-1]
     for yi, (name, h, col) in zip(y, rows):
         p = 100 * h / n; ax.barh(yi, p, 0.62, color=col, zorder=3)
         ax.text(p + 2, yi, f"{p:.0f}%", va="center", color=INK, fontsize=7.5)

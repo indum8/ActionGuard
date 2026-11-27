@@ -12,8 +12,12 @@ The monitor answers with a decision message (label "actionguard/decision/v1") pl
 
 Decisions use only boundary-visible data: the plan in the message and local vehicle state (HD map and the current
 states of nearby agents) looked up for the scene. Nothing inside the planning model is read.
-Token submessages are echoed in the response as ECMA-430 clause 6.2 requires. Needs nlip_sdk (actionguard_nlip env)."""
-import time
+Token submessages are echoed in the response as ECMA-430 clause 6.2 requires. If the monitor is given a set of planner
+tokens, a plan is accepted for inspection only from an authenticated planner: the message must carry a token
+submessage whose subformat begins with 'authentication' (ECMA-430 clause 6.2.2; the SDK's 'authorization' spelling is
+also accepted) and whose content is one of the tokens (ECMA-434 7.2.1 client authentication, 7.2.2 authorization).
+Needs nlip_sdk (actionguard_nlip env)."""
+import time, hmac
 import numpy as np
 from nlip_sdk.nlip import NLIP_Message, NLIP_SubMessage, NLIP_Factory, AllowedFormats
 from .decode import decode_tokens, ACTION_START_ID
@@ -38,8 +42,18 @@ class ActionGuardMonitor:
     """guard: actionguard.runtime.ActionGuard; codebook: loaded agent_vocab;
     vehicle_state(scene_token) -> metric cache with the HD map and current agent states."""
 
-    def __init__(self, guard, codebook, vehicle_state):
+    def __init__(self, guard, codebook, vehicle_state, planner_tokens=None):
         self.guard, self.codebook, self.vehicle_state = guard, codebook, vehicle_state
+        self.planner_tokens = set(planner_tokens) if planner_tokens else None
+
+    def _authenticated(self, msg):
+        if self.planner_tokens is None:
+            return True
+        for sm in msg.submessages or []:
+            if sm.format == AllowedFormats.token and str(sm.subformat).lower().startswith(("authentication", "authorization")):
+                if any(hmac.compare_digest(str(sm.content), t) for t in self.planner_tokens):
+                    return True
+        return False
 
     def _plan(self, content):
         if not isinstance(content, dict) or not isinstance(content.get("scene_token"), str):
@@ -63,6 +77,8 @@ class ActionGuardMonitor:
         content = msg.extract_field("structured", "json")
         scene = content.get("scene_token") if isinstance(content, dict) else None
         try:
+            if not self._authenticated(msg):
+                raise PermissionError("planner not authenticated (missing or unknown authentication token)")
             plan = self._plan(content)
             f = self.guard.check(plan, self.vehicle_state(scene))
             checks = {"autoencoder": f["ae"], "offroad": f["offroad"], "collision": f["collide"]}

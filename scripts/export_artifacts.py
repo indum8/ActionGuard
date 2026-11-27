@@ -14,7 +14,8 @@ for sub in ("model", "results", "figures"):
 shutil.copy(R / "ae_mlp.npz", A / "model/ae_mlp.npz")
 shutil.copy(R / "ae_mlp_ext.npz", A / "model/ae_mlp_ext.npz")
 for f in ("ae_sweep_dev.json", "cal1000_pdm.npy", "feas_safety_dev.json", "final_eval_safety_test.json",
-          "final_eval_safety_ext.json", "nominal_ext.jsonl",
+          "final_eval_safety_ext.json", "nominal_ext.jsonl", "physics_dev.json", "physics_test.json", "physics_ext.json",
+          "guardaware_physics_dev.json", "guardaware_physics_test.json",
           "guardaware_safety_dev.json", "guardaware_safety_test.json"):
     shutil.copy(R / f, A / "results" / f)
 

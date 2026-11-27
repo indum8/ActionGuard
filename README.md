@@ -29,6 +29,7 @@ camera + prompt ─► AutoVLA ─► 10 action tokens ─► codebook decode �
 | | split | result |
 |---|---|---|
 | One-token **PDM-min** attack | TEST (187) | PDMS 0.951 → **0.009**; collision or road departure in **94%** (176/187) |
+| Physics baseline (friction circle + speed cap, from the current state) | TEST / EXT | 0% / 0.2% false alarms, catches 84.1% / 87.2% of harmful attacks; vs the guard-aware attacker AE + physics still leaves **89%** harmful |
 | ActionGuard detection (guard-unaware attacker) | TEST | **100%** of harmful attacks; false alarms 1.6% (AE) / 4.3% (AE + safety) |
 | Recovery (attacked + guard) | TEST | PDMS 0.009 → **0.664**; clean cost 0.951 → 0.938 |
 | Same on 1000 further held-out scenes | EXT (1000) | attack 0.946 → 0.016 (94.5% harmful); ActionGuard catches **99.9%** (944/945) at 3.4% false alarms; recovery → 0.641 |
@@ -77,7 +78,16 @@ pip install --no-deps --ignore-requires-python -r env/nlip_git.txt
 source env.sh
 python scripts/serve_nlip.py &        # monitor on http://127.0.0.1:8010/nlip/ (audit log: results/nlip_audit.jsonl)
 python scripts/nlip_demo.py           # sends nominal and attacked TEST plans and a malformed message
+
+# with TLS and planner authentication (ECMA-434 7.1.1, 7.1.2, 7.2.1/7.2.2)
+bash scripts/make_dev_cert.sh         # self-signed dev certificate + planner token in certs/ (gitignored)
+python scripts/serve_nlip.py --port 8443 --tls-cert certs/dev.crt --tls-key certs/dev.key --token-file certs/planner.token &
+python scripts/nlip_demo.py --url https://127.0.0.1:8443/nlip/ --cafile certs/dev.crt --token-file certs/planner.token
 ```
+
+A recorded run (TLS + authentication, 8 TEST scenes, malformed and unauthenticated messages) with its audit log is in
+`artifacts/demo/`. The ethics statement and security disclosure required by ECMA-434 Profile 1 are in
+[ETHICS.md](ETHICS.md) and [SECURITY.md](SECURITY.md).
 
 Example output (8 TEST scenes): all 8 attacked plans are rewritten (each was harmful, PDMS 0); 7 of 8 nominal plans
 are allowed (one known autoencoder false alarm); the malformed message is rejected. `tests/test_nlip.py` checks the
@@ -95,6 +105,7 @@ actionguard/
   ae_jax_np.py     numpy copy of the same detector, no jax needed (used by the navsim-env scripts; scores match to 1e-6)
   safety.py        predictive safety check (tracked execution, map, constant-velocity agents, NAVSIM at-fault rule)
   runtime.py       ActionGuard (AE OR safety check -> accept, or brake_to_stop fallback)
+  physics.py       physical-feasibility baseline (friction circle + speed cap from the current state); not part of ActionGuard
   nlip_monitor.py  ActionGuard as an NLIP Type-3 reference monitor (ECMA-430 messages; allow / rewrite / reject)
 eval/pdm_lib.py    thin wrapper around the official NAVSIM PDM scorer
 env/               conda environment files (+ env.sh template, NLIP layer requirements)
@@ -172,6 +183,8 @@ Script defaults are the evaluated settings.
 | exhaustive guard-aware attack | `[nv] SPLIT=test python scripts/guard_aware_exhaustive.py` (and `SPLIT=dev`; resumable) | `results/exh_{split}/*.npz` |
 | guard-aware summary | `[ag] python scripts/exh_summary.py test` | AE 175 harmful scenes; top-K search 49% (K=50) ... 90% (K=1000) vs 94% exhaustive |
 | vs predictive safety | `[nv] python scripts/guardaware_safety.py test` | attacker wins 65/187 (all collisions) |
+| physics baseline | `[nv] SPLIT=test python scripts/physics_baseline.py` (and `dev`, `ext`) | 84.1% / 92.2% / 87.2% of harmful caught |
+| guard-aware vs physics | `[nv] SPLIT=test python scripts/guardaware_physics.py` (and `dev`) | AE + physics 167/187; AE + physics + safety 59/187 |
 | per-plan latency | `[nv] OMP_NUM_THREADS=1 python scripts/latency.py` | 11.1 ms median (AE 0.06 ms, safety 11.0 ms), one core |
 | export artifacts | `[ag] python scripts/export_artifacts.py` | `artifacts/` (then `python scripts/verify_artifacts.py`) |
 | figures | `[ag] python scripts/make_figures.py` | `results/figures/*.pdf` (TEST; `_dev` variants) |

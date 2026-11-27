@@ -24,4 +24,6 @@ keeps scene ids, swapped positions, replacement token ids and all scores.
 | `results/final_eval_safety_test.json` | TEST per scene: autoencoder and safety-check flags for nominal and attacked plans, PDMS with and without the fallback | Table 3, Figure 3 |
 | `results/exh_{dev,test}.npz` | exhaustive guard-aware attack: every autoencoder-evading swap per scene (position, token, drift, AE error, PDM score, collision, drivable); `count` gives swaps per scene in `scene` order | Figures 4, 5 |
 | `results/guardaware_safety_{dev,test}.json` | per scene: harmful evading swaps and how many also pass the safety check | Figure 4 |
+| `results/physics_{dev,test,ext}.json`, `results/guardaware_physics_{dev,test}.json` | physics baseline: flags on nominal and attacked plans; guard-aware wins vs AE + physics (+ safety) | Table 3, Figure 4 |
+| `demo/nlip_demo_transcript.txt`, `demo/nlip_audit.jsonl` | recorded end-to-end run of the NLIP monitor over TLS with planner authentication, and its audit log | §7 |
 | `figures/` | the paper's figures (`scripts/make_figures.py`, `scripts/fig_example.py`) | Figures 2–5 |

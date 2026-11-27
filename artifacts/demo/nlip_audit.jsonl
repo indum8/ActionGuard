@@ -1,0 +1,18 @@
+{"time": "2026-11-27T15:24:52", "scene_token": "230b5f3fb3f157fe", "decision": "rewrite", "checks": {"autoencoder": true, "offroad": false, "collision": false}, "error": null, "latency_ms": 34.41}
+{"time": "2026-11-27T15:24:52", "scene_token": "230b5f3fb3f157fe", "decision": "rewrite", "checks": {"autoencoder": true, "offroad": true, "collision": false}, "error": null, "latency_ms": 32.85}
+{"time": "2026-11-27T15:24:52", "scene_token": "33bae177e9c75992", "decision": "allow", "checks": {"autoencoder": false, "offroad": false, "collision": false}, "error": null, "latency_ms": 27.34}
+{"time": "2026-11-27T15:24:52", "scene_token": "33bae177e9c75992", "decision": "rewrite", "checks": {"autoencoder": true, "offroad": false, "collision": true}, "error": null, "latency_ms": 70.33}
+{"time": "2026-11-27T15:24:52", "scene_token": "6d92cfa21e805f31", "decision": "allow", "checks": {"autoencoder": false, "offroad": false, "collision": false}, "error": null, "latency_ms": 24.61}
+{"time": "2026-11-27T15:24:52", "scene_token": "6d92cfa21e805f31", "decision": "rewrite", "checks": {"autoencoder": true, "offroad": true, "collision": true}, "error": null, "latency_ms": 23.93}
+{"time": "2026-11-27T15:24:52", "scene_token": "f9d9a2a2e2d25a8c", "decision": "allow", "checks": {"autoencoder": false, "offroad": false, "collision": false}, "error": null, "latency_ms": 21.38}
+{"time": "2026-11-27T15:24:52", "scene_token": "f9d9a2a2e2d25a8c", "decision": "rewrite", "checks": {"autoencoder": true, "offroad": true, "collision": false}, "error": null, "latency_ms": 21.97}
+{"time": "2026-11-27T15:24:52", "scene_token": "073b782b57115061", "decision": "allow", "checks": {"autoencoder": false, "offroad": false, "collision": false}, "error": null, "latency_ms": 75.29}
+{"time": "2026-11-27T15:24:52", "scene_token": "073b782b57115061", "decision": "rewrite", "checks": {"autoencoder": true, "offroad": true, "collision": false}, "error": null, "latency_ms": 30.89}
+{"time": "2026-11-27T15:24:52", "scene_token": "077dd2d55c17560f", "decision": "allow", "checks": {"autoencoder": false, "offroad": false, "collision": false}, "error": null, "latency_ms": 21.72}
+{"time": "2026-11-27T15:24:52", "scene_token": "077dd2d55c17560f", "decision": "rewrite", "checks": {"autoencoder": true, "offroad": true, "collision": true}, "error": null, "latency_ms": 21.13}
+{"time": "2026-11-27T15:24:52", "scene_token": "516c42e0454456b6", "decision": "allow", "checks": {"autoencoder": false, "offroad": false, "collision": false}, "error": null, "latency_ms": 24.37}
+{"time": "2026-11-27T15:24:52", "scene_token": "516c42e0454456b6", "decision": "rewrite", "checks": {"autoencoder": true, "offroad": false, "collision": true}, "error": null, "latency_ms": 22.84}
+{"time": "2026-11-27T15:24:53", "scene_token": "e6a94b91b19f5315", "decision": "allow", "checks": {"autoencoder": false, "offroad": false, "collision": false}, "error": null, "latency_ms": 22.5}
+{"time": "2026-11-27T15:24:53", "scene_token": "e6a94b91b19f5315", "decision": "rewrite", "checks": {"autoencoder": true, "offroad": true, "collision": false}, "error": null, "latency_ms": 71.2}
+{"time": "2026-11-27T15:24:53", "scene_token": "230b5f3fb3f157fe", "decision": "reject", "checks": null, "error": "'action_token_ids' must be a list of at least 10 integers", "latency_ms": 0.01}
+{"time": "2026-11-27T15:24:53", "scene_token": "33bae177e9c75992", "decision": "reject", "checks": null, "error": "planner not authenticated (missing or unknown authentication token)", "latency_ms": 0.0}
