@@ -48,15 +48,18 @@ def decode_batch(token_matrix, codebook, action_start_id=ACTION_START_ID):
 
 
 def max_diff_vs_autovla(codebook_path, nominal_path):
-    """Compare decode_tokens with AutoVLA's own decoded trajectories on EVERY scene in nominal_path
-    (first 10 poses: x, y in metres, heading in radians). Returns (number of scenes, max abs difference)."""
+    """Compare decode_tokens with AutoVLA's own decoded trajectories on EVERY scene in nominal_path and
+    EVERY pose AutoVLA stored (x, y in meters, heading in radians; AutoVLA stores 10 poses per scene).
+    Returns (number of scenes, number of poses compared, max abs component-wise difference)."""
     import json
     cb = load_codebook(codebook_path)
-    n, worst = 0, 0.0
+    n, n_poses, worst = 0, 0, 0.0
     with open(nominal_path) as f:
         for line in f:
             r = json.loads(line)
-            ours = decode_tokens(r["action_token_ids"], cb)[:10]
-            worst = max(worst, float(np.abs(ours - np.asarray(r["trajectory"])[:10]).max()))
-            n += 1
-    return n, worst
+            ref = np.asarray(r["trajectory"])
+            ours = decode_tokens(r["action_token_ids"], cb)
+            m = min(len(ours), len(ref))
+            worst = max(worst, float(np.abs(ours[:m] - ref[:m]).max()))
+            n += 1; n_poses += m
+    return n, n_poses, worst

@@ -9,7 +9,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from actionguard.decode import load_codebook, decode_tokens, decode_batch, ACTION_START_ID, max_diff_vs_autovla
+from actionguard.decode import load_codebook, decode_tokens, decode_batch, ACTION_START_ID
 from actionguard.guard import traj_to_vector, traj_to_vectors
 from actionguard.attack import all_flip_candidates, shortlist_by_drift
 from actionguard.ae_jax_np import MLPAEDetector as NumpyAE
@@ -33,7 +33,6 @@ except ImportError:                                   # plain-python runner belo
             if et is None: raise AssertionError(f"{self.exc.__name__} not raised")
             return issubclass(et, self.exc)
 
-CODEBOOK, NOMINAL = ROOT / "data/agent_vocab.pkl", ROOT / "data/nominal_all_12146.jsonl"
 
 
 def synthetic_codebook(seed=0):
@@ -43,15 +42,6 @@ def synthetic_codebook(seed=0):
 
 def random_tokens(rng, n=10):
     return [int(t) for t in ACTION_START_ID + rng.integers(0, 2048, n)]
-
-
-def test_decode_matches_autovla_output():
-    """Our numpy decoder reproduces AutoVLA's own decoded trajectories on all 12,146 navtest scenes."""
-    if not (CODEBOOK.exists() and NOMINAL.exists()):
-        skip("AutoVLA data not present")
-    n, worst = max_diff_vs_autovla(CODEBOOK, NOMINAL)
-    assert n == 12146, n
-    assert worst < 1e-4, worst
 
 
 def test_decode_batch_equals_decode_tokens():

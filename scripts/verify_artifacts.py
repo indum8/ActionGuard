@@ -173,8 +173,9 @@ if CB.exists() and NOM.exists():
     import random, collections
     sys.path.insert(0, str(R))
     from actionguard.decode import max_diff_vs_autovla
-    n, worst = max_diff_vs_autovla(CB, NOM)
+    n, n_poses, worst = max_diff_vs_autovla(CB, NOM)
     check("decoder", "decoder vs AutoVLA: scenes compared", f"{n}", "12146", "{}")
+    check("decoder", "decoder vs AutoVLA: stored poses compared (all)", f"{n_poses}", "121460", "{}")
     check("decoder", "decoder vs AutoVLA: max abs difference", f"{worst:.1e}", "1.8e-05", "{}")
     recs = [json.loads(l) for l in open(NOM)]
     lens = collections.Counter(len(r["action_token_ids"]) for r in recs)
