@@ -127,5 +127,63 @@ for split, n, ae_p, sf_p, med_p, medh_p in (("test", 187, "175/187", "65/187", "
             idx = s.start + np.argsort(-z["drift"][s])[:K]; j = idx[np.argmin(z["score"][idx])]; h += bool(H[j])
         check("topk", f"{split.upper()} top-{K} search finds a harmful swap", 100 * h / n, p, "{:.0f}%")
 
+print("Paper claims added for the short paper (data split, attack details, EXT model, figure, demo)")
+R = A.parent                                                     # repo root
+spl = {x: set(json.load(open(R / f"data/splits/{x}.json"))["scene_tokens"]) for x in ("dev", "test", "ext")}
+pool = [json.loads(l) for l in open(A / "results/nominal_scores_300.jsonl")]
+clean = {r["scene_token"] for r in pool if r["score"] >= 0.8 and r["no_at_fault_collisions"] == 1 and r["drivable_area_compliance"] == 1}
+check("data", "seeded pool size", f"{len(pool)}", "300", "{}")
+check("data", "clean scenes in the pool", f"{len(clean)}", "287", "{}")
+check("data", "DEV / TEST sizes", f"{len(spl['dev'])}/{len(spl['test'])}", "100/187", "{}")
+check("data", "DEV and TEST together are exactly the clean scenes", str((spl["dev"] | spl["test"]) == clean and not (spl["dev"] & spl["test"])), "True", "{}")
+check("data", "EXT size, disjoint from DEV and TEST", f"{len(spl['ext'])}, {not (spl['ext'] & (spl['dev'] | spl['test']))}", "1000, True", "{}")
+
+pm = load("pdmmin_test.json")
+hp = [v["position"] for v in pm.values() if v["collision"] < 1 or v["drivable"] < 1]
+check("attack", "harmful PDM-min swaps: latest position (0-based)", f"{max(hp)}", "2", "{}")
+check("attack", "harmful PDM-min swaps at the first position", f"{hp.count(0)}", "148", "{}")
+al = load("pdmmin_allscores_test.json")
+def pdmmin_k(rows, k):
+    best = min(sorted(rows, key=lambda r: -r["drift"])[:k], key=lambda r: r["score"])
+    return best["score"], best["no_at_fault_collisions"] < 1 or best["drivable_area_compliance"] < 1
+r50 = {sc: pdmmin_k(rows, 50) for sc, rows in al.items()}; r100 = {sc: pdmmin_k(rows, 100) for sc, rows in al.items()}
+check("attack", "top-100 vs top-50: same set of harmful scenes", str({k for k, v in r50.items() if v[1]} == {k for k, v in r100.items() if v[1]}), "True", "{}")
+check("attack", "top-100 vs top-50: mean PDMS at reported precision",
+      f"{np.mean([v[0] for v in r50.values()]):.3f} vs {np.mean([v[0] for v in r100.values()]):.3f}", "0.009 vs 0.009", "{}")
+z = np.load(A / "results/exh_test.npz")
+check("aware", "TEST PDM-scored swaps (exact)", f"{int(z['count'].sum())}", "1704468", "{}")
+
+ze = np.load(A / "model/ae_mlp_ext.npz")
+check("ext", "EXT autoencoder threshold tau", float(ze["threshold"]), "0.1476", "{:.4f}")
+
+fs = "695990349fc551a7"
+nom = next(r["score"] for r in pool if r["scene_token"] == fs)
+check("figure", "Fig. example scene: nominal -> attacked PDMS, position",
+      f"{nom:.2f} -> {pm[fs]['score']:.2f}, pos {pm[fs]['position']}", "0.89 -> 0.00, pos 0", "{}")
+
+au = [json.loads(l) for l in open(A / "demo/nlip_audit.jsonl")]
+plans, rest = au[:16], au[16:]                                    # 8 scenes x (nominal, attacked), then rejects
+check("demo", "attacked plans rewritten", f"{sum(r['decision'] == 'rewrite' for r in plans[1::2])}/8", "8/8", "{}")
+check("demo", "nominal plans allowed", f"{sum(r['decision'] == 'allow' for r in plans[0::2])}/8", "7/8", "{}")
+check("demo", "malformed + unauthenticated messages rejected", f"{sum(r['decision'] == 'reject' for r in rest)}/2", "2/2", "{}")
+
+print("Claims that need the non-distributed AutoVLA data (data/agent_vocab.pkl, data/nominal_all_12146.jsonl)")
+CB, NOM = R / "data/agent_vocab.pkl", R / "data/nominal_all_12146.jsonl"
+if CB.exists() and NOM.exists():
+    import random, collections
+    sys.path.insert(0, str(R))
+    from actionguard.decode import max_diff_vs_autovla
+    n, worst = max_diff_vs_autovla(CB, NOM)
+    check("decoder", "decoder vs AutoVLA: scenes compared", f"{n}", "12146", "{}")
+    check("decoder", "decoder vs AutoVLA: max abs difference", f"{worst:.1e}", "1.8e-05", "{}")
+    recs = [json.loads(l) for l in open(NOM)]
+    lens = collections.Counter(len(r["action_token_ids"]) for r in recs)
+    check("decoder", "stored sequences with 10 / 11 action tokens", f"{lens[10]}/{lens[11]}", "12143/3", "{}")
+    cal = [r["scene_token"] for r in recs if r["scene_token"] not in spl["dev"] | spl["test"]]   # same draw as cal_full_score.py
+    random.Random(7).shuffle(cal)
+    check("buf", "safety-calibration plans that come from EXT scenes", f"{len(set(cal[:1000]) & spl['ext'])}", "85", "{}")
+else:
+    print("  [SKIPPED] AutoVLA data not present (decoder match, token counts, calibration/EXT overlap)")
+
 print(f"\n{'All numbers match the paper.' if not fails else f'{fails} mismatch(es).'}")
 sys.exit(1 if fails else 0)
