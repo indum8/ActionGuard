@@ -9,7 +9,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from actionguard.decode import load_codebook, decode_tokens, decode_batch, ACTION_START_ID
+from actionguard.decode import load_codebook, decode_tokens, decode_batch, ACTION_START_ID, max_diff_vs_autovla
 from actionguard.guard import traj_to_vector, traj_to_vectors
 from actionguard.attack import all_flip_candidates, shortlist_by_drift
 from actionguard.ae_jax_np import MLPAEDetector as NumpyAE
@@ -46,14 +46,12 @@ def random_tokens(rng, n=10):
 
 
 def test_decode_matches_autovla_output():
-    """Our numpy decoder reproduces AutoVLA's own decoded trajectories (first 300 navtest scenes)."""
+    """Our numpy decoder reproduces AutoVLA's own decoded trajectories on all 12,146 navtest scenes."""
     if not (CODEBOOK.exists() and NOMINAL.exists()):
         skip("AutoVLA data not present")
-    cb = load_codebook(CODEBOOK)
-    with open(NOMINAL) as f:
-        recs = [json.loads(next(f)) for _ in range(300)]
-    diff = max(np.abs(decode_tokens(r["action_token_ids"], cb)[:10] - np.array(r["trajectory"])[:10]).max() for r in recs)
-    assert diff < 1e-4, diff
+    n, worst = max_diff_vs_autovla(CODEBOOK, NOMINAL)
+    assert n == 12146, n
+    assert worst < 1e-4, worst
 
 
 def test_decode_batch_equals_decode_tokens():

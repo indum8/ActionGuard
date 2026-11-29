@@ -34,15 +34,11 @@ for p in ("data/splits/dev.json", "data/splits/test.json"):
 
 # 2. decoder reproduces AutoVLA's own decoding of the captured tokens
 if CODEBOOK.exists() and TOKENS.exists():
-    from actionguard.decode import load_codebook, decode_tokens
-    cb = load_codebook(CODEBOOK); n = 0; worst = 0.0
-    with open(TOKENS) as f:
-        for line in f:
-            r = json.loads(line); n += 1
-            if n <= 500:
-                worst = max(worst, np.abs(decode_tokens(r["action_token_ids"], cb)[:10] - np.array(r["trajectory"])[:10]).max())
+    from actionguard.decode import load_codebook, decode_tokens, max_diff_vs_autovla
+    cb = load_codebook(CODEBOOK)                      # also used by the scorer check below
+    n, worst = max_diff_vs_autovla(CODEBOOK, TOKENS)
     report("token file covers all navtest scenes", n == 12146, f"{n} records")
-    report("decoder matches AutoVLA's trajectories (500 scenes)", worst < 1e-4, f"max diff {worst:.1e}")
+    report(f"decoder matches AutoVLA's trajectories ({n} scenes)", worst < 1e-4, f"max diff {worst:.1e}")
 
 # 3. benchmark environment and scorer
 need = ("VB_ROOT", "METRIC_CACHE_PATH", "NUPLAN_MAPS_ROOT")
