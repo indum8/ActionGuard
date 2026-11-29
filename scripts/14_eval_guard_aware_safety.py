@@ -11,8 +11,8 @@ SPLIT = sys.argv[1] if len(sys.argv) > 1 else "test"; W = int(os.environ.get("WO
 
 def setup():
     global loader, sim, cb, check, decode_batch
-    from eval.pdm_lib import _init
-    from actionguard.decode import load_codebook, decode_batch
+    from eval.navsim_score import _init
+    from actionguard.decoder import load_codebook, decode_batch
     from actionguard.safety import check
     loader, sim, _ = _init(); cb = load_codebook("data/agent_vocab.pkl")
 

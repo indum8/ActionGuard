@@ -9,11 +9,11 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from actionguard.decode import load_codebook, decode_tokens, decode_batch, ACTION_START_ID
-from actionguard.guard import traj_to_vector, traj_to_vectors
+from actionguard.decoder import load_codebook, decode_tokens, decode_batch, ACTION_START_ID
+from actionguard.features import traj_to_vector, traj_to_vectors
 from actionguard.attack import all_flip_candidates, shortlist_by_drift
-from actionguard.ae_jax_np import MLPAEDetector as NumpyAE
-from actionguard.runtime import brake_to_stop
+from actionguard.autoencoder_numpy import MLPAEDetector as NumpyAE
+from actionguard.guard import brake_to_stop
 from actionguard.physics import physics_flags
 
 try:
@@ -103,7 +103,7 @@ def test_autoencoder_threshold_rule():
 
 def test_jax_autoencoder_matches_numpy():
     try:
-        from actionguard.ae_jax import MLPAEDetector as JaxAE
+        from actionguard.autoencoder import MLPAEDetector as JaxAE
     except ImportError:
         skip("jax not installed in this env")
     layers, mu, sd = _random_detector()

@@ -1,18 +1,18 @@
-"""PDM-score the 1000 calibration nominal plans (scenes outside DEV/TEST; same selection as feas_safety.py).
+"""PDM-score the 1000 calibration nominal plans (scenes outside DEV/TEST; same selection as 10_calibrate_safety_check.py).
 Saves results/cal1000_pdm.npy: [score, no_at_fault_collisions, drivable_area_compliance, ttc]. Run BEFORE
-feas_safety.py, which uses it to measure false alarms only on plans the scorer itself rates safe."""
+10_calibrate_safety_check.py, which uses it to measure false alarms only on plans the scorer itself rates safe."""
 import sys, json, random
 from pathlib import Path
 from multiprocessing import Pool
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 def work(r):
-    from actionguard.decode import load_codebook, decode_tokens
-    from eval.pdm_lib import score_poses
+    from actionguard.decoder import load_codebook, decode_tokens
+    from eval.navsim_score import score_poses
     cb = load_codebook("data/agent_vocab.pkl"); m = score_poses(r["scene_token"], decode_tokens(r["action_token_ids"], cb)[:10])
     return [float(m[k]) for k in ("score", "no_at_fault_collisions", "drivable_area_compliance", "time_to_collision_within_bound")]
 if __name__ == "__main__":
-    from actionguard.decode import load_codebook, decode_tokens
+    from actionguard.decoder import load_codebook, decode_tokens
     cb = load_codebook("data/agent_vocab.pkl")
     dev = set(json.load(open("data/splits/dev.json"))["scene_tokens"]); test = set(json.load(open("data/splits/test.json"))["scene_tokens"])
     recs = [json.loads(l) for l in open("data/nominal_all_12146.jsonl")]

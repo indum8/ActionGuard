@@ -107,7 +107,7 @@ conda activate autovla_codeclean && source env.sh
 ```
 
 `VB_ROOT` must be the directory that **contains** `dataset/`: the metric-cache index stores paths relative to it
-(`dataset/nuplan/navtest_metric_cache/...`), and `eval/pdm_lib.py` resolves them against `VB_ROOT`.
+(`dataset/nuplan/navtest_metric_cache/...`), and `eval/navsim_score.py` resolves them against `VB_ROOT`.
 
 ## 6. Check the setup
 

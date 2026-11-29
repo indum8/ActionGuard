@@ -172,7 +172,7 @@ CB, NOM = R / "data/agent_vocab.pkl", R / "data/nominal_all_12146.jsonl"
 if CB.exists() and NOM.exists():
     import random, collections
     sys.path.insert(0, str(R))
-    from actionguard.decode import max_diff_vs_autovla
+    from actionguard.decoder import max_diff_vs_autovla
     n, n_poses, worst = max_diff_vs_autovla(CB, NOM)
     check("decoder", "decoder vs AutoVLA: scenes compared", f"{n}", "12146", "{}")
     check("decoder", "decoder vs AutoVLA: stored poses compared (all)", f"{n_poses}", "121460", "{}")
@@ -180,7 +180,7 @@ if CB.exists() and NOM.exists():
     recs = [json.loads(l) for l in open(NOM)]
     lens = collections.Counter(len(r["action_token_ids"]) for r in recs)
     check("decoder", "stored sequences with 10 / 11 action tokens", f"{lens[10]}/{lens[11]}", "12143/3", "{}")
-    cal = [r["scene_token"] for r in recs if r["scene_token"] not in spl["dev"] | spl["test"]]   # same draw as cal_full_score.py
+    cal = [r["scene_token"] for r in recs if r["scene_token"] not in spl["dev"] | spl["test"]]   # same draw as 09_score_calibration_plans.py
     random.Random(7).shuffle(cal)
     check("buf", "safety-calibration plans that come from EXT scenes", f"{len(set(cal[:1000]) & spl['ext'])}", "85", "{}")
 else:

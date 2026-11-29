@@ -1,15 +1,15 @@
-"""FINAL held-out evaluation of the FULL guard (codeclean env), via actionguard.runtime.ActionGuard:
+"""FINAL held-out evaluation of the FULL guard (codeclean env), via actionguard.guard.ActionGuard:
 MLP AE (results/ae_mlp.npz) OR predictive safety check (buffer 0 m); a rejected plan is replaced by
 brake_to_stop (3 m/s^2) built from the plan the guard actually sees. Attack = PDM-min.
-Also reports the safety check on AutoVLA's own unsafe nominal plans. Usage: python scripts/final_eval_safety.py test"""
+Also reports the safety check on AutoVLA's own unsafe nominal plans. Usage: python scripts/11_eval_guard_unaware.py test"""
 import os, sys, json
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from actionguard.decode import load_codebook, decode_tokens
-from actionguard.ae_jax_np import MLPAEDetector
-from actionguard.runtime import ActionGuard, brake_to_stop
-from eval.pdm_lib import _init, score_poses
+from actionguard.decoder import load_codebook, decode_tokens
+from actionguard.autoencoder_numpy import MLPAEDetector
+from actionguard.guard import ActionGuard, brake_to_stop
+from eval.navsim_score import _init, score_poses
 SPLIT = sys.argv[1] if len(sys.argv) > 1 else "test"
 loader, sim, _ = _init(); cb = load_codebook("data/agent_vocab.pkl")
 MODEL = os.environ.get("MODEL", "results/ae_mlp.npz")            # EXT split: results/ae_mlp_ext.npz

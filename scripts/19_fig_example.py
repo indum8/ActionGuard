@@ -1,14 +1,14 @@
 """Paper figure: one TEST scene from above (navsim env + env.sh; needs the map). Drivable area, other agents
 at t=0, the nominal plan and the PDM-min attacked plan, in the ego frame. Numbers come from result files.
-Usage: python scripts/fig_example.py [scene_token]   -> results/figures/fig_example.{pdf,png}"""
+Usage: python scripts/19_fig_example.py [scene_token]   -> results/figures/fig_example.{pdf,png}"""
 import sys, json
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from nuplan.common.maps.maps_datatypes import SemanticMapLayer
-from actionguard.decode import load_codebook, decode_tokens
-from eval.pdm_lib import _init
+from actionguard.decoder import load_codebook, decode_tokens
+from eval.navsim_score import _init
 
 SCENE = sys.argv[1] if len(sys.argv) > 1 else "695990349fc551a7"
 BLUE, ORANGE, INK, MUTED, ROAD, AGENT = "#2a78d6", "#c8641c", "#2b2a27", "#6b6a66", "#e9e8e4", "#9a9893"

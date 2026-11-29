@@ -1,11 +1,11 @@
 """Numpy-only MLPAEDetector: the same detector with no jax dependency (used by the navsim-env scripts;
-decisions identical to ae_jax.py)."""
+decisions identical to autoencoder.py)."""
 import numpy as np
 
 
 class MLPAEDetector:
     """Deeper nominal-only autoencoder (ReLU MLP, e.g. 27-64-6-64-27), chosen by the DEV sweep
-    (scripts/ae_sweep.py). Trained by scripts/train_ae_mlp.py. Inference is pure numpy, so it
+    (scripts/07_ae_sweep.py). Trained by scripts/08_train_autoencoder.py. Inference is pure numpy, so it
     loads in any env (no jax needed)."""
     def __init__(self, layers, mu, sd, threshold):
         self.layers, self.mu, self.sd, self.threshold = layers, mu, sd, float(threshold)

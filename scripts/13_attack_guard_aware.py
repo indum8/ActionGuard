@@ -1,6 +1,6 @@
 """EXHAUSTIVE guard-aware attack (codeclean env). Per scene: all 20,470 one-token flips -> keep those the
 AE does NOT flag (actionguard.attack.evading_flips) -> PDM-score EVERY one. Gives the exact worst AE-evading flip, with no shortlist
-approximation; guardaware_safety.py then applies the predictive safety check to these flips.
+approximation; 14_eval_guard_aware_safety.py then applies the predictive safety check to these flips.
 Saves results/exh_{SPLIT}/{scene}.npz (position, new_token, drift, ae_err, score, collision, drivable).
 (Files from the original run also hold a map_flag field from an earlier plan-level map check; unused.)
 Resumable (skips scenes already saved). SPLIT=dev|test, WORKERS=44."""
@@ -14,10 +14,10 @@ OUT = Path(f"results/exh_{SPLIT}"); OUT.mkdir(exist_ok=True)
 
 def work(item):
     s, toks = item
-    from actionguard.decode import load_codebook
+    from actionguard.decoder import load_codebook
     from actionguard.attack import evading_flips
-    from actionguard.ae_jax_np import MLPAEDetector
-    from eval.pdm_lib import _init, score_poses
+    from actionguard.autoencoder_numpy import MLPAEDetector
+    from eval.navsim_score import _init, score_poses
     _init(); ae = MLPAEDetector.load("results/ae_mlp.npz"); cb = load_codebook("data/agent_vocab.pkl")
     meta, trajs, drift, err = evading_flips(toks, cb, ae)      # same flips as guard_aware_attack, but all
     sc = np.zeros(len(meta)); col = np.zeros(len(meta)); drv = np.zeros(len(meta))   # scores are kept

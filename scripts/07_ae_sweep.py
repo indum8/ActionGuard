@@ -7,8 +7,8 @@ import sys, json, time
 from pathlib import Path
 import numpy as np, jax, jax.numpy as jnp, optax
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from actionguard.decode import load_codebook, decode_tokens
-from actionguard.guard import traj_to_vector
+from actionguard.decoder import load_codebook, decode_tokens
+from actionguard.features import traj_to_vector
 
 X = np.load("results/ae_train_27.npy").astype(np.float32)
 rng = np.random.default_rng(20261124); idx = rng.permutation(len(X))

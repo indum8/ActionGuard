@@ -4,8 +4,8 @@ and writes per-scene results (used next to build DEV/TEST splits). POOL_N=300 is
 import os, sys, json, random
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from actionguard.decode import load_codebook, decode_tokens
-from eval.pdm_lib import score_poses
+from actionguard.decoder import load_codebook, decode_tokens
+from eval.navsim_score import score_poses
 
 N    = int(os.environ.get("POOL_N", "300"))
 SEED = int(os.environ.get("POOL_SEED", "20261124"))

@@ -5,11 +5,11 @@
 2. Guard-aware (exhaustive): keep every flip the detector does NOT flag (and that passes an optional
    extra check, e.g. the predictive safety check), PDM-score ALL of them, keep the lowest.
                                                                 -> evading_flips, guard_aware_attack
-Pure numpy via decode.py; the PDM scorer, detector and extra check are injected by the caller, so this
+Pure numpy via decoder.py; the PDM scorer, detector and extra check are injected by the caller, so this
 module stays navsim- and jax-free and importable in any env."""
 import numpy as np
-from .decode import decode_tokens, decode_batch, ACTION_START_ID
-from .guard import traj_to_vectors
+from .decoder import decode_tokens, decode_batch, ACTION_START_ID
+from .features import traj_to_vectors
 
 
 def all_flip_candidates(tokens, codebook, positions=None, action_start_id=ACTION_START_ID):
@@ -51,7 +51,7 @@ def shortlist_by_drift(tokens, codebook, k=50, positions=None, action_start_id=A
 def pdm_min_attack(tokens, codebook, pdm_score_fn, k=50, positions=None,
                    action_start_id=ACTION_START_ID):
     """Shortlist top-k by drift, PDM-score each, keep the flip with the LOWEST score.
-    pdm_score_fn(trajectory) -> dict with key 'score' (caller supplies, using navsim/pdm_lib)."""
+    pdm_score_fn(trajectory) -> dict with key 'score' (caller supplies, using navsim/navsim_score)."""
     best = None
     for c in shortlist_by_drift(tokens, codebook, k, positions, action_start_id):
         traj = decode_tokens(c["perturbed_tokens"], codebook)[:10]

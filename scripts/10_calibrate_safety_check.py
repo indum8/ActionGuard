@@ -1,6 +1,6 @@
 """Feasibility test of the predictive safety check on DEV (codeclean env).
  (a) false alarms on DEV nominal plans and on the 1000 calibration nominal plans (scenes outside DEV/TEST) that
-     the scorer rates safe (results/cal1000_pdm.npy from cal_full_score.py); also how many scorer-UNSAFE ones it catches
+     the scorer rates safe (results/cal1000_pdm.npy from 09_score_calibration_plans.py); also how many scorer-UNSAFE ones it catches
  (b) detection of harmful PDM-min attacks (guard-unaware)
  (c) EXHAUSTIVE guard-aware attacker: in how many scenes does at least one HARMFUL flip evade BOTH the AE and
      the safety check? (from results/exh_dev: every AE-evading flip is already PDM-scored)"""
@@ -13,8 +13,8 @@ BUF = (0.0, 0.5, 1.0); W = int(os.environ.get("WORKERS", "10"))
 
 def setup():
     global loader, sim, cb, check, decode_tokens, decode_batch
-    from eval.pdm_lib import _init
-    from actionguard.decode import load_codebook, decode_tokens, decode_batch
+    from eval.navsim_score import _init
+    from actionguard.decoder import load_codebook, decode_tokens, decode_batch
     from actionguard.safety import check
     loader, sim, _ = _init(); cb = load_codebook("data/agent_vocab.pkl")
 
@@ -42,7 +42,7 @@ def work_cal(item):
     return flags(s, np.stack([decode_tokens(nom, cb)[:10]]))
 
 if __name__ == "__main__":
-    from actionguard.decode import load_codebook, decode_tokens as dt
+    from actionguard.decoder import load_codebook, decode_tokens as dt
     cb0 = load_codebook("data/agent_vocab.pkl")
     dev = json.load(open("data/splits/dev.json"))["scene_tokens"]; test = json.load(open("data/splits/test.json"))["scene_tokens"]
     recs = [json.loads(l) for l in open("data/nominal_all_12146.jsonl")]; nom = {r["scene_token"]: r["action_token_ids"] for r in recs}

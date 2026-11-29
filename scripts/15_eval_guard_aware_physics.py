@@ -2,7 +2,7 @@
 Uses results/exh_{SPLIT}/*.npz (every AE-evading flip, already PDM-scored); no new PDM calls. For each scene,
 per AE-evading flip: the physics baseline flag (actionguard.physics) and, for harmful flips,
 the predictive safety check. The attacker wins a guard if at least one HARMFUL flip passes every check in it.
-Saves results/guardaware_physics_{SPLIT}.json.  Usage: SPLIT=test WORKERS=24 python scripts/guardaware_physics.py"""
+Saves results/guardaware_physics_{SPLIT}.json.  Usage: SPLIT=test WORKERS=24 python scripts/15_eval_guard_aware_physics.py"""
 import os, sys, json
 from pathlib import Path
 from multiprocessing import Pool
@@ -12,8 +12,8 @@ SPLIT = os.environ.get("SPLIT", "test"); W = int(os.environ.get("WORKERS", "24")
 
 def setup():
     global loader, sim, cb, check, decode_batch, physics_flags
-    from eval.pdm_lib import _init
-    from actionguard.decode import load_codebook, decode_batch
+    from eval.navsim_score import _init
+    from actionguard.decoder import load_codebook, decode_batch
     from actionguard.safety import check
     from actionguard.physics import physics_flags
     loader, sim, _ = _init(); cb = load_codebook("data/agent_vocab.pkl")

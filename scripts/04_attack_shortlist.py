@@ -4,7 +4,7 @@ SPLIT=test|dev (default test), K=50. Uses actionguard.attack.shortlist_by_drift
 import os, sys, json
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from actionguard.decode import load_codebook
+from actionguard.decoder import load_codebook
 from actionguard.attack import shortlist_by_drift
 
 SPLIT = os.environ.get("SPLIT", "test")

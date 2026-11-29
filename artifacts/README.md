@@ -6,14 +6,14 @@ Everything needed to check the paper's numbers without AutoVLA or NAVSIM:
 python scripts/verify_artifacts.py      # numpy only, under a minute; recomputes every reported number
 ```
 
-Generated from `results/` by `scripts/export_artifacts.py`. AutoVLA's token sequences are removed
+Generated from `results/` by `scripts/20_export_artifacts.py`. AutoVLA's token sequences are removed
 (AutoVLA is under an academic license; see [docs/BENCHMARK_SETUP.md](../docs/BENCHMARK_SETUP.md)). Every file
 keeps scene ids, swapped positions, replacement token ids and all scores.
 
 | file | contents | paper |
 |---|---|---|
 | `model/ae_mlp_ext.npz` | the same recipe retrained without the 1000 EXT scenes (threshold 0.1476), used only on EXT | §5 |
-| `model/ae_mlp.npz` | trained motion autoencoder (27-64-6-64-27 ReLU, weights, normalization, threshold 0.1436); load with `actionguard.ae_jax.MLPAEDetector.load` | §4 |
+| `model/ae_mlp.npz` | trained motion autoencoder (27-64-6-64-27 ReLU, weights, normalization, threshold 0.1436); load with `actionguard.autoencoder.MLPAEDetector.load` | §4 |
 | `results/ae_sweep_dev.json` | DEV comparison of 10 autoencoder variants | §4 |
 | `results/pdmmin_{dev,test}.json` | PDM-min attack per scene: chosen position and token, PDM score and sub-scores | Table 1 |
 | `results/pdmmin_allscores_{dev,test}.json` | all 50 shortlisted swaps per scene with drift and PDM sub-scores | §3 |
@@ -26,4 +26,4 @@ keeps scene ids, swapped positions, replacement token ids and all scores.
 | `results/guardaware_safety_{dev,test}.json` | per scene: harmful evading swaps and how many also pass the safety check | Figure 4 |
 | `results/physics_{dev,test,ext}.json`, `results/guardaware_physics_{dev,test}.json` | physics baseline: flags on nominal and attacked plans; guard-aware wins vs AE + physics (+ safety) | Table 3, Figure 4 |
 | `demo/nlip_demo_transcript.txt`, `demo/nlip_audit.jsonl` | recorded end-to-end run of the NLIP monitor over TLS with planner authentication, and its audit log | §7 |
-| `figures/` | the paper's figures (`scripts/make_figures.py`, `scripts/fig_example.py`) | Figures 2–5 |
+| `figures/` | the paper's figures (`scripts/18_make_figures.py`, `scripts/19_fig_example.py`) | Figures 2–5 |

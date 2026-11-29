@@ -1,15 +1,15 @@
 """Per-plan ActionGuard latency on one CPU core (navsim env + env.sh). Run with OMP_NUM_THREADS=1
-OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python scripts/latency.py  (40 TEST scenes x 3 repeats)."""
+OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python scripts/17_latency.py  (40 TEST scenes x 3 repeats)."""
 import sys, json, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import numpy as np
-from actionguard.decode import load_codebook, decode_tokens
-from actionguard.guard import traj_to_vectors
-from actionguard.ae_jax_np import MLPAEDetector
-from actionguard.runtime import ActionGuard
+from actionguard.decoder import load_codebook, decode_tokens
+from actionguard.features import traj_to_vectors
+from actionguard.autoencoder_numpy import MLPAEDetector
+from actionguard.guard import ActionGuard
 from actionguard.safety import check
-from eval.pdm_lib import _init
+from eval.navsim_score import _init
 R = ""
 loader, sim, _ = _init(); cb = load_codebook(R + "data/agent_vocab.pkl"); ae = MLPAEDetector.load(R + "results/ae_mlp.npz")
 guard = ActionGuard(ae, sim)

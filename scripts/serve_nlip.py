@@ -11,11 +11,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import uvicorn
 from nlip_server.server import SafeApplication, NLIP_Session, setup_server
-from actionguard.ae_jax_np import MLPAEDetector
-from actionguard.decode import load_codebook
-from actionguard.runtime import ActionGuard
+from actionguard.autoencoder_numpy import MLPAEDetector
+from actionguard.decoder import load_codebook
+from actionguard.guard import ActionGuard
 from actionguard.nlip_monitor import ActionGuardMonitor
-from eval.pdm_lib import _init
+from eval.navsim_score import _init
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--port", type=int, default=8010)

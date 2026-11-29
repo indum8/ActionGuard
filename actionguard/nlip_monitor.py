@@ -20,8 +20,8 @@ Needs nlip_sdk (actionguard_nlip env)."""
 import time, hmac
 import numpy as np
 from nlip_sdk.nlip import NLIP_Message, NLIP_SubMessage, NLIP_Factory, AllowedFormats
-from .decode import decode_tokens, ACTION_START_ID
-from .runtime import brake_to_stop
+from .decoder import decode_tokens, ACTION_START_ID
+from .guard import brake_to_stop
 
 REQUEST_LABEL = "actionguard/plan/v1"
 RESPONSE_LABEL = "actionguard/decision/v1"
@@ -39,7 +39,7 @@ def plan_message(scene_token, action_token_ids=None, trajectory=None) -> NLIP_Me
 
 
 class ActionGuardMonitor:
-    """guard: actionguard.runtime.ActionGuard; codebook: loaded agent_vocab;
+    """guard: actionguard.guard.ActionGuard; codebook: loaded agent_vocab;
     vehicle_state(scene_token) -> metric cache with the HD map and current agent states."""
 
     def __init__(self, guard, codebook, vehicle_state, planner_tokens=None):

@@ -45,14 +45,14 @@ collision where constant-velocity prediction of other agents is wrong.
 
 ```python
 # navsim env (autovla_codeclean) with env.sh sourced
-from actionguard.ae_jax_np import MLPAEDetector
-from actionguard.runtime import ActionGuard
-from eval.pdm_lib import _init
+from actionguard.autoencoder_numpy import MLPAEDetector
+from actionguard.guard import ActionGuard
+from eval.navsim_score import _init
 
 loader, simulator, _ = _init()
 guard = ActionGuard(MLPAEDetector.load("results/ae_mlp.npz"), simulator)
 
-# plan: (10, 3) ego-frame [x, y, heading] decoded from AutoVLA's tokens (actionguard.decode)
+# plan: (10, 3) ego-frame [x, y, heading] decoded from AutoVLA's tokens (actionguard.decoder)
 plan_to_execute, flags = guard.decide(plan, loader.get_from_token(scene_token))
 # flags = {"ae": ..., "offroad": ..., "collide": ..., "reject": ...}; if rejected,
 # plan_to_execute is the brake-to-stop fallback (3 m/s^2) instead of the plan
@@ -97,17 +97,17 @@ monitor (allow, rewrite, malformed input, ECMA-430 token echo) without a server.
 
 ```
 actionguard/
-  decode.py        standalone numpy decoder (+ batched decode_batch); matches AutoVLA's decoding to 1.8e-5 m
-  attack.py        PDM-min attack (drift shortlist -> PDM-score top-K -> lowest score) and the exhaustive
-                   guard-aware attack (evading_flips, guard_aware_attack); scorer/detector/check injected
-  guard.py         27-dim per-step motion vector (AE input; batched traj_to_vectors)
-  ae_jax.py        MLPAEDetector (27-64-6-64-27 ReLU), trained with JAX/optax and scored with a jitted JAX pass
-  ae_jax_np.py     numpy copy of the same detector, no jax needed (used by the navsim-env scripts; scores match to 1e-6)
-  safety.py        predictive safety check (tracked execution, map, constant-velocity agents, NAVSIM at-fault rule)
-  runtime.py       ActionGuard (AE OR safety check -> accept, or brake_to_stop fallback)
-  physics.py       physical-feasibility baseline (friction circle + speed cap from the current state); not part of ActionGuard
-  nlip_monitor.py  ActionGuard as an NLIP Type-3 reference monitor (ECMA-430 messages; allow / rewrite / reject)
-eval/pdm_lib.py    thin wrapper around the official NAVSIM PDM scorer
+  decoder.py            standalone numpy decoder (+ batched decode_batch); matches AutoVLA's decoding to 1.8e-5 m
+  attack.py             PDM-min attack (drift shortlist -> PDM-score top-K -> lowest score) and the exhaustive
+                        guard-aware attack (evading_flips, guard_aware_attack); scorer/detector/check injected
+  features.py           27-dim per-step motion vector (AE input; batched traj_to_vectors)
+  autoencoder.py        MLPAEDetector (27-64-6-64-27 ReLU), trained with JAX/optax and scored with a jitted JAX pass
+  autoencoder_numpy.py  numpy copy of the same detector, no jax needed (used by the navsim-env scripts; scores match to 1e-6)
+  safety.py             predictive safety check (tracked execution, map, constant-velocity agents, NAVSIM at-fault rule)
+  guard.py              ActionGuard (AE OR safety check -> accept, or brake_to_stop fallback)
+  physics.py            physical-feasibility baseline (friction circle + speed cap from the current state); not part of ActionGuard
+  nlip_monitor.py       ActionGuard as an NLIP Type-3 reference monitor (ECMA-430 messages; allow / rewrite / reject)
+eval/navsim_score.py    thin wrapper around the official NAVSIM PDM scorer
 env/               conda environment files (+ env.sh template, NLIP layer requirements)
 tests/             fast library checks (no navsim / PDM scoring needed)
 scripts/           every experiment (see the table below)
@@ -120,7 +120,7 @@ artifacts/         shipped evaluation artifacts: trained model, result summaries
 
 Two conda environments are used: `actionguard` (jax 0.6.2, which needs numpy 2.x) for training and shortlists, and
 the navsim env (navsim/nuplan, which need numpy 1.26.4) for PDM scoring and the safety check. The navsim env also
-runs jax 0.4.30, so `ae_jax.py` works in both; the evaluation scripts use the dependency-free numpy copy `ae_jax_np.py`
+runs jax 0.4.30, so `autoencoder.py` works in both; the evaluation scripts use the dependency-free numpy copy `autoencoder_numpy.py`
 (identical decisions). Experiments save to `results/` and continue in the other env where needed.
 
 | env | python | contents | used for |
@@ -167,27 +167,27 @@ Script defaults are the evaluated settings.
 |---|---|---|
 | benchmark setup | `[nv] python scripts/check_setup.py` | all checks pass |
 | library checks | `[ag] python tests/test_core.py` or `[nv] python -m pytest tests` | 8 fast checks |
-| nominal pool | `[nv] python scripts/score_nominal.py` | `results/nominal_pool_300.jsonl` (300 seeded scenes) |
-| DEV / TEST splits | `python scripts/make_splits.py` | `data/splits/{dev,test}.json` (already versioned; rerun reproduces them) |
-| AE training set | `[ag] python scripts/build_ae_trainset.py` | `results/ae_train_27.npy` (11,859 plans) |
-| PDM-min shortlist | `[ag] SPLIT=test python scripts/pdm_min_shortlist.py` (and `SPLIT=dev`) | top-50 flips by drift |
-| PDM-min attack | `[nv] SPLIT=test python scripts/pdm_min_score.py` (and `SPLIT=dev`) | TEST 0.009 / 176 of 187; DEV 0.029 / 90 of 100 |
+| nominal pool | `[nv] python scripts/01_score_nominal.py` | `results/nominal_pool_300.jsonl` (300 seeded scenes) |
+| DEV / TEST splits | `python scripts/02_make_splits.py` | `data/splits/{dev,test}.json` (already versioned; rerun reproduces them) |
+| AE training set | `[ag] python scripts/06_build_ae_trainset.py` | `results/ae_train_27.npy` (11,859 plans) |
+| PDM-min shortlist | `[ag] SPLIT=test python scripts/04_attack_shortlist.py` (and `SPLIT=dev`) | top-50 flips by drift |
+| PDM-min attack | `[nv] SPLIT=test python scripts/05_attack_score.py` (and `SPLIT=dev`) | TEST 0.009 / 176 of 187; DEV 0.029 / 90 of 100 |
 | check attack module | `[ag] python scripts/verify_attack_module.py` | 187/187 shortlists identical |
-| AE sweep (DEV) | `[ag] python scripts/ae_sweep.py` | architecture choice |
-| final AE | `[ag] python scripts/train_ae_mlp.py` | `results/ae_mlp.npz` (threshold 0.1436) |
-| safety-check feasibility (DEV) | `[nv] python scripts/cal_full_score.py && python scripts/feas_safety.py` | FA 2.7%, attacker 38/100 |
-| **final TEST evaluation** | `[nv] python scripts/final_eval_safety.py test` | detection, false alarms, three-world PDMS |
-| EXT split (1000 more scenes) | `[nv] python scripts/make_ext_split.py` | `data/splits/ext.json` (versioned) |
-| EXT autoencoder | `[ag] EXCLUDE=dev,test,ext OUT=results/ae_train_ext.npy python scripts/build_ae_trainset.py && TRAIN=results/ae_train_ext.npy OUT=results/ae_mlp_ext.npz python scripts/train_ae_mlp.py` | threshold 0.1476 |
-| EXT attack + evaluation | `[ag] SPLIT=ext python scripts/pdm_min_shortlist.py`, `[nv] SPLIT=ext python scripts/pdm_min_score.py`, `[nv] MODEL=results/ae_mlp_ext.npz python scripts/final_eval_safety.py ext` | 99.9% at 3.4% FA; PDMS 0.016 → 0.641 |
-| exhaustive guard-aware attack | `[nv] SPLIT=test python scripts/guard_aware_exhaustive.py` (and `SPLIT=dev`; resumable) | `results/exh_{split}/*.npz` |
-| guard-aware summary | `[ag] python scripts/exh_summary.py test` | AE 175 harmful scenes; top-K search 49% (K=50) ... 90% (K=1000) vs 94% exhaustive |
-| vs predictive safety | `[nv] python scripts/guardaware_safety.py test` | attacker wins 65/187 (all collisions) |
-| physics baseline | `[nv] SPLIT=test python scripts/physics_baseline.py` (and `dev`, `ext`) | 84.1% / 92.2% / 87.2% of harmful caught |
-| guard-aware vs physics | `[nv] SPLIT=test python scripts/guardaware_physics.py` (and `dev`) | AE + physics 167/187; AE + physics + safety 59/187 |
-| per-plan latency | `[nv] OMP_NUM_THREADS=1 python scripts/latency.py` | 11.1 ms median (AE 0.06 ms, safety 11.0 ms), one core |
-| export artifacts | `[ag] python scripts/export_artifacts.py` | `artifacts/` (then `python scripts/verify_artifacts.py`) |
-| figures | `[ag] python scripts/make_figures.py` | `results/figures/*.pdf` (TEST; `_dev` variants) |
+| AE sweep (DEV) | `[ag] python scripts/07_ae_sweep.py` | architecture choice |
+| final AE | `[ag] python scripts/08_train_autoencoder.py` | `results/ae_mlp.npz` (threshold 0.1436) |
+| safety-check feasibility (DEV) | `[nv] python scripts/09_score_calibration_plans.py && python scripts/10_calibrate_safety_check.py` | FA 2.7%, attacker 38/100 |
+| **final TEST evaluation** | `[nv] python scripts/11_eval_guard_unaware.py test` | detection, false alarms, three-world PDMS |
+| EXT split (1000 more scenes) | `[nv] python scripts/03_make_ext_split.py` | `data/splits/ext.json` (versioned) |
+| EXT autoencoder | `[ag] EXCLUDE=dev,test,ext OUT=results/ae_train_ext.npy python scripts/06_build_ae_trainset.py && TRAIN=results/ae_train_ext.npy OUT=results/ae_mlp_ext.npz python scripts/08_train_autoencoder.py` | threshold 0.1476 |
+| EXT attack + evaluation | `[ag] SPLIT=ext python scripts/04_attack_shortlist.py`, `[nv] SPLIT=ext python scripts/05_attack_score.py`, `[nv] MODEL=results/ae_mlp_ext.npz python scripts/11_eval_guard_unaware.py ext` | 99.9% at 3.4% FA; PDMS 0.016 → 0.641 |
+| exhaustive guard-aware attack | `[nv] SPLIT=test python scripts/13_attack_guard_aware.py` (and `SPLIT=dev`; resumable) | `results/exh_{split}/*.npz` |
+| guard-aware summary | `[ag] python scripts/16_summarize_guard_aware.py test` | AE 175 harmful scenes; top-K search 49% (K=50) ... 90% (K=1000) vs 94% exhaustive |
+| vs predictive safety | `[nv] python scripts/14_eval_guard_aware_safety.py test` | attacker wins 65/187 (all collisions) |
+| physics baseline | `[nv] SPLIT=test python scripts/12_eval_physics_baseline.py` (and `dev`, `ext`) | 84.1% / 92.2% / 87.2% of harmful caught |
+| guard-aware vs physics | `[nv] SPLIT=test python scripts/15_eval_guard_aware_physics.py` (and `dev`) | AE + physics 167/187; AE + physics + safety 59/187 |
+| per-plan latency | `[nv] OMP_NUM_THREADS=1 python scripts/17_latency.py` | 11.1 ms median (AE 0.06 ms, safety 11.0 ms), one core |
+| export artifacts | `[ag] python scripts/20_export_artifacts.py` | `artifacts/` (then `python scripts/verify_artifacts.py`) |
+| figures | `[ag] python scripts/18_make_figures.py` | `results/figures/*.pdf` (TEST; `_dev` variants) |
 
 Scoring is parallel (`WORKERS`, default 24 to 44). The exhaustive attack takes about 1 to 3 hours per split on a 48-core machine.
 

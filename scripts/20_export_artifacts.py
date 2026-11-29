@@ -2,7 +2,7 @@
 AutoVLA's token sequences are removed (AutoVLA is under an academic license; see docs/BENCHMARK_SETUP.md):
 every file keeps scene ids, swapped position, replacement token id, and all scores, which is enough to
 re-derive every reported number (scripts/verify_artifacts.py). The per-scene exhaustive-attack files are packed
-into one compressed file per split.  Usage: python scripts/export_artifacts.py"""
+into one compressed file per split.  Usage: python scripts/20_export_artifacts.py"""
 import json, shutil
 from pathlib import Path
 import numpy as np

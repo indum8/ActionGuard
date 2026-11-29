@@ -1,13 +1,13 @@
 """Physics baseline vs the guard-unaware PDM-min attacker (navsim env + env.sh; needs the scene for the current
 speed). Uses actionguard.physics.physics_flags. Saves results/physics_{SPLIT}.json.
-    SPLIT=test python scripts/physics_baseline.py      (also dev, ext)"""
+    SPLIT=test python scripts/12_eval_physics_baseline.py      (also dev, ext)"""
 import os, sys, json
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from actionguard.decode import load_codebook, decode_tokens
+from actionguard.decoder import load_codebook, decode_tokens
 from actionguard.physics import physics_flags
-from eval.pdm_lib import _init
+from eval.navsim_score import _init
 
 SPLIT = os.environ.get("SPLIT", "test")
 loader, _, _ = _init(); cb = load_codebook("data/agent_vocab.pkl")

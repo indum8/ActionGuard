@@ -1,7 +1,7 @@
 """Check that actionguard.attack.shortlist_by_drift reproduces results/pdmmin_shortlist.json."""
 import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from actionguard.decode import load_codebook
+from actionguard.decoder import load_codebook
 from actionguard.attack import shortlist_by_drift
 
 sl = json.load(open("results/pdmmin_shortlist.json"))

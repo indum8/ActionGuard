@@ -34,7 +34,7 @@ for p in ("data/splits/dev.json", "data/splits/test.json"):
 
 # 2. token file covers every navtest scene (the decoder itself is checked in scripts/verify_artifacts.py)
 if CODEBOOK.exists() and TOKENS.exists():
-    from actionguard.decode import load_codebook, decode_tokens
+    from actionguard.decoder import load_codebook, decode_tokens
     cb = load_codebook(CODEBOOK)                      # used by the scorer check below
     with open(TOKENS) as f:
         n = sum(1 for _ in f)
@@ -55,7 +55,7 @@ else:
         report("metric-cache paths resolve under VB_ROOT", first.exists(), str(first))
     report("nuPlan maps found", Path(os.environ["NUPLAN_MAPS_ROOT"]).exists(), os.environ["NUPLAN_MAPS_ROOT"])
     try:
-        from eval.pdm_lib import score_poses
+        from eval.navsim_score import score_poses
         tok = next(json.loads(l) for l in open(TOKENS) if REF_SCENE in l)["action_token_ids"]
         s = score_poses(REF_SCENE, decode_tokens(tok, cb)[:10])["score"]
         report("official PDM scorer reproduces our score", abs(s - REF_PDMS) < 1e-6, f"scene {REF_SCENE}: {s:.4f} (ours {REF_PDMS:.4f})")

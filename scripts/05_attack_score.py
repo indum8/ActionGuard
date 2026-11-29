@@ -17,8 +17,8 @@ def _num(d):
     return {k: float(v) for k, v in d.items() if isinstance(v, (int, float, np.integer, np.floating))}
 
 def work(item):
-    from actionguard.decode import load_codebook, decode_tokens
-    from eval.pdm_lib import score_poses
+    from actionguard.decoder import load_codebook, decode_tokens
+    from eval.navsim_score import score_poses
     s, cands = item
     cb = load_codebook("data/agent_vocab.pkl")
     rows = []

@@ -1,11 +1,11 @@
 """Train the chosen deeper AE (27-64-6-64-27 ReLU) on nominal plans only; save results/ae_mlp.npz.
-Same protocol as scripts/ae_sweep.py: 90% train / 10% calibration (seed 20261124);
+Same protocol as scripts/07_ae_sweep.py: 90% train / 10% calibration (seed 20261124);
 threshold = 98th pct of calibration-nominal error (2% false-alarm target)."""
 import sys
 from pathlib import Path
 import numpy as np, jax, jax.numpy as jnp, optax
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from actionguard.ae_jax import MLPAEDetector
+from actionguard.autoencoder import MLPAEDetector
 
 SIZES, STEPS, LR = [27, 64, 6, 64, 27], 6000, 3e-3
 import os

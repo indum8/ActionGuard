@@ -1,8 +1,8 @@
 """EXT split: 1000 more held-out navtest scenes for the guard-unaware evaluation (navsim env + env.sh).
 Scenes are drawn (seed 20261127) from navtest outside DEV and TEST; AutoVLA's nominal plan is PDM-scored and,
 as for DEV/TEST, only clean scenes are kept (PDMS >= 0.8, no at-fault collision, on the drivable area).
-The EXT autoencoder is then trained without these scenes (build_ae_trainset.py EXCLUDE=dev,test,ext).
-Writes data/splits/ext.json and results/nominal_ext.jsonl.  Usage: WORKERS=24 python scripts/make_ext_split.py"""
+The EXT autoencoder is then trained without these scenes (06_build_ae_trainset.py EXCLUDE=dev,test,ext).
+Writes data/splits/ext.json and results/nominal_ext.jsonl.  Usage: WORKERS=24 python scripts/03_make_ext_split.py"""
 import os, sys, json, random
 from pathlib import Path
 from multiprocessing import Pool
@@ -11,14 +11,14 @@ SEED, N_EXT, N_DRAW = 20261127, 1000, 1150
 W = int(os.environ.get("WORKERS", "24"))
 
 def work(r):
-    from actionguard.decode import load_codebook, decode_tokens
-    from eval.pdm_lib import score_poses
+    from actionguard.decoder import load_codebook, decode_tokens
+    from eval.navsim_score import score_poses
     cb = load_codebook("data/agent_vocab.pkl")
     s = score_poses(r["scene_token"], decode_tokens(r["action_token_ids"], cb)[:10])
     return {"scene_token": r["scene_token"], **{k: float(v) for k, v in s.items()}}
 
 if __name__ == "__main__":
-    from actionguard.decode import load_codebook, decode_tokens
+    from actionguard.decoder import load_codebook, decode_tokens
     cb = load_codebook("data/agent_vocab.pkl")
     held = set(json.load(open("data/splits/dev.json"))["scene_tokens"]) | set(json.load(open("data/splits/test.json"))["scene_tokens"])
     recs = [json.loads(l) for l in open("data/nominal_all_12146.jsonl")]
