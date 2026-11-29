@@ -97,7 +97,7 @@ monitor (allow, rewrite, malformed input, ECMA-430 token echo) without a server.
 
 ```
 actionguard/
-  decoder.py            standalone numpy decoder (+ batched decode_batch); matches AutoVLA's decoding to 1.8e-5 m
+  decoder.py            standalone numpy decoder (+ batched decode_batch); matches AutoVLA's decoding on all 121,460 stored poses (max abs difference 1.8e-5)
   attack.py             PDM-min attack (drift shortlist -> PDM-score top-K -> lowest score) and the exhaustive
                         guard-aware attack (evading_flips, guard_aware_attack); scorer/detector/check injected
   features.py           27-dim per-step motion vector (AE input; batched traj_to_vectors)
@@ -136,7 +136,7 @@ conda env create -f env/navsim.yml      # then install navsim 1.1.0 from the NAV
 The codebook, AutoVLA's tokens and the NAVSIM metric cache are not redistributed (AutoVLA is under an academic
 license; the metric cache is generated from OpenScene/nuPlan data). **[docs/BENCHMARK_SETUP.md](docs/BENCHMARK_SETUP.md)**
 explains how to obtain or regenerate each one, and `python scripts/check_setup.py` verifies the result (checksums,
-decoder, metric cache, and one reference PDM score). Then, for PDM scoring:
+token-file coverage, metric cache, and one reference PDM score). Then, for PDM scoring:
 
 ```bash
 conda activate autovla_codeclean
@@ -156,7 +156,9 @@ The autoencoder is trained on 11,859 nominal plans from scenes disjoint from DEV
 
 `artifacts/` holds the trained autoencoder, the result files behind every table and figure, and the figures
 (AutoVLA's token sequences removed). `python scripts/verify_artifacts.py` recomputes every number in the paper from
-them with numpy alone, in under a minute.
+them with numpy alone, in about a minute. The few numbers that need AutoVLA's own data (decoder agreement
+on all 121,460 stored poses, token counts, the calibration/EXT overlap) are checked when `data/` is present
+and reported as SKIPPED otherwise.
 
 ## Reproducing every number
 
