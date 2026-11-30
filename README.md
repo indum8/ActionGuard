@@ -188,6 +188,7 @@ Script defaults are the evaluated settings.
 | export artifacts | `[ag] python scripts/20_export_artifacts.py` | `artifacts/` (then `python scripts/verify_artifacts.py`) |
 | figures | `[ag] python scripts/18_make_figures.py` | `results/figures/*.pdf` (TEST; `_dev` variants) |
 | scenario figure | `[nv] python scripts/22_fig_scenarios.py` | `results/figures/fig_scenarios.pdf` (paper Figure 2) |
+| demo video clips | `[nv] python scripts/23_video_scenarios.py` (or `collision`, `offroad`, `limitation`; also needs the navtest `CAM_F0` sensor blobs and ffmpeg) | `results/video/clip{1,2,3}_*.mp4`: Figure 2's scenes in NAVSIM's viewer (recorded front camera at t = 0 with the plans projected; NAVSIM bird's-eye view, ego driven by NAVSIM's LQR tracker, other agents replay the log, PDMS from the official scorer) |
 
 Scoring is parallel (`WORKERS`, default 24 to 44). The exhaustive attack takes about 1 to 3 hours per split on a 48-core machine.
 
