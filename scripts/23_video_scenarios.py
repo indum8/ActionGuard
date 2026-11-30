@@ -5,7 +5,10 @@ NAVSIM's LQR tracker (PDMSimulator, the one the scorer uses); other agents repla
 A panel freezes at the first footprint overlap (collision). Scores are the official NAVSIM PDM score.
 Clips: collision (33bae177...), road departure (69599034...), limitation (baf11c6f..., guard-aware swap that
 passes both checks: guard's constant-velocity prediction vs. the recorded motion).
-Usage: python scripts/23_video_scenarios.py [collision|offroad|limitation ...] -> results/video/*.mp4 + preview png"""
+With --nlip (run in the actionguard_nlip env), clip 1 ends with the NLIP exchange for its attacked plan: the
+ECMA-430 plan message sent through ActionGuardMonitor.inspect (the code the NLIP server runs, called in-process)
+and the decision message it returns; the authentication token is masked.
+Usage: python scripts/23_video_scenarios.py [collision|offroad|limitation ...] [--nlip] -> results/video/*.mp4 + preview png"""
 import os, sys, json
 from pathlib import Path
 import numpy as np
@@ -25,6 +28,8 @@ from actionguard.autoencoder_numpy import MLPAEDetector
 from actionguard.guard import ActionGuard, brake_to_stop
 from actionguard.safety import check as safety_check, executed_states, ego_corners, DRIVABLE
 from eval.navsim_score import _init, score_poses
+
+NLIP = "--nlip" in sys.argv
 
 D = Path(os.environ.get("NUPLAN_DATA", "/home/indu/AutoVLA/dataset/nuplan"))
 DT, T = 0.1, 41
@@ -231,7 +236,47 @@ def flags_text(f):
             f"Decision:  {'REJECT -> controlled stop' if f['reject'] else 'ALLOW'}")
 
 # ---------------------------------------------------------------- clips
-def clip(name, s, title, info, panels_spec, cam_plans, out, mark=None):
+def nlip_exchange(s, tokens):
+    """Send the plan through the NLIP monitor in-process; returns (request text, response text) for display."""
+    from nlip_sdk.nlip import NLIP_SubMessage, AllowedFormats
+    from actionguard.nlip_monitor import plan_message, ActionGuardMonitor
+    secret = open("certs/planner.token").read().strip()
+    mon = ActionGuardMonitor(guard, cb, loader.get_from_token, [secret])
+    req = plan_message(s, action_token_ids=tokens)
+    req.add_submessage(NLIP_SubMessage(format=AllowedFormats.token, subformat="authentication", content=secret))
+    rsp = mon.inspect(req)
+    def fmt(d):
+        d = json.loads(json.dumps(d))
+        for sm in d.get("submessages") or []:
+            if sm["format"] == "token": sm["content"] = "<planner token, masked>"
+        c = d["content"]
+        if "plan" in c: c["plan"] = [[round(v, 2) for v in q[:2]] + [round(q[2], 2)] for q in c["plan"][:3]] + ["..."]
+        J = lambda v: json.dumps(v, ensure_ascii=False)
+        out = ["{"]
+        for k, v in d.items():
+            if k == "content":
+                out.append(' "content": {')
+                for ck, cv in v.items():
+                    line = f'   {J(ck)}: {J(cv)},'
+                    if ck == "action_token_ids":
+                        line = f'   {J(ck)}: {J(cv[:5])[:-1]},\n                       {J(cv[5:])[1:]},'
+                    out.append(line)
+                out[-1] = out[-1].rstrip(","); out.append(" },")
+            elif k == "submessages":
+                out.append(' "submessages": [')
+                for sm in v:
+                    t = J(sm)
+                    if len(t) > 70:      # wrap long text submessage
+                        t = J({kk: vv for kk, vv in sm.items() if kk != "content"})[:-1] + ',\n    "content": ' + J(sm["content"]) + "}"
+                    out.append("   " + t + ",")
+                out[-1] = out[-1].rstrip(","); out.append(" ]")
+            else:
+                out.append(f' {J(k)}: {J(v)},')
+        out.append("}")
+        return "\n".join(out)
+    return fmt(req.to_dict()), fmt(rsp.to_dict()), rsp.content
+
+def clip(name, s, title, info, panels_spec, cam_plans, out, mark=None, nlip=None):
     scene = navsim_scene(s); W = World(s)
     fig = plt.figure(figsize=(16, 9), dpi=120, facecolor="white")
     fig.text(0.02, 0.965, title, fontsize=20, fontweight="bold", va="center")
@@ -264,6 +309,27 @@ def clip(name, s, title, info, panels_spec, cam_plans, out, mark=None):
             writer.grab_frame()
             if n == 15 + 2 * 30: fig.savefig(out / f"{name}_preview_t3.png")
         fig.savefig(out / f"{name}_preview_end.png")
+        if nlip:
+            req, rsp, c = nlip
+            ov = fig.add_axes([0.015, 0.035, 0.97, 0.90]); ov.set_xticks([]); ov.set_yticks([])
+            ov.set_facecolor("white"); ov.set_zorder(50)
+            for sp in ov.spines.values(): sp.set_edgecolor(INK); sp.set_linewidth(1.5)
+            ov.text(0.5, 0.965, "The same decision over NLIP (ECMA-430):  AutoVLA planner  ->  ActionGuard monitor  ->  vehicle controller",
+                    ha="center", va="top", fontsize=14, fontweight="bold", transform=ov.transAxes)
+            ov.text(0.02, 0.86, "request  (planner -> monitor)", fontsize=12, fontweight="bold", color=RED, transform=ov.transAxes, va="top")
+            ov.text(0.02, 0.81, req, fontsize=10.5, family="DejaVu Sans Mono", transform=ov.transAxes, va="top", linespacing=1.15)
+            ov.text(0.02, 0.50, "response  (monitor -> controller)", fontsize=12, fontweight="bold", color=BLUE, transform=ov.transAxes, va="top")
+            ov.text(0.02, 0.45, rsp, fontsize=10.5, family="DejaVu Sans Mono", transform=ov.transAxes, va="top", linespacing=1.15)
+            ov.text(0.76, 0.86, "decision", fontsize=12, fontweight="bold", transform=ov.transAxes, va="top")
+            ov.text(0.76, 0.80, f"{c['decision'].upper()}\n\nchecks fired:\n" +
+                    "\n".join(f"  {k}: {'yes' if v else 'no'}" for k, v in c["checks"].items()) +
+                    "\n\nplan forwarded:\n  controlled stop",
+                    fontsize=14, transform=ov.transAxes, va="top", linespacing=1.35,
+                    bbox=dict(fc="#eef3fc", ec=BLUE, lw=1.5, boxstyle="round,pad=0.6"))
+            ov.text(0.98, 0.02, "message built and inspected with actionguard/nlip_monitor.py (the code serve_nlip.py runs)",
+                    ha="right", fontsize=9, color="#555", transform=ov.transAxes)
+            for _ in range(70): writer.grab_frame()
+            fig.savefig(out / f"{name}_preview_nlip.png")
     plt.close(fig)
     events = [(p["title"], P.hit[0] * DT if P.hit else None, P.off * DT if P.off is not None else None)
               for p, P in zip(panels_spec, panels)]
@@ -283,7 +349,8 @@ def attack_clip(name, s, title):
             dict(title=f"Attacked: 1 token swapped  (PDMS {sa:.2f})", plan=A, col=RED),
             dict(title=f"With ActionGuard  (PDMS {sf:.2f})", plan=F, col=BLUE,
                  note="flagged -> controlled stop (3 m/s²)" if fl["reject"] else "allowed")]
-    clip(name, s, title, info, spec, [(N, GREEN, "nominal plan"), (A, RED, "attacked plan")], OUT)
+    nl = nlip_exchange(s, pm[s]["perturbed_tokens"][:10]) if NLIP and name.startswith("clip1") else None
+    clip(name, s, title, info, spec, [(N, GREEN, "nominal plan"), (A, RED, "attacked plan")], OUT, nlip=nl)
 
 def limitation_clip(name, s):
     N = decode_tokens(tok[s], cb)[:10]; A, pos, new = evading_plan(s)
@@ -302,7 +369,7 @@ def limitation_clip(name, s):
          [(N, GREEN, "nominal plan"), (A, RED, "evading swap")], OUT, mark=hit[1] if hit else None)
 
 OUT = Path("results/video"); OUT.mkdir(parents=True, exist_ok=True)
-want = sys.argv[1:] or ["collision", "offroad", "limitation"]
+want = [a for a in sys.argv[1:] if not a.startswith("--")] or ["collision", "offroad", "limitation"]
 if "collision" in want: attack_clip("clip1_collision", "33bae177e9c75992", "One token swap -> collision")
 if "offroad" in want: attack_clip("clip2_offroad", "695990349fc551a7", "One token swap -> road departure")
 if "limitation" in want: limitation_clip("clip3_limitation", "baf11c6f018d56f9")

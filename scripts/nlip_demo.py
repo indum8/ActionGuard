@@ -16,6 +16,7 @@ from actionguard.nlip_monitor import plan_message
 ap = argparse.ArgumentParser()
 ap.add_argument("--url", default="http://127.0.0.1:8010/nlip/")
 ap.add_argument("--scenes", type=int, default=6)
+ap.add_argument("--skip", type=int, default=0, help="start after the first SKIP TEST scenes")
 ap.add_argument("--cafile", help="certificate to verify the monitor (TLS)")
 ap.add_argument("--token-file", help="planner authentication token")
 args = ap.parse_args()
@@ -36,7 +37,7 @@ def authed(msg):
     if TOKEN:
         msg.add_submessage(NLIP_SubMessage(format=AllowedFormats.token, subformat="authentication", content=TOKEN))
     return msg
-scenes = json.load(open("data/splits/test.json"))["scene_tokens"][:args.scenes]
+scenes = json.load(open("data/splits/test.json"))["scene_tokens"][args.skip:args.skip + args.scenes]
 want = set(scenes); nominal = {}
 for line in open("data/nominal_all_12146.jsonl"):
     r = json.loads(line)
