@@ -22,9 +22,9 @@ keeps scene ids, swapped positions, replacement token ids and all scores.
 | `results/cal1000_pdm.npy` | PDM scores of 1000 calibration plans (scorer-safe vs unsafe) | §4 |
 | `results/feas_safety_dev.json` | safety-check flags (buffers 0 / 0.5 / 1 m) on calibration plans, DEV nominal and attacked plans, and the harmful guard-evading swaps | §4 |
 | `results/final_eval_safety_ext.json`, `results/pdmmin_ext.json`, `results/pdmmin_allscores_ext.json`, `results/nominal_ext.jsonl` | the same evaluation on the EXT split (1000 further held-out scenes, `data/splits/ext.json`) | §4, §5, Table 3 |
-| `results/final_eval_safety_test.json` | TEST per scene: autoencoder and safety-check flags for nominal and attacked plans, PDMS with and without the fallback | Table 3, Figure 2 |
-| `results/exh_{dev,test}.npz` | exhaustive guard-aware attack: every autoencoder-evading swap per scene (position, token, drift, AE error, PDM score, collision, drivable); `count` gives swaps per scene in `scene` order | §4, §5, Figures 3, 4 |
-| `results/guardaware_safety_{dev,test}.json` | per scene: harmful evading swaps and how many also pass the safety check | Figure 3 |
-| `results/physics_{dev,test,ext}.json`, `results/guardaware_physics_{dev,test}.json` | physics baseline: flags on nominal and attacked plans; guard-aware wins vs AE + physics (+ safety) | Table 3, Figure 3 |
+| `results/final_eval_safety_test.json` | TEST per scene: autoencoder and safety-check flags for nominal and attacked plans, PDMS with and without the fallback | Table 3, Figure 3 |
+| `results/exh_{dev,test}.npz` | exhaustive guard-aware attack: every autoencoder-evading swap per scene (position, token, drift, AE error, PDM score, collision, drivable); `count` gives swaps per scene in `scene` order | §4, §5, Figures 2d, 4 |
+| `results/guardaware_safety_{dev,test}.json` | per scene: harmful evading swaps and how many also pass the safety check | Figures 2d, 4 |
+| `results/physics_{dev,test,ext}.json`, `results/guardaware_physics_{dev,test}.json` | physics baseline: flags on nominal and attacked plans; guard-aware wins vs AE + physics (+ safety) | Table 3, Figure 4 |
 | `demo/nlip_demo_transcript.txt`, `demo/nlip_audit.jsonl` | recorded end-to-end run of the NLIP monitor over TLS with planner authentication, and its audit log | §3, §5 |
-| `figures/` | the paper's figures (`scripts/18_make_figures.py`, `scripts/19_fig_example.py`) | Figures 1–4 |
+| `figures/` | the paper's figures: `fig_scenarios` (`scripts/22_fig_scenarios.py`), `fig_recovery` and `fig_guardaware` (`scripts/18_make_figures.py`); supporting: `fig_example`, `fig_topk`, `fig_guardaware_dev`. The architecture figure is `docs/architecture.png` | Figures 1–4 |

@@ -11,22 +11,13 @@ execution, and either accepts it or switches to a minimal-risk fallback (a Simpl
 Standalone and MIT-licensed: pure-numpy decoder, attack and guard. No AutoVLA code is included.
 Evaluated with the official NAVSIM PDM score (PDMS) on `navtest`.
 
-```
-camera + prompt ─► AutoVLA ─► 10 action tokens ─► codebook decode ─► 5 s trajectory ─┐
-                    (victim)    (IDs 151665–153712)  (agent_vocab.pkl)  [x, y, θ] × 10   │
-                                        ▲                                                │
-                         attacker: substitute ONE                                        ▼
-                         valid token (PDM-min)                        ┌──────── ActionGuard ────────┐
-                                                                      │ 1. motion autoencoder        │
-                                                                      │    (nominal-only, 27-dim)    │
-                                                                      │ 2. predictive safety check   │
-                                                                      │    tracked execution + map + │
-                                                                      │    constant-velocity agents  │
-                                                                      └──────┬───────────────┬──────┘
-                                                                        accept│               │reject
-                                                                             ▼               ▼
-                                                                         controller    brake-to-stop (3 m/s²)
-```
+![ActionGuard architecture](docs/architecture.png)
+
+*An attacker on the untrusted planning path can replace one valid action token. The ActionGuard NLIP monitor
+(Type-3 security extension) receives the plan as an ECMA-430 message over TLS, validates it, applies both
+checks, and returns an allowed plan, a controlled-stop replacement, or a rejection without a plan; decisions
+are logged. Dashed controller connections are required deployment integration; the green boundary marks the
+assumed trusted domain. (Figure 1 of the paper.)*
 
 ## Key results
 
@@ -196,6 +187,7 @@ Script defaults are the evaluated settings.
 | per-plan latency | `[nv] OMP_NUM_THREADS=1 python scripts/17_latency.py` | 11.1 ms median (AE 0.06 ms, safety 11.0 ms), one core |
 | export artifacts | `[ag] python scripts/20_export_artifacts.py` | `artifacts/` (then `python scripts/verify_artifacts.py`) |
 | figures | `[ag] python scripts/18_make_figures.py` | `results/figures/*.pdf` (TEST; `_dev` variants) |
+| scenario figure | `[nv] python scripts/22_fig_scenarios.py` | `results/figures/fig_scenarios.pdf` (paper Figure 2) |
 
 Scoring is parallel (`WORKERS`, default 24 to 44). The exhaustive attack takes about 1 to 3 hours per split on a 48-core machine.
 
