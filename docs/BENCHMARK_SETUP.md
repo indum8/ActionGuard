@@ -117,4 +117,4 @@ python scripts/check_setup.py
 
 It checks the codebook and token checksums, that the decoder reproduces AutoVLA's own trajectories, the
 metric-cache index, and that one TEST scene scores exactly as in our runs (PDMS 0.8394). If everything passes,
-every command in the README's "Reproducing every number" table will run.
+every command in the README's "Reproduce the paper" table will run.
