@@ -1,5 +1,9 @@
 # ActionGuard
 
+Code and evaluation artifacts for our submission to the **NDSS SafeOSE '27 Open-Source AI Security Hackathon**
+(Area 03: security functions at unified control points), *One Swap, Wrong Way: Attacking and Guarding a
+Driving VLA*.
+
 A runtime security check at the **control point** of an end-to-end driving VLA (AutoVLA). It sits
 between the action-token decoder and the vehicle controller, inspects each proposed trajectory before
 execution, and either accepts it or switches to a minimal-risk fallback (a Simplex-style decision module).
@@ -37,9 +41,11 @@ camera + prompt ─► AutoVLA ─► 10 action tokens ─► codebook decode �
 | (same, tuning split) | DEV (100) | AE 97% · **AE + predictive safety 38%** |
 
 The guard-aware attacker PDM-scores **every** flip that evades the autoencoder (~0.9M PDM evaluations on DEV,
-~1.7M on TEST); a scene where no flip evades the guard counts as an attacker loss. A check on the plan alone
-cannot stop it. The predictive safety check removes all off-road harm; every remaining win (65/187 on TEST) is a
-collision where constant-velocity prediction of other agents is wrong.
+~1.7M on TEST); a scene where no flip evades the guard counts as an attacker loss. Checks of how the plan looks
+(the autoencoder, also combined with the physics baseline) leave most scenes exploitable. Adding the predictive
+safety check reduces harmful scenes to 35%; all 65 remaining wins on TEST are collisions, with no road
+departures. The off-road test shares the evaluator's map and tracker, and the collision test relies on
+constant-velocity predictions, which cannot anticipate changes in other agents' speed or direction.
 
 ## Using ActionGuard
 
@@ -79,7 +85,7 @@ source env.sh
 python scripts/serve_nlip.py &        # monitor on http://127.0.0.1:8010/nlip/ (audit log: results/nlip_audit.jsonl)
 python scripts/nlip_demo.py           # sends nominal and attacked TEST plans and a malformed message
 
-# with TLS and planner authentication (ECMA-434 7.1.1, 7.1.2, 7.2.1/7.2.2)
+# with TLS and planner authentication (ECMA-434 7.1.1, 7.1.2, 7.2.1)
 bash scripts/make_dev_cert.sh         # self-signed dev certificate + planner token in certs/ (gitignored)
 python scripts/serve_nlip.py --port 8443 --tls-cert certs/dev.crt --tls-key certs/dev.key --token-file certs/planner.token &
 python scripts/nlip_demo.py --url https://127.0.0.1:8443/nlip/ --cafile certs/dev.crt --token-file certs/planner.token

@@ -1,7 +1,7 @@
 """ActionGuard NLIP server: a Type-3 reference monitor between the planning model and the vehicle controller,
 built on the NLIP reference server (nlip_server). Every decision is appended to an audit log (ECMA-434 7.2.4). With --tls-cert/--tls-key the monitor serves HTTPS
 (ECMA-434 7.1.1; clients authenticate it by its certificate, 7.1.2); with --token-file only planners presenting that
-authentication token are served (7.2.1/7.2.2). Development certificate and token: bash scripts/make_dev_cert.sh.
+authentication token are served (7.2.1). Development certificate and token: bash scripts/make_dev_cert.sh.
 Env: actionguard_nlip (the navsim env plus nlip_sdk / nlip_server / nlip_client) with env.sh sourced.
     python scripts/serve_nlip.py [--port 8010] [--audit results/nlip_audit.jsonl]
     python scripts/serve_nlip.py --tls-cert certs/dev.crt --tls-key certs/dev.key --token-file certs/planner.token

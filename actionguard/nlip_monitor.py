@@ -15,7 +15,7 @@ states of nearby agents) looked up for the scene. Nothing inside the planning mo
 Token submessages are echoed in the response as ECMA-430 clause 6.2 requires. If the monitor is given a set of planner
 tokens, a plan is accepted for inspection only from an authenticated planner: the message must carry a token
 submessage whose subformat begins with 'authentication' (ECMA-430 clause 6.2.2; the SDK's 'authorization' spelling is
-also accepted) and whose content is one of the tokens (ECMA-434 7.2.1 client authentication, 7.2.2 authorization).
+also accepted) and whose content is one of the tokens (ECMA-434 7.2.1 client authentication).
 Needs nlip_sdk (actionguard_nlip env)."""
 import time, hmac
 import numpy as np

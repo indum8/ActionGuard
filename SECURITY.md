@@ -18,7 +18,7 @@ Following the NLIP Secure-by-Design Disclosure Template (ECMA-434 Annex A, based
 | 7.1.1 Transport Layer Security | `scripts/serve_nlip.py --tls-cert --tls-key` serves the monitor over HTTPS |
 | 7.1.2 NLIP agent authentication | the planner client verifies the monitor's certificate (`scripts/nlip_demo.py --cafile`) |
 | 7.1.3 Ethical-by-design | public statement in [ETHICS.md](ETHICS.md) |
-| 7.2.1 / 7.2.2 client authentication and authorization | `--token-file`: only planners presenting the authentication token (ECMA-430 6.2.2) get plans inspected |
+| 7.2.1 client authentication | `--token-file`: only planners presenting the authentication token (ECMA-430 6.2.2) get plans inspected |
 | 7.2.4 Observability & audit | every decision is appended to an audit log (`results/nlip_audit.jsonl`) |
 | 7.3.2 Runtime agent behaviour controls | the monitor itself: validates each model-issued plan and rewrites unsafe ones |
 
