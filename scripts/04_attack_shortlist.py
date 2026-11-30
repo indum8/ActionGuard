@@ -1,6 +1,5 @@
 """PDM-min step 1 (actionguard env): per scene of a split, the top-K one-token flips by drift.
-SPLIT=test|dev (default test), K=50. Uses actionguard.attack.shortlist_by_drift
-(verified identical to the original TEST shortlist, scripts/verify_attack_module.py)."""
+SPLIT=test|dev (default test), K=50. Uses actionguard.attack.shortlist_by_drift."""
 import os, sys, json
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))

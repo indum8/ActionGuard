@@ -48,7 +48,8 @@ for split in ("dev", "test"):
                         score=cat["score"].astype(np.float64), collision=cat["collision"].astype(np.float16),
                         drivable=cat["drivable"].astype(np.float16))
 
-for p in (R / "figures").glob("*"):
-    shutil.copy(p, A / "figures" / p.name)
+for name in ("fig_scenarios", "fig_recovery", "fig_guardaware"):             # the paper's figures 2-4
+    for ext in ("pdf", "png"):
+        shutil.copy(R / "figures" / f"{name}.{ext}", A / "figures" / f"{name}.{ext}")
 for p in sorted(A.rglob("*")):
     if p.is_file(): print(f"{p.stat().st_size / 1e6:8.2f} MB  {p}")

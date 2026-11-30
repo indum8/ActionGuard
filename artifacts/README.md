@@ -27,4 +27,4 @@ keeps scene ids, swapped positions, replacement token ids and all scores.
 | `results/guardaware_safety_{dev,test}.json` | per scene: harmful evading swaps and how many also pass the safety check | Figures 2d, 4 |
 | `results/physics_{dev,test,ext}.json`, `results/guardaware_physics_{dev,test}.json` | physics baseline: flags on nominal and attacked plans; guard-aware wins vs AE + physics (+ safety) | Table 3, Figure 4 |
 | `demo/nlip_demo_transcript.txt`, `demo/nlip_audit.jsonl` | recorded end-to-end run of the NLIP monitor over TLS with planner authentication, and its audit log | §3, §5 |
-| `figures/` | the paper's figures: `fig_scenarios` (`scripts/22_fig_scenarios.py`), `fig_recovery` and `fig_guardaware` (`scripts/18_make_figures.py`); supporting: `fig_example`, `fig_topk`, `fig_guardaware_dev`. The architecture figure is `docs/architecture.png` | Figures 1–4 |
+| `figures/` | the paper's figures: `fig_scenarios` (`scripts/22_fig_scenarios.py`), `fig_recovery` and `fig_guardaware` (`scripts/18_make_figures.py`). The architecture figure is `docs/architecture.png` | Figures 1–4 |
