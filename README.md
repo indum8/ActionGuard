@@ -1,5 +1,7 @@
 # ActionGuard
 
+<div align="justify">
+
 Code and artifacts for *One Swap, Wrong Way: Attacking and Guarding a Driving VLA*, our submission to the
 **NDSS SafeOSE '27 Open-Source AI Security Hackathon** (Area 03: security functions at unified control points).
 
@@ -125,3 +127,5 @@ foresee sudden turns or braking; the remaining 35% are all collisions. The contr
 in live traffic. Results are open-loop on NAVSIM.
 
 MIT license (see `LICENSE`). No AutoVLA code is included.
+
+</div>
