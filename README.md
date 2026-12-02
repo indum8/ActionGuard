@@ -14,6 +14,8 @@ the plan is replaced by a controlled stop. It runs as an NLIP Type-3 monitor (EC
 
 ![ActionGuard architecture](docs/architecture.png)
 
+**Demo video (5 min):** https://youtu.be/kZjvPO6JF44
+
 ## Key results (TEST, 187 held-out navtest scenes)
 
 | | result |
